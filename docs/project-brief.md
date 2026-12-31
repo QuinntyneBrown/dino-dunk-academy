@@ -1,0 +1,70 @@
+- **Display name:** Dino Dunk Academy
+- **Repository name:** dino-dunk-academy
+- **Repository:** https://github.com/QuinntyneBrown/dino-dunk-academy
+- **Template:** QuinntyneBrown/bozza
+- **Brief source:** supplied by the owner and preserved below as written
+
+---
+
+# Dino Dunk Academy
+
+A beautiful, joyful basketball game that teaches numbers and spelling to children aged 6 to 9. It is designed first for girls who love basketball. The player joins a dino basketball academy in Toronto, trains with friendly dinosaur teammates and wins games by solving number and spelling plays.
+
+## Who it is for
+- Primary: a 6-year-old who is only starting to read. She must be able to open the game and be having fun within 10 seconds, alone, with no typing, account, setup or reading.
+- Also: children of 7, 8 and 9, who need real challenge. The same child should be able to grow through the game for three years.
+- Secondary: a parent who wants to see progress and change settings.
+
+## Look and feel
+- Toronto Raptors inspired: red, black, white and silver with throwback purple, dinosaurs, claw marks, a Toronto skyline, a roaring home crowd and the excitement of a first big-arena game. Make it beautiful, warm and sparkling, with confetti, glowing courts, expressive characters and satisfying motion.
+- Use original artwork, names and marks only. Do not include official Raptors or NBA logos, wordmarks, jerseys, mascot, player names, likenesses, broadcast audio or photos, and do not imply endorsement.
+- Girl heroes lead the team, with varied skin tones, hair (including braids, curls, hijab), abilities and play styles. Heroes are strong, funny and skilled. Let the player choose a hero and dino teammate, and unlock shoes, jerseys, hair accessories, ball trails and courts through play.
+- Reference for feel: https://github.com/QuinntyneBrown/RIMLIGHT, a street basketball game this audience already enjoys. Study its energy, character select, courts, shot timing, tricks, specials, crowd and sound, and bring that arcade excitement here in a gentler form. Do not copy its code or assets unless the repository's licence notices allow it.
+- It must feel like a real game, not a worksheet with a basketball picture. Every answer causes basketball action: a pass, dribble move, alley-oop, dunk or buzzer beater.
+
+## Learning
+Four leagues, aligned with the Ontario curriculum for grades 1 to 4. Verify the content against published expectations and use Canadian spelling.
+| League | Age | Numbers | Spelling |
+| --- | --- | --- | --- |
+| Rookie | 6 | Count and compare to 50, add and subtract within 20 | Letter sounds, three-letter words, first sight words |
+| Starter | 7 | Numbers to 200, skip counting, add and subtract within 100 | Blends, digraphs, long vowels, common words |
+| All-Star | 8 | Numbers to 1,000, place value, equal groups, facts for 2, 5 and 10 | Vowel teams, plurals, two-syllable words, silent letters |
+| Champion | 9 | Numbers to 10,000, multiplication and division to 10 x 10, simple fractions, two-step problems | Prefixes, suffixes, homophones, tricky multi-syllable words |
+- Difficulty adapts inside and across leagues. Several quick successes make it harder, and two misses make it easier and offer a hint. Aim for about 80% success. Missed items return later through spaced review.
+- Never punish. There is no failure screen, lost progress, shaming or pressure. Timers are optional and off in Rookie. A miss gets a kind animation, a hint, another try and then a shown solution.
+- Bank enough varied, checked content that a child does not see obvious repeats within a week of daily play: at least 150 spelling words per league with a recorded or generated voice clip and a short example sentence, and generated number problems with validated answers and plausible wrong choices.
+
+## First version
+1. Tip-off: one giant play button, then straight into a playable first shot. Choosing a hero comes after the first basket.
+2. Number Dunk: solve a number play to pass, shoot or dunk.
+3. Spell and Score: hear a word, see its picture where possible, and dribble the letter balls into the hoop in order.
+4. Big Game: a short match of about three minutes against a friendly rival dino team that mixes both skills, with specials earned by streaks and a buzzer-beater finale.
+5. Season map: a trail of Toronto-inspired courts through the four leagues, with stars, trophies and new courts.
+6. Locker room: heroes, dino teammates, outfits and a sticker collection earned by playing. No purchases.
+7. Parent corner behind a simple adult gate: progress by skill, starting league, sound, voice, reduced motion, timers and reset.
+
+## Playable by a 6-year-old
+- Everything needed to play is spoken in a warm, clear voice, and every instruction can be replayed. Reading is never required in Rookie. Bundle the audio clips in the build, with browser speech only as a fallback, and use a voice source whose licence allows redistribution.
+- Large touch targets (at least 64 px for play controls), tap or drag, mouse, touch and keyboard. One clear action at a time.
+- Tablet, laptop and phone, in portrait and landscape. Provide a light "Home Court" and a dark "Night Game" theme.
+- WCAG 2.2 AA, reduced motion, captions for speech, no colour-only meaning, no flashing.
+- Progress saves automatically on the device. She can leave at any time and return to where she was.
+
+## Technology constraints (mandatory)
+- React 18 (react and react-dom 18.x) with TypeScript. This replaces any Angular or other framework in the bozza template. Angular skills do not apply. Remove unused template application code.
+- Completely statically generated. Every route is prerendered to HTML at build time and hydrates in the browser. The output is a folder of static files with no server code, API, database or backend project of any kind. Choose the static generator in the detailed design and pin a version that supports React 18.
+- A CMS comes in a later project. Do not build or choose one now. Keep all words, sentences, problem settings, characters and interface text in typed, schema-validated content files, read at build time through one small content-source interface, so that a CMS can replace the files later without changing game code.
+- No accounts, ads, analytics, tracking, chat, external links outside the parent corner or requests to other servers while playing. Store progress only in the browser and never ask for a real name. Handle missing or corrupt storage.
+- Works offline after the first load. The built site must work from the domain root or a subfolder on any static host.
+- Provide one documented command that builds the game and one double-click launcher each for Windows and macOS that opens the built game in the default browser with no developer tools running. Do not deploy the site publicly in this project.
+- Smooth play at 60 frames per second on an ordinary laptop or tablet, interactive within 3 seconds, and initial download under 2 MB, loading other audio and art as needed.
+- Test the learning engine (answers, adaptation, review, content validity) with unit tests, and every journey with Playwright and the Page Object Model against the static build. Include a first-basket test that uses only taps.
+
+## Success
+- From opening the page, the first basket takes at most two taps and under 10 seconds, with no reading.
+- A child can play all four leagues, and a 9-year-old finds Champion challenging.
+- Every generated question has exactly one correct answer, and every spelling word has working audio.
+- All journeys pass automated tests, and the production static build runs from the launcher.
+
+## Not in this version
+CMS, accounts, online play, purchases, native apps, languages other than English and public hosting. Keep the scope to about 20 implementation issues.

@@ -3,7 +3,7 @@
 import os,sys,re
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
 WHO=os.environ['WHO']; Q=float(os.environ.get('Q','1')); os.environ['MODE']='title'
-import sdf; _i=sdf.G.__init__; sdf.G.__init__=lambda s,lo,hi,h:_i(s,lo,hi,h/Q)
+import sdf,cute; _i=sdf.G.__init__; sdf.G.__init__=lambda s,lo,hi,h:_i(s,lo,hi,h/Q)
 H=dict(  # skin, warm tint, lids, jersey, side panel, shorts, trim, shoe, hair, pose, iris
  juno =dict(skin='#70422d',jersey='#9c0c22',side='#120d17',shorts='#120d17',trim='#b3122b',shoe='#5416b8',hair='braids',pose='oops'),
  amina=dict(skin='#b5764f',jersey='#4a17a6',side='#e9e5ea',shorts='#2b0d66',trim='#e9e5ea',shoe='#b3122b',hair='hijab',pose='chest'),
@@ -32,7 +32,7 @@ POSE=dict(
  'ready-safiya':('EL={-1:V3(-1.18,.10,-2.66),1:V3(1.22,.05,-2.62)}; WR={-1:V3(-.56,-1.02,-2.30),1:V3(.98,-1.20,-2.16)}; KN={-1:V3(-.60,-.30,-4.60),1:V3(.70,-.10,-4.64)}; AN2={-1:V3(-.74,.34,-5.62),1:V3(1.00,.42,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(-6,-10,-8),0),
  'ready-mei'  :('EL={-1:V3(-1.50,.16,-2.10),1:V3(1.44,-.30,-1.20)}; WR={-1:V3(-1.96,-.50,-2.42),1:V3(1.72,-.72,-.20)}; KN={-1:V3(-.66,-.30,-4.56),1:V3(.70,-.66,-4.34)}; AN2={-1:V3(-.90,.50,-5.50),1:V3(.84,.14,-5.34)}; BC=V3(-3.9,-.2,-5.0)',(8,-12,-10),0)},
  leap =('EL={-1:V3(-1.42,-.35,-1.25),1:V3(1.30,-.30,-1.15)}; WR={-1:V3(-.92,-.72,-.02),1:V3(1.02,-.72,.10)}; KN={-1:V3(-.60,-.62,-4.42),1:V3(.66,.30,-4.80)}; AN2={-1:V3(-.62,.38,-5.30),1:V3(.86,1.26,-5.50)}; BC=V3(-.10,-.62,1.60)',(0,-6,0),0))
-h=H[WHO]; h['pose']=os.environ.get('POSE',h['pose']); OPEN=h['pose']=='oops' or '-' in h['pose']; R2=os.environ.get('R2'); AIR=h['pose'] in ('leap','shot-juno','shot-amara','shot-mei'); src=open('head.py').read(); body=open('body.py').read()
+h=H[WHO]; h['pose']=os.environ.get('POSE',h['pose']); OPEN=h['pose']=='oops' or '-' in h['pose']; R2=os.environ.get('R2'); CUTE=os.environ.get('CUTE'); AIR=h['pose'] in ('leap','shot-juno','shot-amara','shot-mei'); src=open('head.py').read(); body=open('body.py').read()
 def sub(s,a,b,n=1):
     assert a in s,(WHO,a[:60]); return s.replace(a,b) if n==0 else s.replace(a,b,n)
 # own face: proportions, grin and brows differ for each girl
@@ -58,6 +58,7 @@ if WHO!='juno':                                                    # only Juno h
     src=sub(src,"lin('#70422d')","lin('"+h['skin']+"')")
     if WHO!='ruby':
         src=sub(src,"'#a83f2b'","'#d8664f'"); src=sub(src,"'#a4472f'","'#cf7258'"); src=sub(src,"'#9c4530'","'#cf7a60'"); src=sub(src,"'#5e2f20'","'#a8674a'" if WHO=='amina' else "'#d49a7c'"); src=sub(src,"'#8f3f38'","'#b8504c'"); body=sub(body,"RGB('#9a4a35')","RGB('#cf7a5c')")
+if CUTE: src=cute.face(src,h['pose']); body=cute.body(body)
 body=body.replace("'#9c0c22'","'%s'"%h['jersey']).replace("-.020,up),'#e9e5ea'","-.020,up),'%s'"%('#120d17' if WHO=='mei' else '#e9e5ea'))
 body=body.replace("np.maximum(-e,up),'#120d17'","np.maximum(-e,up),'%s'"%h['side'])
 body=re.sub(r"(def shc\(v\):\n    c=np\.tile\(RGB\()'#120d17'",r"\1'%s'"%h['shorts'],body).replace("'#b3122b'","'%s'"%h['trim']).replace("'#5416b8'","'%s'"%h['shoe'])
@@ -75,7 +76,8 @@ ly=smax(ly,-(j-.01),.01); smooth(b.mesh(ly,'layer',LY),2)
 """)
 # her pose
 pj,(hy,hx,hz),lean=POSE[h['pose']]
-body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,1.9),.019) if MODE=='title'")
+if CUTE: hx=max(hx,-7); pj=cute.arms(pj,h['pose'])                                             # her eyes stay on us, not on the sky
+body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,%s),.019)"%('2.9' if CUTE and AIR else '1.9')+" if MODE=='title'")
 if not AIR:                                              # feet flat on the floor, turned out a little
     body=sub(body,"if MODE=='title': place","if False: place"); body=sub(body,"(1,V3(.14,.75,-.6))) if MODE=='title'","(1,V3(.14,.75,-.6))) if False")
 if OPEN:                                              # no ball: two open hands at her cheeks
@@ -127,12 +129,16 @@ if h['hair']!='braids':
     src=src[:z]+extra+src[e:]
     src=src.replace("for s in (-1,1): strands('scalp',scalp(s,26000,.105),.0030,HM,.8)\n",'',1).replace('\nwisps(260)\ndef under','\ndef under',1)
 if WHO=='mei': src=sub(src,"HM=hairmat('hair')","HM=hairmat('hair',1.,.05,.42)" if R2 else "HM=M('hair','#0b0605',.5,0,spec=.06)")
+if CUTE: src=cute.hair(src,WHO)
+if CUTE and Q>=.6: src=src.replace('26000','13000').replace('.105),.0030','.105),.0043').replace('.10),.0030','.10),.0043').replace('.075),.0030','.075),.0043')   # fewer, thicker hairs look the same at this size
 if Q<.6: src=src.replace('26000','7000').replace('15000','4000').replace('n=2600','n=900')
 src=src.replace("open('body.py').read()","BODYSRC"); BODYSRC=body
 pose=open('pose.py').read().replace("(9,17,-6) if MODE=='title' else (-5,9,-34)",repr((hy,hx,hz))); pose=re.sub(r"LEAN=.*","LEAN=T((0,0,0))",pose) if not AIR else re.sub(r"LEAN=.*","LEAN=T((0,0,0))@Ro(math.radians(5),4,'Y')",pose)
 src=src.replace("open('pose.py').read()","POSESRC"); POSESRC=pose
 LT=('#ffd8c4','#cfc0ff',1000) if R2 else ('#ff4a64','#9a5cff',2400)
 BUILD={'juno':(1,1,1),'ruby':(.92,.95,1.10),'amina':(.97,1,.95),'mei':(1.0,1,.86)}[WHO] if R2 else (1,1,1)
+HEAD=1.
+if CUTE: HEAD,BUILD=cute.SIZE[WHO]
 SHOT='''
 if %s: ball.hide_render=True
 sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; sc.render.resolution_y=int(RES*1.6)
@@ -140,10 +146,13 @@ W0=sc.world.node_tree.nodes['Background'].inputs; W0[0].default_value=lin('#1a0c
 sc.view_settings.exposure=%s; sc.cycles.transparent_max_bounces=24; sc.cycles.sample_clamp_indirect=6%s
 area((-5,-11,3.5),(.5,0,-1.2),%s,%d,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,%d,'%s'); area((-7,7,3),(0,0,-1.5),2.6,%d,'%s')
 P_=T((0,.2,-.25))@mathutils.Matrix.Diagonal((%f,%f,%f,1))@T((0,-.2,.25))
+BS=ball.matrix_world.to_3x3().copy()
 for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,420,'#e6d8ff')
+if HEAD>1: ball.matrix_world=T(ball.matrix_world.translation)@BS.to_4x4()          # the ball stays round
+for o in HEADOBJ: o.matrix_world=T(piv)@mathutils.Matrix.Scale(%f,4)@T(-piv)@o.matrix_world
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05
 cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
-'''%(OPEN,os.environ.get('EXP','-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,h['pose'],h['pose'])
+'''%(OPEN,os.environ.get('EXP',str(cute.EXPOSURE) if CUTE else '-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,HEAD,h['pose'],h['pose'])
 src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
 import time; T0=time.time()
 exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

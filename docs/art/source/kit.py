@@ -2,7 +2,7 @@
 import os,sys,re,math
 HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
 import sdf; Q=float(os.environ.get('Q','1')); _i=sdf.G.__init__; sdf.G.__init__=lambda s,lo,hi,h:_i(s,lo,hi,h/Q)
-_h=open('head.py').read(); cut=lambda s,a,b:s[s.index(a):s.index(b)]
+import cute; CUTE=os.environ.get('CUTE'); _h=open('head.py').read(); _h=cute.eyes(_h) if CUTE else _h; cut=lambda s,a,b:s[s.index(a):s.index(b)]
 exec(_h[:_h.index('# ---------- face')])
 EX,EY,EZ,ER=.365,-.555,-.045,.325
 exec(cut(_h,'# ---------- eyes','for s in (-1,1): eye(s)'))

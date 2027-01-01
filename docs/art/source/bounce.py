@@ -2,6 +2,7 @@
 #   POSE=wait blender -b -P bounce.py -- bounce.png 800 64
 exec(open(__file__.replace('bounce.py','kit.py')).read())
 POSE=os.environ.get('POSE','wait'); UP=POSE=='cheer'
+if CUTE and not globals().get('_CUT'): _CUT=1; exec(compile(cute.bounce(open(__file__).read().split("_CUT=1",1)[1].split('\n',1)[1],UP),'bounce.py','exec')); os._exit(0)   # the cute Bounce is this same script, edited
 def skin_(name,col):
     m=M(name,col,.46,.3,(.7,.35,1),.07,spec=.42); N=m.node_tree.nodes; K=m.node_tree.links; vo=N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=9; vo.feature='SMOOTH_F1'; tc=N.new('ShaderNodeTexCoord'); bu=N.new('ShaderNodeBump'); bu.inputs['Strength'].default_value=.22; bu.inputs['Distance'].default_value=.04; bu.invert=True; K.new(tc.outputs['Object'],vo.inputs['Vector']); K.new(vo.outputs[0],bu.inputs['Height']); K.new(bu.outputs[0],N['Principled BSDF'].inputs['Normal']); return m
 SK_=skin_('bounce','#6a2cc4')

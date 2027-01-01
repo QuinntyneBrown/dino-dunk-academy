@@ -58,6 +58,9 @@ Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictu
 | `plate-side` | The arena again, with fewer and dimmer lights behind the question |
 | `hoop-day-clear`, `hoop-night-clear` | Each new place without its net. The net, rim and ball layers from round 1 lie over it |
 
+Design round 3 is redrawing the cast in [cutouts/round-3](cutouts/round-3/), under the same names as round 2. Juno is there so far. Her
+scores are in the [round 3 record](../design-rounds/round-03.md).
+
 ## Brand files
 
 The round 2 logo and wordmark are vectors in [brand](brand/). Gaps such as the eye are see-through, so they work on any background.
@@ -134,6 +137,13 @@ python pack_round2.py <renders folder> ../cutouts ../cutouts/round-2
 `R2=1`, which `round2.sh` sets, chooses the round 2 faces, light and places. Without it the scripts draw the older pictures.
 `sign_letters.py` needs shapely and numpy. `pack_round2.py` needs Pillow and numpy. It also
 prints where the ball is in each picture of Bounce, which the designs need for the start of a throw.
+
+Round 3 redraws the cast to be cuter. `CUTE=1`, which `cute.sh` sets, chooses the new faces and proportions in `cute.py`:
+
+```bash
+B=<path to blender> bash cute.sh <renders folder> juno
+python pack_cute.py <renders folder> ../cutouts/round-3
+```
 
 `cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`,
 or `call-`, `ready-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`, and `bounce.py` one of `wait` or `cheer`.

@@ -6,13 +6,15 @@ class G:
     def __init__(s,lo,hi,h):
         s.lo=np.array(lo,float); s.h=h; n=[int((b-a)/h)+1 for a,b in zip(lo,hi)]
         ax=[np.float32(a+np.arange(k)*h) for a,k in zip(lo,n)]; s.x,s.y,s.z=np.meshgrid(*ax,indexing='ij',sparse=True); s.n=n
+    # plain Python numbers keep the grids in 32 bits: half the memory and time
     def ell(s,c,r,rx=0):
+        c=[float(v) for v in c]; r=[float(v) for v in r]
         x=s.x-c[0];y=s.y-c[1];z=s.z-c[2]
-        if rx: cs,sn=np.cos(rx),np.sin(rx); y,z=y*cs+z*sn,-y*sn+z*cs
+        if rx: cs,sn=float(np.cos(rx)),float(np.sin(rx)); y,z=y*cs+z*sn,-y*sn+z*cs
         k0=L(x/r[0],y/r[1],z/r[2]); k1=L(x/r[0]**2,y/r[1]**2,z/r[2]**2); return k0*(k0-1)/np.maximum(k1,1e-6)
-    def sph(s,c,r): return L(s.x-c[0],s.y-c[1],s.z-c[2])-r
+    def sph(s,c,r): c=[float(v) for v in c]; return L(s.x-c[0],s.y-c[1],s.z-c[2])-r
     def cap(s,a,b,r0,r1):
-        a=np.array(a,float);b=np.array(b,float);d=b-a; t=np.clip(((s.x-a[0])*d[0]+(s.y-a[1])*d[1]+(s.z-a[2])*d[2])/(d@d),0,1)
+        a=np.array(a,float);b=np.array(b,float);d=b-a; q=float(d@d); a=a.tolist(); d=d.tolist(); r0=float(r0); r1=float(r1); t=np.clip(((s.x-a[0])*d[0]+(s.y-a[1])*d[1]+(s.z-a[2])*d[2])/q,0,1)
         return L(s.x-a[0]-t*d[0],s.y-a[1]-t*d[1],s.z-a[2]-t*d[2])-(r0+(r1-r0)*t)
     def path(s,P,R,k=.03):
         o=None

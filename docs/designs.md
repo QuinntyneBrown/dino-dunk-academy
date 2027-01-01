@@ -15,6 +15,8 @@ how it looks.
 The link uses the project ID, not its name. Use this project for all design work,
 and do not create a second one.
 
+[Round 3](design-rounds/round-03.md) is in progress: the same screens with cuter characters, on [Round 3 Cute Cast](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=aGmJFinD3mb75xHAH395Z2).
+
 Round 2 has a new logo and wordmark, and brings the logo to life as Bounce, the small dinosaur a
 child taps to start. The owner has not reviewed it. Earlier versions are kept unchanged:
 

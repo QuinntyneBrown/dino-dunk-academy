@@ -33,7 +33,8 @@ if POSE:                                                            # round 1: a
         if WHO!='rex': i=t.index('tq=smin(mg2'); j=t.index('; smooth(mg2.mesh(tq'); t=t[:i]+'tq=mg2.ell((0,-.98,-.80),(.34,.34,.07),-.1)'+t[j:]
 for a,b in C.items(): t=t.replace("'%s'"%a,"'%s'"%b)
 if J: t=t.replace("'#c4152f'","'%s'"%J)
-if Q<1: pass
+if CUTE: t=cute.dino(t,WHO)
 exec(t); studio()
+if CUTE: cute.small(TRIKE)
 for o in TRIKE: o.matrix_world=Ro(math.radians(10 if WHO=='rex' else 18 if POSE=='wait' else -8),4,'Z')@Ro(math.radians(-5 if WHO=='rex' else 6),4,'Y')@o.matrix_world
 aim((1.2,-16.4,-3.6),(0,0,-1.1),60); shoot(OUT,RES,int(RES*1.2),SPP)

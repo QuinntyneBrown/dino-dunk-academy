@@ -22,6 +22,15 @@ A beautiful, joyful basketball game that teaches numbers and spelling to childre
 - Reference for feel: https://github.com/QuinntyneBrown/RIMLIGHT, a street basketball game this audience already enjoys. Study its energy, character select, courts, shot timing, tricks, specials, crowd and sound, and bring that arcade excitement here in a gentler form. Do not copy its code or assets unless the repository's licence notices allow it.
 - It must feel like a real game, not a worksheet with a basketball picture. Every answer causes basketball action: a pass, dribble move, alley-oop, dunk or buzzer beater.
 
+## Art quality: the owner rejected round 0
+The first "Round 0 Game" design was rejected outright on 31 December 2026, above all the girl. She and the dinosaur were flat clip art coded from basic shapes, stiff, with the same face and pose on every hero, in an empty lilac scene. Do not refine that design. Replace it. This section wins over any earlier art or style choice.
+- Never draw characters, courts or scenery from hand-coded SVG, CSS or basic shapes, not even as a stand-in. Code draws only simple controls and icons.
+- Heroes, dinosaurs and courts are rendered 3D art at the level of a modern animated film: soft skin, real hair, cloth, strong light and a clear silhouette. Each hero has her own face, body, pose, attitude and sense of humour.
+- The player is inside the action: a packed arena with lights, glossy floor, crowd, depth and a low, moving camera. An empty pale background is a failure.
+- Learn from the best, side by side in every round: see "Art bar" in the design benchmark. Take their quality, never their characters or artwork.
+- Show one finished hero and one finished play scene to the owner first. Do not design any other screen until the owner says yes to both.
+- If good art cannot be made with the tools available, stop and say so. Do not fill the gap with clip art.
+
 ## Simple first, deeper on request
 The owner's rule for every screen, and it wins over any wish to show more. Build the interface like an onion and reveal one layer at a time.
 - Layer 1, play: one focal point, one main action and only what is needed right now. During a play, that is the court, the question and its answers.

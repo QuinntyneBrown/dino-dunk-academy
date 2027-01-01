@@ -41,6 +41,23 @@ Limits to keep in mind:
   ones arrive. Change `page=1` in the address to find it. Change `us` to `gb` for the UK.
 - Scores are one reviewer's judgement against the anchors below. No child took part.
 
+## Art bar
+
+Added on 2026-12-31 after the owner rejected round 0. Judged from the App Store screenshots on each page.
+
+| Game | What to match or beat |
+| --- | --- |
+| [Disney Dreamlight Valley](https://apps.apple.com/us/app/disney-dreamlight-valley/id6456945575) | Film-like light, depth and a hero seen from behind inside the world |
+| [Dunk City Dynasty](https://apps.apple.com/us/app/dunk-city-dynasty/id1555216030) | Characters with attitude, big poses, a bright stylised 3D court |
+| [Mini Basketball](https://apps.apple.com/us/app/mini-basketball/id1533967522) | Small 3D players that stay readable, a full crowd, a real court |
+| [My Talking Angela 2](https://apps.apple.com/us/app/my-talking-angela-2/id1536584509) | Large expressive face and strong appeal for girls |
+| [Hot Wheels Unlimited](https://apps.apple.com/us/app/hot-wheels-unlimited/id1523486249) | Camera low in the action, speed, saturated colour |
+| [Sonic Dash Run](https://apps.apple.com/us/app/sonic-dash-run/id582654048) | A rich 3D world with the hero large and in motion |
+| [Toca Boca World](https://apps.apple.com/us/app/toca-boca-world-game-play/id1208138685) | Every character has her own hair, clothes and personality |
+| [Prodigy Math](https://apps.apple.com/us/app/prodigy-math-game/id950795722) | Painted characters with lively acting. Its question screen is the weak part |
+
+What they share and round 0 lacked: a lit world with depth, characters who act, and a camera inside the action.
+
 ## The apps
 
 | App | Role here | Evidence | Platform |

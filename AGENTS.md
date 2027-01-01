@@ -175,6 +175,8 @@ These come from the brief and are not open to change:
 
 ### Interface and accessibility
 
+- **Art:** rendered 3D art of film quality. Never characters or scenery made from hand-coded SVG or basic shapes. Get the
+  owner's yes on one hero and one play scene first. See "Art quality" in the [brief](docs/project-brief.md).
 - Simple first, deeper on request. Each first layer has one focal point, one main
   action and at most two choices besides the answers or letters of a play.
   Reveal the rest one tap deeper, with one tap back. Follow the brief's "Simple

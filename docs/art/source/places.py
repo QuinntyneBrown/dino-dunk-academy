@@ -151,20 +151,24 @@ else:
         for row in range(3):
             for x in np.arange(-230,240,27): far(x+rng.uniform(-5,5),215+row*50,13)
     elif R2:
-        # round 2: a big game in the neighbourhood. Full stands, flags and the skyline in late sun
+        # round 2: a game in the neighbourhood. Two rows of friends at the boards, then trees, houses and the skyline in late sun
         rng=np.random.default_rng(7); A_=open('arena.py').read(); A_=A_[A_.index('# crowd'):]; exec(A_[:A_.index('stepm=M(')],globals())
         kits[:]=[RGB(h) for h in ('#c4122e','#c4122e','#e8e4ee','#5a22b8','#1c1626','#f2b23a','#8b4cf0')]
         wood=M('bench','#e9dff2',.6,0); leg=M('leg','#4a2490',.6)
-        for row in range(9):
+        for row in range(2):
             x_=-35-row*2.9; z=FZ+1.2+row*1.75; box(x_-.9,33,z-1.5,2.0,190,.35,wood,.05); box(x_-1.7,33,z-3.2,.3,190,1.8,leg,0)
-            for y in np.arange(-55,126,2.15): person(x_+rng.normal()*.2,y+rng.normal()*.3,z+.3+rng.normal()*.12,1.18)
+            for y in np.arange(-55,126,2.5):
+                if rng.random()<.72: person(x_+rng.normal()*.2,y+rng.normal()*.3,z+.3+rng.normal()*.12,1.18)
             y_=72+row*2.9; box(0,y_+.9,z-1.5,150,2.0,.35,wood,.05); box(0,y_+1.7,z-3.2,150,.3,1.8,leg,0)
-            for x in np.arange(-32,70,2.15): person(x+rng.normal()*.3,y_+rng.normal()*.2,z+.3+rng.normal()*.12,1.18)
+            for x in np.arange(-32,70,2.5):
+                if rng.random()<.72: person(x+rng.normal()*.3,y_+rng.normal()*.2,z+.3+rng.normal()*.12,1.18)
         cm=bpy.data.meshes.new('crowd'); cm.from_pydata(np.concatenate(VV),[],np.concatenate(FF).tolist()); cm.polygons.foreach_set('use_smooth',np.ones(len(cm.polygons),bool)); a_=cm.color_attributes.new('c','FLOAT_COLOR','POINT'); cc=np.concatenate(CC); a_.data.foreach_set('color',np.concatenate([cc,np.ones((len(cc),1))],1).astype(np.float32).ravel())
         cmt=M('crowdm','#ffffff',.75,sheen=.2); N=cmt.node_tree.nodes; q=N.new('ShaderNodeAttribute'); q.attribute_name='c'; cmt.node_tree.links.new(q.outputs[0],N['Principled BSDF'].inputs['Base Color']); cm.materials.append(cmt); sc.collection.objects.link(bpy.data.objects.new('crowd',cm))
         box(-33,33,FZ,.5,190,2.0,M('board','#8f1026',.4,0,coat=.4),.05); box(0,70.5,FZ,150,.5,2.0,bpy.data.materials['board'],.05)
-        for t in np.linspace(0,1,14): tree(-72+rng.uniform(-4,4),-50+t*190,rng.uniform(1.9,2.5))
-        for x in np.arange(-60,60,16): tree(x,112+rng.uniform(-4,5),rng.uniform(1.9,2.4))
+        for t in np.linspace(0,1,17): tree(-50+rng.uniform(-3,3),-50+t*150,rng.uniform(.85,1.2))
+        for x in np.arange(-40,60,10): tree(x,88+rng.uniform(-3,4),rng.uniform(.85,1.15))
+        for y in np.arange(-40,130,19): house(-76,y,math.pi/2,1.2)
+        for x in np.arange(-60,70,19): house(x,112,0,1.2)
         for row in range(3):
             for y in np.arange(-190,330,25): far(-215-row*50,y+rng.uniform(-5,5),10.5)
         con=M('con','#efe6f4',.5,0); tx,ty=-190,52; cyl(tx,ty,FZ,6,84,con,1.9); cyl(tx,ty,FZ+62,3,6,con,9); cyl(tx,ty,FZ+68,9.5,5,M('pod','#d42a44',.4)); cyl(tx,ty,FZ+73,9,4,con,3); cyl(tx,ty,FZ+82,1.2,26,con,.2)

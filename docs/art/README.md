@@ -47,14 +47,14 @@ Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictu
 | Picture | Use |
 | --- | --- |
 | `bounce-wait`, `bounce-cheer` | Bounce, the logo come to life: a small dinosaur whose body is the ball. It waits to be tapped, and cheers after a basket |
-| `sign-line` | The name as a 3D sign that hangs above the court |
+| `sign-line` | The name as a 3D sign that hangs above the court on two rods. The rods are long enough to lower it on an upright phone |
 | `sign` | The first version of that sign, which stood on the court with an open "o". The designs no longer use it |
 | `juno-cheer`, `amara-cheer`, `safiya-cheer`, `mei-cheer` | Each hero cheering after a basket, with both feet on the floor |
 | `juno-ready`, `amara-ready`, `safiya-ready`, `mei-ready` | Each hero waiting in her own way. They differ in height, build, face and stance |
 | `juno-shot`, `amara-shot`, `safiya-shot`, `mei-shot` | The same four just after they let the ball go |
 | `juno-oops`, `amara-oops`, `safiya-oops`, `mei-oops` | The same four after a near miss |
 | `juno-leap`, `amara-leap`, `safiya-leap`, `mei-leap`, and the same four with `-hold` | Going up with the ball, and standing with it, in the round 2 light and with the round 2 faces |
-| `court-side` | The daytime court, now with full stands, a skyline and a pale, softened crowd |
+| `court-side` | The daytime court: houses, trees and a skyline, with two rows of friends at the boards |
 | `plate-side` | The arena again, with fewer and dimmer lights behind the question |
 | `hoop-day-clear`, `hoop-night-clear` | Each new place without its net. The net, rim and ball layers from round 1 lie over it |
 
@@ -65,7 +65,7 @@ The round 2 logo and wordmark are vectors in [brand](brand/). Gaps such as the e
 | File | Use |
 | --- | --- |
 | [logo.svg](brand/logo.svg), [logo-on-dark.svg](brand/logo-on-dark.svg) | The logo on light and on dark |
-| [logo-16.svg](brand/logo-16.svg) | The same animal drawn again on a 16-unit grid, for 24 px and below |
+| [logo-16.svg](brand/logo-16.svg) | The same animal drawn again, pixel by pixel, for 16 px: three spikes, a whole ball, an eye and an open mouth |
 | [logo-one-colour.svg](brand/logo-one-colour.svg) | One ink |
 | [wordmark.svg](brand/wordmark.svg), [wordmark-line.svg](brand/wordmark-line.svg), [wordmark-one-colour.svg](brand/wordmark-one-colour.svg) | The name stacked, in a line and in one ink |
 

@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(loader, "FetchAssetLoader", "Adapter", "Three attempts")
+  Component(stand, "StandIn", "React, SVG", "Simple replacement")
+  Component(notready, "NotReadyScene", "React", "Offers a ready activity")
+  Component(bound, "PlayErrorBoundary", "React", "Catches code errors")
+  Component(rec, "RecoveryScene", "React", "One way back")
+  Component(guard, "errorLoopGuard", "TypeScript", "Prevents a loop")
+  Component(ans, "isAnswerable", "Pure function", "Skips a bad item")
+  Component(log, "FaultLog", "Port", "Last 20 faults")
+  Component(info, "GameInfoSection", "React", "Shows and copies faults")
+}
+Rel(loader, stand, "Falls back to")
+Rel(loader, notready, "Shows when a group fails")
+Rel(bound, guard, "Asks where to return")
+Rel(guard, rec, "Chooses the target of")
+Rel(loader, log, "Reports to")
+Rel(bound, log, "Reports to")
+Rel(ans, log, "Reports to")
+Rel(info, log, "Reads")
+@enduml

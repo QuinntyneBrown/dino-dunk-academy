@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: play a match to the buzzer
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "BigGameScreen" as screen
+  participant "CourtStage" as stage
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "matchSession" as match
+  participant "LearningEngine" as engine
+  participant "RewardService" as rewards
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+end box
+child -> screen : Start, and skip or watch the introduction
+loop plays 1 to 9
+  screen -> engine : next(track from play order)
+  child -> screen : Completes the play
+  screen -> match : playCompleted(outcome)
+  match -> match : Streak of 3 earns a special (L2-011)
+  screen -> stage : Action or special move
+  screen -> progress : Save match (L2-010)
+end
+screen -> stage : Dim lights, crowd rises (L2-012)
+child -> screen : Completes the final play on any try
+screen -> match : playCompleted(outcome)
+match --> screen : result, player ahead (L2-013)
+screen -> stage : Winning basket with the buzzer
+screen -> rewards : award(summary)
+rewards --> screen : Stars and new items
+screen -> child : Celebration and one next step
+@enduml

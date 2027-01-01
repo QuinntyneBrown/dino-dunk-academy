@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(parent, "Parent", "Sees progress and changes settings")
+Person(child, "Child", "Plays, aged 6 to 9")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(launch, "Launcher", "PowerShell or Perl", "Serves dist on the same computer")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+}
+Rel(parent, launch, "Double-clicks")
+Rel(launch, files, "Serves from dist", "127.0.0.1:41735")
+Rel(launch, app, "Opens in the default browser")
+Rel(child, app, "Plays")
+Rel(app, store, "Keeps progress under one address in")
+@enduml

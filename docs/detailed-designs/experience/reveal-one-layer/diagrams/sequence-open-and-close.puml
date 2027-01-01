@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: open and close a layer
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "Screen" as screen
+  participant "useLayer" as hook
+  participant "LayerHost" as hostc
+end box
+child -> screen : Tap a picture cue
+screen -> hook : open(layer)
+hook -> hook : Push one history entry
+hook -> hostc : Show the layer, move focus in
+hostc --> child : Deeper content (L2-070)
+alt tap back, Escape or browser Back
+  child -> hook : close
+  hook -> hostc : Remove the layer
+  hostc -> screen : Return focus to the cue
+else layer files fail
+  hostc -> hook : close
+  hook --> child : First layer still works
+end
+@enduml

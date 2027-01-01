@@ -1,0 +1,57 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface ProgressStore {
+  +read(): ReadResult
+  +write(save): WriteResult
+  +clear(): ClearResult
+  +onExternalChange(listener): Unsubscribe
+}
+class LocalProgressStore {
+  -prefix: string
+  -lastRevision: number
+}
+class MemoryProgressStore
+class ProgressService {
+  -save: Save
+  +current(): Save
+  +commit(change): void
+  +flush(): void
+  +reset(): ResetResult
+  +subscribe(listener): Unsubscribe
+}
+class Save {
+  +format: 1
+  +revision: number
+  +lastPlayed: string
+}
+class LearnerState
+class Rewards
+class Choices
+class Settings
+class ResumePoint {
+  +activity: ActivityId
+  +courtId: string
+  +startedOn: string
+  +itemKey: string
+}
+ProgressStore <|.. LocalProgressStore
+ProgressStore <|.. MemoryProgressStore
+ProgressService --> ProgressStore
+ProgressService *-- Save
+Save *-- LearnerState
+Save *-- Rewards
+Save *-- Choices
+Save *-- Settings
+Save *-- "0..1" ResumePoint
+@enduml

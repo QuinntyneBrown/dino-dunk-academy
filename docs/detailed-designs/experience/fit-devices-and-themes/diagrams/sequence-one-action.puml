@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: one action from any input
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "Control" as control
+  participant "PointerGuard" as guard
+  participant "PlayScreen" as screen
+end box
+alt tap, click, Enter or Space
+  child -> control : Activate
+  control -> guard : claim(pointer)
+  guard --> control : Granted
+  control -> screen : action (L2-040)
+else drag to the hoop
+  child -> control : Press, move and release
+  control -> guard : claim(pointer)
+  alt released on the hoop
+    control -> screen : action
+  else released elsewhere or cancelled
+    control --> child : Ball returns, no miss
+  end
+else second finger
+  child -> control : Press
+  control -> guard : claim(pointer)
+  guard --> control : Refused
+end
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "ParentScreen", "React", "Gate or corner")
+  Component(gate, "AdultGate", "React", "Written multiplication")
+  Component(sum, "ParentSummary", "React", "Short first layer")
+  Component(prog, "ProgressSection", "React", "Progress by skill")
+  Component(set, "SettingsSection", "React", "Game settings")
+  Component(info, "GameInfoSection", "React", "Privacy, offline state and faults")
+  Component(reset, "ResetDialog", "React", "Two-step erase")
+  Component(report, "progressReport", "Pure function", "Builds rows from learner state")
+  Component(progress, "ProgressService", "TypeScript", "Supplies, saves and erases")
+}
+Rel(screen, gate, "Shows first")
+Rel(screen, sum, "Shows after the gate")
+Rel(sum, prog, "Opens")
+Rel(sum, set, "Opens")
+Rel(sum, info, "Opens")
+Rel(set, reset, "Opens")
+Rel(prog, report, "Builds rows with")
+Rel(set, progress, "Saves settings in")
+Rel(reset, progress, "Erases through")
+@enduml

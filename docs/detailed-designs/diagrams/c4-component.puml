@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Layers inside the game app
+
+Container_Boundary(app, "Game app") {
+  Component(screens, "Screens", "React, src/screens", "One folder for each route")
+  Component(ui, "Shared interface", "React, src/ui and src/stage", "Layers, controls, court and characters")
+  Component(play, "Play sessions", "Pure TypeScript, src/play", "Rounds, matches, attempts and rewards")
+  Component(engine, "Learning engine", "Pure TypeScript, src/engine", "Items, levels and review")
+  Component(ports, "Ports", "Interfaces, src/ports", "Progress, content, speech, sound, files, offline, faults")
+  Component(adapters, "Adapters", "TypeScript, src/platform", "Browser versions of the ports")
+}
+Rel(screens, ui, "Composes")
+Rel(screens, play, "Sends events to")
+Rel(play, engine, "Requests items from")
+Rel(screens, ports, "Uses")
+Rel(adapters, ports, "Implement")
+Rel(engine, ports, "Reads content through")
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(parent, "Parent", "Sees progress and changes settings")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+}
+Rel(child, app, "Returns to play in")
+Rel(parent, app, "Reads and copies faults in")
+Rel(app, files, "Retries files from", "fetch")
+Rel(app, store, "Keeps the last 20 faults in")
+@enduml

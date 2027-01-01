@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "SpellAndScoreScreen", "React", "Runs one word")
+  Component(ball, "LetterBall", "React", "Tap, drag or key target")
+  Component(drag, "useDragToHoop", "React hook", "Tracks one pointer")
+  Component(attempt, "spellingAttempt", "Pure reducer", "Checks letters in order")
+  Component(build, "buildLetterBalls", "Pure function", "Adds extras and shuffles")
+  Component(slots, "WordSlots", "React", "Shows filled and empty places")
+  Component(narr, "Narrator", "TypeScript", "Speaks with the word hidden in captions")
+  Component(stage, "CourtStage", "React, SVG", "Dribbles and shoots")
+}
+Rel(ball, drag, "Uses")
+Rel(ball, screen, "Sends shoot to")
+Rel(screen, attempt, "Checks letters with")
+Rel(screen, build, "Creates balls with")
+Rel(screen, slots, "Updates")
+Rel(screen, narr, "Speaks through")
+Rel(screen, stage, "Plays actions on")
+@enduml

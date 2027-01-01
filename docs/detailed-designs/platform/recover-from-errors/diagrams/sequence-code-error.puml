@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: an unexpected error
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayErrorBoundary" as bound
+  participant "RecoveryScene" as rec
+  participant "errorLoopGuard" as guard
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "FaultLog" as log
+end box
+bound -> bound : Catch the error, save untouched
+bound -> log : CODE-RENDER
+bound -> guard : nextRecovery(errors, now)
+alt first error
+  guard --> rec : map
+  child -> rec : Tap the one control (L2-065)
+  rec -> child : Map
+else again within 10 s
+  guard --> rec : opening
+  child -> rec : Tap the one control
+  rec -> child : Opening screen
+end
+@enduml

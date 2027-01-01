@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class ScreenFrame <<component>> {
+  +title: string
+  +heading: string
+}
+class FocusScope <<component>> {
+  +opener?: HTMLElement
+  +onEscape(): void
+}
+class LiveStatus <<component>> {
+  +announce(message): void
+}
+class CaptionBar <<component>> {
+  +utterance?: Utterance
+  +minimumMs: 2000
+}
+interface MotionPolicy {
+  +reduced: boolean
+  +allows(kind): boolean
+}
+enum MotionKind {
+  essential
+  camera
+  parallax
+  shake
+  fallingConfetti
+  ambientLoop
+}
+class maskWord <<function>> {
+  +(text, word): string
+}
+ScreenFrame *-- LiveStatus
+ScreenFrame *-- CaptionBar
+ScreenFrame o-- FocusScope
+CaptionBar ..> maskWord : uses
+LiveStatus ..> maskWord : uses
+MotionPolicy ..> MotionKind : decides on
+@enduml

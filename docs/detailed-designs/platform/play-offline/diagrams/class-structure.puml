@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface OfflineService {
+  +start(): void
+  +pause(): void
+  +resume(): void
+  +state(): OfflineState
+  +has(activity, league): Promise<boolean>
+}
+class BrowserOfflineService
+class NoOfflineService
+class DownloadQueue {
+  -active: 0..2
+  +next(manifest, cached): ManifestFile[]
+}
+class OfflineManifest {
+  +release: string
+  +totalBytes: number
+}
+class ManifestFile {
+  +path: string
+  +sha256: string
+  +bytes: number
+  +group: shell | LeagueId | shared
+}
+class OfflineState {
+  +kind: notStarted | downloading | ready | unavailable
+}
+OfflineService <|.. BrowserOfflineService
+OfflineService <|.. NoOfflineService
+BrowserOfflineService *-- DownloadQueue
+DownloadQueue ..> OfflineManifest : compares with cache
+OfflineManifest *-- "*" ManifestFile
+OfflineService ..> OfflineState : reports
+@enduml

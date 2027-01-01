@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface LauncherServer {
+  +port: 41735
+  +root: dist
+  +handle(request): Response
+}
+class PowerShellServer {
+  +TcpListener loopback
+}
+class PerlServer {
+  +IO_Socket_INET loopback
+}
+class Request {
+  +method: GET | HEAD
+  +path: string
+  +host: string
+}
+class Response {
+  +status: 200 | 403 | 404 | 405
+  +contentType: string
+}
+class Starter {
+  +hasBuild(): boolean
+  +isRunning(): boolean
+  +openBrowser(): void
+}
+LauncherServer <|.. PowerShellServer
+LauncherServer <|.. PerlServer
+LauncherServer ..> Request : checks
+LauncherServer ..> Response : returns
+Starter --> LauncherServer : starts one
+@enduml

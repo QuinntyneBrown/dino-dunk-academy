@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(early, "earlyTap", "Inline script", "Keeps a tap made before hydration")
+  Component(tip, "TipOffScreen", "React", "Opening, shot and celebration")
+  Component(shot, "firstShot", "Pure reducer", "Allows one basket")
+  Component(ret, "resolveReturn", "Pure function", "Finds the last place")
+  Component(choose, "ChooseTeamScreen", "React", "Hero and dino choice")
+  Component(stage, "CourtStage", "React, SVG", "Plays the shot")
+  Component(narr, "Narrator", "TypeScript", "Speaks one line at a time")
+  Component(progress, "ProgressService", "TypeScript", "Reads and saves state")
+}
+Rel(early, tip, "Hands over the tap to")
+Rel(tip, shot, "Sends input to")
+Rel(tip, ret, "Asks where play leads")
+Rel(tip, stage, "Plays the shot on")
+Rel(tip, narr, "Speaks through")
+Rel(tip, choose, "Opens after the basket")
+Rel(choose, progress, "Saves choices in")
+Rel(ret, progress, "Reads the save from")
+@enduml

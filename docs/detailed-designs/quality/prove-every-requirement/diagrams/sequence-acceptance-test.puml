@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: prove one criterion first
+
+actor Contributor as dev
+box "Build - Node.js pipeline" #D1FADF
+  participant "Spec" as spec
+  participant "Page object" as pageo
+  participant "NetworkGuard" as guard
+  participant "static-server" as srv
+end box
+box "Frontend - Game app interface" #E0F2FE
+  participant "Game app" as app
+end box
+dev -> spec : Write the test for one criterion
+dev -> spec : Run
+spec -> srv : Load dist
+spec --> dev : Fails, behaviour is missing (red)
+dev -> app : Smallest change
+dev -> spec : Run again
+spec -> guard : Route every request (L2-068)
+spec -> pageo : Act as the child
+pageo -> app : Tap, click or press
+app --> spec : Visible outcome
+guard --> spec : No outside request
+spec --> dev : Passes (green)
+dev -> spec : Refactor, then run npm test (L2-069)
+@enduml

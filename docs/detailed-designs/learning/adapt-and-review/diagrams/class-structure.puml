@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface LearningEngine {
+  +next(state, track, at): Selection
+  +record(state, outcome, at): LearnerState
+}
+class LearnerState {
+  +gameDay: number
+  +lastLocalDate: string
+}
+class TrackState {
+  +level: Level
+  +quickRun: number
+  +cleanRun: number
+  +missRun: number
+  +placing: boolean
+  +offerHint: boolean
+}
+class ReviewEntry {
+  +itemKey: string
+  +stage: 0..3
+  +dueAfterItems?: number
+  +dueGameDay?: number
+}
+class AdaptationSettings {
+  +quickRunToRise: 5
+  +cleanRunToRise: 8
+  +missesToDrop: 2
+  +reviewShare: 0.3
+}
+class ItemOutcome {
+  +misses: 0..2
+  +hintUsed: boolean
+  +activeMs: number
+}
+LearningEngine ..> LearnerState : returns new
+LearningEngine ..> ItemOutcome : reads
+LearningEngine --> AdaptationSettings : uses
+LearnerState "1" *-- "2" TrackState
+LearnerState "1" *-- "*" ReviewEntry
+@enduml

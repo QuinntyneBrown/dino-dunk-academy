@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class MatchState {
+  +order: TrackId[]
+  +index: number
+  +phase: MatchPhase
+  +playerScore: number
+  +rivalScore: number
+  +streak: number
+  +special: none | ready | armed
+  +firstTry: number
+}
+enum MatchPhase {
+  intro
+  play
+  action
+  finale
+  result
+}
+class matchSession <<function>> {
+  +(state, event): MatchState
+}
+class rivalScore <<function>> {
+  +(playsDone, playerScore): number
+}
+class ItemOutcome
+class MatchSummary {
+  +courtId: string
+  +stars: 1..3
+  +playerScore: number
+  +rivalScore: number
+}
+MatchState --> MatchPhase
+MatchState *-- "0..10" ItemOutcome
+matchSession ..> MatchState : returns new
+matchSession ..> rivalScore : uses
+MatchState ..> MatchSummary : becomes at result
+@enduml

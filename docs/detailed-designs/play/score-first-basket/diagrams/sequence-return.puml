@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: return in one tap
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "TipOffScreen" as tip
+  participant "Router" as router
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "resolveReturn" as ret
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+end box
+child -> tip : Tap play
+tip -> progress : Current save
+progress --> tip : Save
+tip -> ret : resolveReturn(save, today)
+alt activity from today
+  ret --> tip : resume
+  tip -> router : Open the activity at its play
+else activity from an earlier day
+  ret --> tip : choice
+  tip -> child : Speak continue or map (L2-047)
+else no activity
+  ret --> tip : map
+  tip -> router : Open the map
+end
+@enduml

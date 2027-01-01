@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(parent, "Parent", "Sees progress and changes settings")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+}
+System_Ext(os, "Device settings", "Theme and motion preferences")
+Rel(child, app, "Plays with any ability in")
+Rel(parent, app, "Sets captions and motion in")
+Rel(app, store, "Keeps caption and motion choices in")
+Rel(app, os, "Reads the motion preference from", "media query")
+@enduml

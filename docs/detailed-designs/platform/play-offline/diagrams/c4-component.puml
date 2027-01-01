@@ -1,0 +1,25 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(svc, "OfflineService", "Port and adapter", "Starts and reports")
+  Component(queue, "DownloadQueue", "TypeScript", "Two at a time, pausable")
+  Component(state, "OfflineState", "React", "Parent corner text")
+  Component(play, "Play sessions", "TypeScript", "Pause downloads during action")
+}
+Container_Boundary(sw, "Service worker") {
+  Component(fetchh, "fetch handler", "TypeScript", "Cache first")
+  Component(inst, "install handler", "TypeScript", "Stores a whole shell")
+  Component(act, "activate handler", "TypeScript", "Removes old releases")
+}
+ContainerDb(cache, "Offline cache", "Cache Storage", "Shell and media")
+Rel(svc, queue, "Runs")
+Rel(play, queue, "Pauses and resumes")
+Rel(state, svc, "Reads")
+Rel(queue, fetchh, "Requests missing files through")
+Rel(inst, cache, "Writes the shell to")
+Rel(fetchh, cache, "Reads and writes")
+Rel(act, cache, "Cleans")
+@enduml

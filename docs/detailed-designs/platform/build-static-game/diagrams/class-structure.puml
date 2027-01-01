@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface BuildStep {
+  +name: string
+  +run(context): Promise<void>
+}
+class BuildContext {
+  +workDir: .build
+  +outDir: dist
+  +release: Release
+}
+class RouteFile {
+  +id: RouteId
+  +file: string
+  +title: string
+  +heading: string
+}
+class Release {
+  +app: string
+  +release: string
+  +builtAt: string
+}
+class BuildError {
+  +step: string
+  +file: string
+  +expected: string
+}
+class ValidateContent
+class Prerender
+class Finalize
+class CheckOutput
+BuildStep <|.. ValidateContent
+BuildStep <|.. Prerender
+BuildStep <|.. Finalize
+BuildStep <|.. CheckOutput
+BuildStep ..> BuildContext : reads
+BuildStep ..> BuildError : throws
+Prerender --> "9" RouteFile
+Finalize --> Release : writes
+@enduml

@@ -72,6 +72,7 @@ code, build, linter, Git hook or CI workflow yet.
 | [docs/issues/](docs/issues/README.md) | Numbered issues, their index and template |
 | [tools/issues-viewer/](tools/issues-viewer/) | The local issues viewer and its tests |
 | [package.json](package.json) | npm commands and development dependencies |
+| [docs/detailed-designs/](docs/detailed-designs/README.md) | Architecture, feature designs, build order and requirement coverage |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 | [README.md](README.md) | Public overview, quick start, checks and contribution steps |
@@ -82,12 +83,13 @@ Planned documentation, at the paths the skills use:
 | Planned path | Contents |
 | --- | --- |
 | `docs/journeys.md` | User journeys with effort and completion |
-| `docs/detailed-designs/<subsystem>/<feature>/README.md` | Detailed designs |
 | `docs/mocks/`, `docs/design-system/` | HTML mocks, design tokens and components |
 | `docs/definition-of-done.md` | The checklist the skills link to |
 
-The detailed design decides the application's folder layout and static generator.
-Record both here once they exist.
+The designs choose `vite-react-ssg` 0.9.3 as the static generator. They also set the
+[folder layout](docs/detailed-designs/README.md#technology-and-folders), exact
+versions and test doubles. Follow them, and update a design in the same commit when
+the code needs to differ. None of these application folders exists yet.
 
 ## Setup
 

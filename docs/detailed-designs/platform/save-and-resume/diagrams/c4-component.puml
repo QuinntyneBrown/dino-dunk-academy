@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screens, "Screens and sessions", "React, TypeScript", "Commit completed plays")
+  Component(svc, "ProgressService", "TypeScript", "Current save and subscribers")
+  Component(port, "ProgressStore", "Port", "Read, write and clear")
+  Component(local, "LocalProgressStore", "Adapter, localStorage", "Two slots with checksums")
+  Component(mem, "MemoryProgressStore", "Adapter", "Blocked storage and tests")
+  Component(parse, "parseSave", "Zod", "Checks and repairs")
+  Component(mig, "migrations", "Pure functions", "Convert past formats")
+  Component(merge, "mergeSaves", "Pure function", "Joins two tabs")
+}
+Rel(screens, svc, "Commit to")
+Rel(svc, port, "Reads and writes through")
+Rel(local, port, "Implements")
+Rel(mem, port, "Implements")
+Rel(local, parse, "Checks text with")
+Rel(parse, mig, "Converts with")
+Rel(svc, merge, "Joins tabs with")
+@enduml

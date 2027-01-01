@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: record an outcome
+
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "PlaySession" as session
+  participant "LearningEngine" as engine
+  participant "adaptLevel" as adapt
+  participant "ReviewScheduler" as review
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+end box
+session -> engine : record(state, outcome, moment)
+engine -> adapt : Apply L2-024 rules
+adapt --> engine : New TrackState
+alt item had a miss
+  engine -> review : Enter stage 0 (L2-025)
+else first-try success on a review item
+  engine -> review : Advance or retire the entry
+end
+review --> engine : New entries
+engine --> session : New LearnerState
+session -> progress : Commit state
+@enduml

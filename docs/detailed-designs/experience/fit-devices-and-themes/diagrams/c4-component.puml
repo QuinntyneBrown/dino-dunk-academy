@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(boot, "themeBoot", "Inline script", "Sets the theme before paint")
+  Component(theme, "ThemeProvider", "React", "Follows settings and device")
+  Component(layout, "PlayLayout", "React, CSS grid", "Places court and choices")
+  Component(act, "useAction", "React hook", "Tap, click and key")
+  Component(drag, "useDragToHoop", "React hook", "Optional drag")
+  Component(keys, "usePlayKeys", "React hook", "Shortcuts inside play")
+  Component(guard, "PointerGuard", "TypeScript", "One pointer for each item")
+  Component(screen, "Play screens", "React", "Receive one action event")
+}
+Rel(boot, theme, "Hands the theme to")
+Rel(screen, layout, "Arranged by")
+Rel(act, guard, "Claims a pointer from")
+Rel(drag, guard, "Claims a pointer from")
+Rel(act, screen, "Sends an action to")
+Rel(drag, screen, "Sends an action to")
+Rel(keys, screen, "Sends an action to")
+@enduml

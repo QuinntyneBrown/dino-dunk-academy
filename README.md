@@ -5,8 +5,9 @@ to 9. The player joins a dino basketball academy in Toronto, trains with friendl
 dinosaur teammates and wins games by solving number and spelling plays.
 
 > **Status: planning. There is no game to play yet.** This repository holds the
-> project brief, requirements, a link to the design project, instructions for coding
-> agents and a local issues viewer. It has no game code or build. Anything marked *planned* below
+> project brief, requirements, detailed designs, a link to the design project,
+> instructions for coding agents and a local issues viewer. It has no game code or
+> build. Anything marked *planned* below
 > does not exist yet.
 
 ## Contents
@@ -45,8 +46,9 @@ or endorsed by the Toronto Raptors or the NBA.
 | --- | --- |
 | [Project brief](docs/project-brief.md) | The game itself |
 | [Link to the design project](docs/designs.md) | Screen designs |
-| [Instructions for coding agents](AGENTS.md) | Detailed designs |
-| [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | Game build, tests and launchers |
+| [Instructions for coding agents](AGENTS.md) | Game build, tests and launchers |
+| [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | |
+| [Detailed designs](docs/detailed-designs/README.md) | |
 | [Issues](docs/issues/README.md) and their local viewer | |
 | [Agent skills](.agents/skills/) | |
 
@@ -161,6 +163,7 @@ static build. Each test will be written before the code it covers. See the
 | [docs/project-brief.md](docs/project-brief.md) | What the game is, who it is for and its constraints |
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, assumptions and open questions |
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements with acceptance criteria |
+| [docs/detailed-designs/](docs/detailed-designs/README.md) | Architecture, feature designs, build order and requirement coverage |
 | [docs/issues/README.md](docs/issues/README.md) | The issues, how to browse them and how to add one |
 | [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
 | [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Similar apps compared, with a scoring rubric and design targets |
@@ -168,7 +171,7 @@ static build. Each test will be written before the code it covers. See the
 | [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
 | [.claude/skills/](.claude/skills/) | The same guides for Claude Code |
 
-User journeys and detailed designs are planned. Their locations are
+User journeys are planned. Their location is
 listed in
 [AGENTS.md](AGENTS.md#current-state-and-structure).
 

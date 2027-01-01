@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "BigGameScreen", "React", "Shows the match")
+  Component(match, "matchSession", "Pure reducer", "Scores, streak, special and finale")
+  Component(order, "buildPlayOrder", "Pure function", "Mixes both tracks")
+  Component(rival, "rivalScore", "Pure function", "Keeps the match close")
+  Component(engine, "LearningEngine", "Pure TypeScript", "Supplies items")
+  Component(rewards, "RewardService", "Pure TypeScript", "Awards stars and unlocks")
+  Component(result, "MatchResult", "React", "Celebrates")
+  Component(progress, "ProgressService", "TypeScript", "Saves each play")
+}
+Rel(screen, match, "Sends events to")
+Rel(match, order, "Builds plays with")
+Rel(match, rival, "Scores the rival with")
+Rel(screen, engine, "Requests items from")
+Rel(screen, progress, "Saves the match in")
+Rel(screen, result, "Opens after the finale")
+Rel(result, rewards, "Requests awards from")
+@enduml

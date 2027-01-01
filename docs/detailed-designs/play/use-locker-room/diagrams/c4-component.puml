@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(room, "LockerRoomScreen", "React", "Dressed hero, dino and closet")
+  Component(ward, "WardrobeLayer", "React", "One kind of item at a time")
+  Component(stick, "StickerLayer", "React", "Sticker collection")
+  Component(view, "CharacterView", "React, SVG", "Draws hero, outfit and accessory")
+  Component(rewards, "RewardService", "Pure TypeScript", "Applies reward rules")
+  Component(catalog, "ContentCatalog", "Port", "Supplies roster and collection")
+  Component(progress, "ProgressService", "TypeScript", "Stores choices and unlocks")
+}
+Rel(room, ward, "Opens")
+Rel(ward, stick, "Opens")
+Rel(room, view, "Draws with")
+Rel(ward, progress, "Saves choices in")
+Rel(ward, catalog, "Reads items from")
+Rel(rewards, catalog, "Reads rules from")
+Rel(rewards, progress, "Adds unlocks to")
+@enduml

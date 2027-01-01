@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: open a damaged save
+
+box "Frontend - Game app interface" #E0F2FE
+  participant "TipOffScreen" as tip
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as svc
+  participant "LocalProgressStore" as store
+  participant "parseSave" as parse
+  database "localStorage" as ls
+end box
+tip -> svc : Load
+svc -> store : read()
+store -> ls : Both slots
+store -> parse : Newest slot
+alt valid
+  parse --> store : Save
+else damaged
+  store -> parse : Other slot
+  alt other slot valid
+    parse --> store : Save, recovered (L2-048)
+  else both damaged
+    store -> parse : Keep valid sections
+    parse --> store : Repaired save or none
+  end
+end
+store --> svc : ReadResult
+svc --> tip : Normal opening screen
+@enduml

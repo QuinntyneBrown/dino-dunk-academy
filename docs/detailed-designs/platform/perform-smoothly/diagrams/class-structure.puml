@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface AssetLoader {
+  +ready(group, timeoutMs): Promise<ready | failed>
+  +get(path): Promise<AssetResult>
+}
+class FetchAssetLoader {
+  -retries: 2
+}
+class FakeAssetLoader
+class QualityGovernor {
+  -slowMs: number
+  +sample(frameMs): void
+  +quality: Quality
+}
+enum Quality {
+  full
+  lighter
+  plain
+}
+class FrameClock {
+  +subscribe(draw): Unsubscribe
+}
+class ParticleCanvas {
+  -pool: Particle[120]
+  +setQuality(quality): void
+}
+class SizeReport {
+  +group: AssetGroup
+  +gzipBytes: number
+  +largest: string[]
+}
+AssetLoader <|.. FetchAssetLoader
+AssetLoader <|.. FakeAssetLoader
+FrameClock --> QualityGovernor : samples
+QualityGovernor --> Quality
+ParticleCanvas ..> Quality : obeys
+SizeReport ..> AssetLoader : measures groups of
+@enduml

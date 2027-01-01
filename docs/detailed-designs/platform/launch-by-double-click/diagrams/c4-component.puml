@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(launch, "Launcher") {
+  Component(cmd, "Windows starter", ".cmd", "Checks the build and starts the server")
+  Component(ps, "serve.ps1", "PowerShell 5.1", "Serves files on loopback")
+  Component(mac, "macOS starter", ".command", "Checks the build and starts the server")
+  Component(pl, "serve.pl", "Perl", "Serves files on loopback")
+}
+Container(files, "dist folder", "Static files", "The built game")
+System_Ext(browser, "Default browser", "Runs the game")
+Rel(cmd, ps, "Starts")
+Rel(mac, pl, "Starts")
+Rel(ps, files, "Reads")
+Rel(pl, files, "Reads")
+Rel(cmd, browser, "Opens")
+Rel(mac, browser, "Opens")
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(build, "Build pipeline") {
+  Component(csp, "contentSecurityPolicy", "Node.js", "Writes the policy")
+  Component(dep, "check-dependencies", "Node.js", "Audits packages")
+  Component(sec, "secretlint", "Tool", "Finds secrets")
+}
+Container_Boundary(app, "Game app") {
+  Component(route, "routeFromAddress", "Pure function", "Accepts known routes")
+  Component(parse, "parseSave", "Zod", "Accepts known fields")
+  Component(note, "PrivacyNote", "React", "Explains storage")
+  Component(link, "OutsideLink", "React", "Safe link behind the gate")
+  Component(screens, "Screens", "React", "Render text only")
+}
+Rel(csp, screens, "Restricts sources for")
+Rel(route, screens, "Opens")
+Rel(parse, screens, "Supplies checked state to")
+Rel(note, link, "Contains")
+Rel(dep, screens, "Checks packages used by")
+Rel(sec, screens, "Scans the source of")
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: validate and compile
+
+actor Contributor as dev
+box "Build - Node.js pipeline" #D1FADF
+  participant "build.mjs" as run
+  participant "ContentSource" as src
+  participant "validateContent" as val
+  participant "compileContent" as comp
+end box
+dev -> run : npm run build
+run -> src : load()
+src --> run : Raw content
+run -> val : Shape, identifiers, references, media, rules
+alt issues found
+  val --> run : List of ContentIssue (L2-054)
+  run --> dev : File, entry, field and expectation
+else valid
+  val --> run : Typed Content
+  run -> comp : Write core and league chunks (L2-055)
+  comp --> run : Hashed JSON files
+end
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class SpellingItem {
+  +word: WordRecord
+  +missingLetter?: number
+}
+class LetterBallModel {
+  +id: string
+  +letter: string
+  +used: boolean
+}
+class SpellingState {
+  +placed: string[]
+  +misses: number
+  +phase: open | guided | done
+}
+class spellingAttempt <<function>> {
+  +(word, state, event): SpellingState
+}
+class buildLetterBalls <<function>> {
+  +(item, level, rng): LetterBallModel[]
+}
+class ItemOutcome {
+  +misses: number
+  +hintUsed: boolean
+  +letters: number
+}
+SpellingState "1" *-- "3..12" LetterBallModel
+spellingAttempt ..> SpellingState : returns new
+buildLetterBalls ..> SpellingItem : reads
+buildLetterBalls ..> LetterBallModel : creates
+SpellingState ..> ItemOutcome : becomes when done
+@enduml

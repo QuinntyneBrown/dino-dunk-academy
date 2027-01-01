@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: select the next item
+
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "PlaySession" as session
+  participant "LearningEngine" as engine
+  participant "ReviewScheduler" as review
+  participant "ItemSelector" as select
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ContentCatalog" as catalog
+end box
+session -> engine : next(state, track, moment)
+engine -> review : Due entry within the 30% limit?
+alt entry is due and a slot is free
+  review --> engine : Oldest due entry
+  engine -> catalog : Resolve item key
+else no entry or no slot
+  engine -> select : Fresh item at this level
+  select -> catalog : Unseen items (L2-032)
+end
+catalog --> engine : Item
+engine --> session : Selection with hint offer
+@enduml

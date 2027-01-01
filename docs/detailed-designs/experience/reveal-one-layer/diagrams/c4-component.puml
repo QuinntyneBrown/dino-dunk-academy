@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "Any screen", "React", "First layer")
+  Component(hostc, "LayerHost", "React", "One deeper layer at a time")
+  Component(hook, "useLayer", "React hook", "Joins layers to history")
+  Component(vis, "featureVisibility", "Pure function", "Hides unreached features")
+  Component(inv, "ScreenInventory", "Content", "Names controls and purposes")
+  Component(focus, "FocusScope", "React", "Holds and returns focus")
+}
+Rel(screen, hook, "Opens layers with")
+Rel(hook, hostc, "Shows a layer in")
+Rel(hostc, focus, "Wraps the layer with")
+Rel(screen, vis, "Asks what to show")
+Rel(screen, inv, "Renders controls listed in")
+@enduml

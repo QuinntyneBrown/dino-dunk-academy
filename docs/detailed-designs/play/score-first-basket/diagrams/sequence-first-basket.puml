@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: first visit to first basket
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "earlyTap" as early
+  participant "TipOffScreen" as tip
+  participant "CourtStage" as stage
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "Narrator" as narr
+  participant "AssetLoader" as loader
+  participant "ProgressService" as progress
+end box
+child -> early : Tap play, perhaps before hydration
+early -> early : Resume sound inside the tap
+early -> tip : Hand over tap (L2-061)
+tip -> loader : Await first-shot pack
+loader --> tip : Ready within 1 s (L2-001)
+tip -> narr : Speak "Tap the hoop"
+child -> tip : Tap anywhere on the court
+tip -> stage : Shoot
+stage --> tip : Ball through hoop (L2-002)
+tip -> tip : Cheer and confetti
+tip -> narr : Then praise
+tip -> progress : introDone = true
+tip -> child : Hero choice opens (L2-003)
+@enduml

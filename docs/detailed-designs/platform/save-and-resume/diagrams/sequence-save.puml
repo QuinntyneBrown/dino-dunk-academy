@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: save a play
+
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayScreen" as screen
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as svc
+  participant "LocalProgressStore" as store
+  database "localStorage" as ls
+end box
+screen -> svc : commit(play result)
+svc -> store : write(save)
+store -> ls : Read newest slot
+alt another tab wrote
+  store -> store : mergeSaves (L2-047)
+end
+store -> ls : Write older slot with checksum
+alt written
+  ls --> store : ok
+  store --> svc : saved
+else blocked or full
+  ls --> store : error
+  store --> svc : blocked
+  svc -> svc : Use memory, retry after next play (L2-048)
+end
+@enduml

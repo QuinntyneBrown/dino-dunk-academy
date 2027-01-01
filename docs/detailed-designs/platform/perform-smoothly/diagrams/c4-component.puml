@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(loader, "AssetLoader", "Port and adapter", "Loads groups by priority")
+  Component(curtain, "ActivityCurtain", "React", "Shows that play is coming")
+  Component(clock, "FrameClock", "TypeScript", "One frame loop")
+  Component(gov, "QualityGovernor", "Pure TypeScript", "Lowers decoration")
+  Component(part, "ParticleCanvas", "Canvas 2D", "Decorative effects")
+  Component(player, "MovePlayer", "Web Animations", "Essential movement")
+  Component(off, "OfflineService", "Port", "Background download")
+}
+Rel(curtain, loader, "Waits for a group from")
+Rel(clock, gov, "Sends frame times to")
+Rel(clock, part, "Draws")
+Rel(gov, part, "Limits")
+Rel(player, off, "Pauses during moves")
+@enduml

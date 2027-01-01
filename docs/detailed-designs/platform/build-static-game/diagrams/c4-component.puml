@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(build, "Build pipeline") {
+  Component(run, "build.mjs", "Node.js", "Runs each step in order")
+  Component(val, "validateContent", "Node.js, Zod", "Checks content and media")
+  Component(ssg, "vite-react-ssg", "Vite", "Bundles and prerenders")
+  Component(fin, "finalize.mjs", "Node.js", "Relative addresses, policy and manifests")
+  Component(chk, "checkOutput", "Node.js", "Confirms a complete build")
+}
+Container_Boundary(app, "Game app") {
+  Component(main, "main.tsx", "React Router", "Finds the base folder")
+  Component(routes, "routes.tsx", "React", "Lists every page")
+}
+Rel(run, val, "Starts with")
+Rel(run, ssg, "Then runs")
+Rel(ssg, main, "Prerenders")
+Rel(main, routes, "Uses")
+Rel(run, fin, "Then runs")
+Rel(run, chk, "Ends with")
+@enduml

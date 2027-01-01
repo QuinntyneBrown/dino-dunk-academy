@@ -1,0 +1,60 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class Move {
+  +id: MoveId
+  +kind: ActionKind
+  +durationMs: number
+}
+class MoveTrack {
+  +part: StagePart
+  +keyframes: Keyframe[]
+  +reducedPose: PoseId
+}
+class SoundCue {
+  +sound: SoundId
+  +atMs: number
+}
+enum ActionKind {
+  pass
+  dribble
+  alleyOop
+  dunk
+  jumpShot
+  layUp
+  buzzerBeater
+  special
+}
+interface StagePort {
+  +play(move, options): Promise<void>
+  +finish(): void
+}
+class MovePlayer
+class directMove <<function>> {
+  +(context, rng): MoveId
+}
+class AssetRecord {
+  +path: string
+  +author: string
+  +licence: string
+  +date: string
+  +sha256: string
+}
+Move --> ActionKind
+Move *-- "1..*" MoveTrack
+Move *-- "*" SoundCue
+StagePort <|.. MovePlayer
+MovePlayer ..> Move : plays
+directMove ..> Move : chooses
+AssetRecord ..> Move : registers art of
+@enduml

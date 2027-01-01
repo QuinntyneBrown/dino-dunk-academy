@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  Container(sw, "Service worker", "TypeScript", "Serves and refreshes the offline copy")
+}
+Rel(child, app, "Starts and plays")
+Rel(app, files, "Loads the first-shot pack, then groups from", "fetch")
+Rel(app, sw, "Lets background download run in")
+@enduml

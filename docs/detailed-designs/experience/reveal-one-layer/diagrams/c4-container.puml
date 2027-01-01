@@ -1,0 +1,17 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(dev, "Contributor", "Edits content and builds the game")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(content, "Content files", "JSON and media", "Words, skills, characters, rewards and text")
+  Container(build, "Build pipeline", "Node.js, Vite, vite-react-ssg", "Validates content and writes the static site")
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+}
+Rel(dev, content, "Lists each screen's elements in")
+Rel(content, build, "Is validated by")
+Rel(child, app, "Opens and closes layers in")
+Rel(build, app, "Supplies the inventory to")
+@enduml

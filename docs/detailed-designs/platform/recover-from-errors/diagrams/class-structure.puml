@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class Fault {
+  +at: string
+  +screen: RouteId
+  +release: string
+  +code: FaultCode
+}
+interface FaultLog {
+  +add(code, screen): void
+  +list(): Fault[]
+  +clear(): void
+}
+class LocalFaultLog
+class MemoryFaultLog
+interface AssetLoader {
+  +ready(group, timeoutMs): Promise
+  +get(path): Promise<AssetResult>
+}
+class FetchAssetLoader {
+  -attempts: 3
+  -attemptMs: 2500
+}
+class PlayErrorBoundary <<component>>
+class nextRecovery <<function>> {
+  +(errors, now): map | opening
+}
+FaultLog <|.. LocalFaultLog
+FaultLog <|.. MemoryFaultLog
+FaultLog *-- "0..20" Fault
+AssetLoader <|.. FetchAssetLoader
+FetchAssetLoader --> FaultLog : reports
+PlayErrorBoundary --> FaultLog : reports
+PlayErrorBoundary ..> nextRecovery : uses
+@enduml

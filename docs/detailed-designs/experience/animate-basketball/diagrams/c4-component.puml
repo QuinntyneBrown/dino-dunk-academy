@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "Play screens", "React", "Report accepted answers")
+  Component(stage, "CourtStage", "React, SVG", "Court, hero, teammate and hoop")
+  Component(dir, "MoveDirector", "Pure TypeScript", "Chooses a varied move")
+  Component(player, "MovePlayer", "Adapter, Web Animations", "Runs timed moves")
+  Component(beat, "ShotBeat", "React", "Optional timing tap")
+  Component(part, "ParticleCanvas", "Canvas 2D", "Confetti and trail")
+  Component(chars, "CharacterView", "React, SVG", "Poses and outfits")
+  Component(board, "SoundBoard", "TypeScript", "Court and crowd sound")
+}
+Rel(screen, stage, "Requests an action from")
+Rel(stage, dir, "Chooses a move with")
+Rel(stage, player, "Plays with")
+Rel(stage, chars, "Draws with")
+Rel(stage, beat, "Shows")
+Rel(player, part, "Starts effects in")
+Rel(player, board, "Cues sound in")
+@enduml

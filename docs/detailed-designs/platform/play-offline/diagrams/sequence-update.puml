@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: update to a new release
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "Game page" as page
+end box
+box "Frontend - Service worker" #F4EBFF
+  participant "Current worker" as old
+  participant "New worker" as new
+  database "Cache Storage" as cache
+end box
+page -> old : Play continues on the current release
+new -> cache : Install the whole new shell
+alt install fails
+  new -> cache : Discard the partial shell
+  old --> page : Earlier release still works (L2-059)
+else complete
+  new -> new : Wait
+  child -> page : Close, and open later
+  page -> old : Open the game
+  old -> new : No other tab, activate
+  old --> page : Empty page that reloads at once
+  new --> page : New release with the same progress
+end
+@enduml

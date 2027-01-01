@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: spell a word
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "SpellAndScoreScreen" as screen
+  participant "CourtStage" as stage
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "spellingAttempt" as attempt
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "Narrator" as narr
+end box
+screen -> narr : Word, sentence, word (L2-007)
+narr --> child : Speech, and a blank in any caption
+loop until every place is filled
+  child -> screen : Tap, drag or type a letter
+  screen -> attempt : shoot
+  alt correct letter
+    attempt --> screen : Place filled (L2-008)
+    screen -> stage : Dribble and shoot
+    screen -> narr : Letter sound or name
+  else first wrong letter
+    attempt --> screen : Ball returns (L2-009)
+    screen -> narr : Hint for the needed letter
+  else second wrong letter
+    attempt --> screen : guided
+    screen -> child : Highlight one ball at a time
+  end
+end
+screen -> narr : Show and speak the full word
+screen -> stage : Finishing move
+@enduml

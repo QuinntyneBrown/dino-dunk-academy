@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(session, "PlaySession", "TypeScript", "Runs a round or match")
+  Component(engine, "LearningEngine", "Pure TypeScript", "Selects items and records outcomes")
+  Component(adapt, "adaptLevel", "Pure function", "Applies rise and drop rules")
+  Component(review, "ReviewScheduler", "Pure TypeScript", "Orders missed items")
+  Component(select, "ItemSelector", "Pure TypeScript", "Chooses review or fresh items")
+  Component(cal, "GameCalendar", "Pure TypeScript", "Counts game days")
+  Component(catalog, "ContentCatalog", "Port", "Supplies words, skills and thresholds")
+  Component(progress, "ProgressService", "TypeScript", "Holds and saves state")
+}
+Rel(session, engine, "Asks for items and reports outcomes to")
+Rel(engine, adapt, "Updates level with")
+Rel(engine, review, "Schedules misses with")
+Rel(engine, select, "Chooses with")
+Rel(review, cal, "Dates entries with")
+Rel(select, catalog, "Reads items from")
+Rel(session, progress, "Commits new state to")
+@enduml

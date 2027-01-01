@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: choose a fresh item
+
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "LearningEngine" as engine
+  participant "ItemSelector" as select
+  participant "SeenItems" as seen
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ContentCatalog" as catalog
+end box
+engine -> select : fresh(track, level, previous)
+select -> catalog : Candidates at this level
+catalog --> select : Words or generator settings
+select -> seen : Remove recent keys (L2-032)
+alt unseen item at this level
+  select -> select : Reject same answer and type as previous
+else level exhausted
+  select -> catalog : Neighbouring level, same league
+else league exhausted
+  select -> seen : Item served longest ago
+end
+select --> engine : Item
+@enduml

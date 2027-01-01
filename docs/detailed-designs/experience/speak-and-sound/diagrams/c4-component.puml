@@ -1,0 +1,22 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "Play screens", "React", "Request speech and sound")
+  Component(narr, "Narrator", "TypeScript", "One line at a time")
+  Component(board, "SoundBoard", "TypeScript", "Effects, crowd and music")
+  Component(cap, "CaptionBar", "React", "Shows the current caption")
+  Component(audio, "AudioEngine", "Adapter, Web Audio", "Decodes, plays and ducks")
+  Component(bs, "BrowserSpeech", "Adapter, Web Speech", "Fallback voice")
+  Component(loader, "AssetLoader", "Port", "Loads clips with retries")
+}
+Rel(screen, narr, "Speaks through")
+Rel(screen, board, "Plays effects through")
+Rel(narr, cap, "Publishes captions to")
+Rel(narr, audio, "Plays clips with")
+Rel(narr, bs, "Falls back to")
+Rel(board, audio, "Plays sounds with")
+Rel(audio, loader, "Loads clips from")
+@enduml

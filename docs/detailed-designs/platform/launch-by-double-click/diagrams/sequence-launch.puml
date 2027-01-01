@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: launch the game
+
+actor Parent as parent
+box "Same computer - Launcher" #FEF3F2
+  participant "Starter" as start
+  participant "LauncherServer" as srv
+end box
+box "Frontend - Game app interface" #E0F2FE
+  participant "Default browser" as browser
+end box
+parent -> start : Double-click
+alt dist is missing
+  start --> parent : How to build the game (L2-060)
+else built
+  start -> srv : GET /release.json
+  alt this game answers
+    srv --> start : dino-dunk-academy
+  else nothing answers
+    start -> srv : Start on 127.0.0.1:41735
+    srv --> start : Listening
+  else another program answers
+    start --> parent : Port is in use, in plain words
+  end
+  start -> browser : Open the game
+  browser -> srv : Request pages and files
+end
+@enduml

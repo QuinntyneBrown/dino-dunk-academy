@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: announce a result in every form
+
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayScreen" as screen
+  participant "CaptionBar" as cap
+  participant "LiveStatus" as live
+  participant "CourtStage" as stage
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "Narrator" as narr
+  participant "MotionPolicy" as motion
+end box
+screen -> narr : say(hint, hiddenWord)
+opt captions on or needed
+  narr -> cap : Caption with a blank (L2-044)
+end
+screen -> live : Result with a blank (L2-043)
+screen -> stage : act(result)
+stage -> motion : allows(fallingConfetti)?
+alt reduced motion
+  motion --> stage : No
+  stage -> stage : Still celebration pose (L2-045)
+else full motion
+  motion --> stage : Yes
+  stage -> stage : Confetti without flashing (L2-046)
+end
+@enduml

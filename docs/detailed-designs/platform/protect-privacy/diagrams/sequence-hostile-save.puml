@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: open a hostile save
+
+actor Attacker as bad
+box "Frontend - Game app interface" #E0F2FE
+  participant "TipOffScreen" as tip
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "LocalProgressStore" as store
+  participant "parseSave" as parse
+  database "localStorage" as ls
+end box
+bad -> ls : Script text and prototype keys
+tip -> store : read()
+store -> ls : Slot text
+store -> parse : Text under 500 kB
+parse -> parse : Copy known fields, check limits (L2-051)
+alt field is valid
+  parse --> store : Typed value
+else field is hostile
+  parse --> store : Default value
+end
+store --> tip : Safe save
+tip -> tip : Render as text under the policy (L2-049)
+@enduml

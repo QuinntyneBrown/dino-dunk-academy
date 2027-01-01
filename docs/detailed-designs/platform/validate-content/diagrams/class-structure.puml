@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface ContentSource {
+  +load(): Promise<unknown>
+}
+class FileContentSource
+class InMemoryContentSource
+interface ContentCatalog {
+  +text(id): string
+  +utterance(id, values): Utterance
+  +words(league): WordRecord[]
+  +skills(): Skill[]
+  +settings(): Settings
+}
+class ChunkCatalog
+class Content {
+  +words: WordRecord[]
+  +skills: Skill[]
+  +roster: Roster
+  +courts: Court[]
+}
+class ContentIssue {
+  +file: string
+  +entry: string
+  +field: string
+  +message: string
+}
+class validateContent <<function>>
+class compileContent <<function>>
+ContentSource <|.. FileContentSource
+ContentSource <|.. InMemoryContentSource
+ContentCatalog <|.. ChunkCatalog
+validateContent ..> ContentSource : loads
+validateContent ..> Content : returns when valid
+validateContent ..> ContentIssue : returns when not
+compileContent ..> Content : splits into chunks
+ChunkCatalog ..> Content : serves part of
+@enduml

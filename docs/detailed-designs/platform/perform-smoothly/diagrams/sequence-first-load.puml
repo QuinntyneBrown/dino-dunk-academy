@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: start within the limits
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "earlyTap" as early
+  participant "Game app" as app
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "AssetLoader" as loader
+  participant "OfflineService" as off
+end box
+app -> child : Prerendered play button paints
+child -> early : Tap
+early -> early : Pressed look within 100 ms (L2-061)
+app -> loader : ready(firstShot)
+app -> app : Hydrate
+early -> app : Hand over the tap
+loader --> app : Under 2 MB in total (L2-062)
+app -> child : First shot
+app -> off : Start after 2 s of calm
+@enduml

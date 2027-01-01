@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "PlayScreen", "React", "Passes input to the attempt")
+  Component(attempt, "itemAttempt", "Pure reducer", "Owns the phase and misses")
+  Component(hint, "HintPresenter", "React", "Shows and speaks a hint")
+  Component(sol, "SolutionPresenter", "React", "Shows and explains the answer")
+  Component(idle, "IdlePrompter", "TypeScript", "Repeats the prompt once")
+  Component(timer, "BonusTimer", "React", "Optional speed bonus")
+  Component(narr, "Narrator", "TypeScript", "Speaks one line at a time")
+  Component(stage, "CourtStage", "React, SVG", "Plays basketball actions")
+}
+Rel(screen, attempt, "Sends events to")
+Rel(attempt, hint, "Emits showHint to")
+Rel(attempt, sol, "Emits showSolution to")
+Rel(idle, attempt, "Sends idle to")
+Rel(timer, attempt, "Sends bonusTimeEnded to")
+Rel(hint, narr, "Speaks through")
+Rel(sol, narr, "Speaks through")
+Rel(attempt, stage, "Emits kindMiss or score to")
+@enduml

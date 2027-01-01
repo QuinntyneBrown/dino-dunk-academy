@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(engine, "LearningEngine", "Pure TypeScript", "Asks for a fresh item")
+  Component(select, "ItemSelector", "Pure TypeScript", "Applies repeat rules")
+  Component(gen, "QuestionGenerator", "Pure TypeScript", "Builds number questions")
+  Component(seen, "SeenItems", "Pure TypeScript", "Remembers recent keys")
+  Component(catalog, "ContentCatalog", "Port", "Supplies words, skills and settings")
+}
+Rel(engine, select, "Requests an item from")
+Rel(select, gen, "Generates numbers with")
+Rel(select, catalog, "Reads words from")
+Rel(select, seen, "Checks and updates")
+Rel(gen, catalog, "Reads ranges from")
+@enduml

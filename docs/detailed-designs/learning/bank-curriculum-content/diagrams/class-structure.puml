@@ -1,0 +1,55 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface Item {
+  +key: string
+  +skillId: string
+  +level: Level
+}
+class NumberItem {
+  +type: QuestionType
+  +operands: number[]
+  +answer: Choice
+  +choices: Choice[]
+  +explanation: HintModel
+}
+class SpellingItem {
+  +word: WordRecord
+  +missingLetter?: number
+}
+class Skill {
+  +ontarioCode: string
+  +reviewId: string
+}
+class WordRecord {
+  +word: string
+  +pattern: string
+  +sentence: string
+  +wordClip: string
+  +sentenceClip: string
+  +picture?: string
+}
+class SeenItems {
+  +has(key, sinceDay): boolean
+  +add(key, gameDay): SeenItems
+}
+interface QuestionGenerator {
+  +generate(level, settings, rng): NumberItem
+}
+Item <|.. NumberItem
+Item <|.. SpellingItem
+SpellingItem --> WordRecord
+Item --> Skill
+QuestionGenerator ..> NumberItem : creates
+SeenItems ..> Item : stores key of
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: answer a number play
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "NumberDunkScreen" as screen
+  participant "CourtStage" as stage
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "itemAttempt" as attempt
+  participant "roundSession" as round
+  participant "LearningEngine" as engine
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+  participant "Narrator" as narr
+end box
+screen -> narr : Speak the question
+child -> screen : Choose an answer
+screen -> attempt : answer(value)
+attempt --> screen : done, score
+screen -> stage : Start action within 100 ms (L2-004)
+screen -> round : playCompleted(outcome)
+round -> engine : record, then next
+engine --> round : Next item (L2-005)
+round -> progress : Commit within 1 s (L2-047)
+stage --> screen : Action ends
+screen -> child : Next question within 4 s
+@enduml

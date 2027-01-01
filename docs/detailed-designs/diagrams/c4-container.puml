@@ -1,0 +1,31 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(parent, "Parent", "Sees progress and changes settings")
+Person(dev, "Contributor", "Edits content and builds the game")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  Container(sw, "Service worker", "TypeScript", "Serves and refreshes the offline copy")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+  ContainerDb(cache, "Offline cache", "Cache Storage", "Release files and media")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  Container(content, "Content files", "JSON and media", "Words, skills, characters, rewards and text")
+  Container(build, "Build pipeline", "Node.js, Vite, vite-react-ssg", "Validates content and writes the static site")
+}
+System_Ext(host, "Static file host", "Serves dist without rewrite rules")
+System_Ext(speech, "Browser speech", "Installed English voice, fallback only")
+Rel(child, app, "Plays in")
+Rel(parent, app, "Manages the game in")
+Rel(dev, content, "Edits")
+Rel(build, content, "Validates")
+Rel(build, files, "Writes")
+Rel(host, files, "Serves")
+Rel(app, sw, "Requests files through")
+Rel(sw, files, "Downloads from")
+Rel(sw, cache, "Keeps an offline copy in")
+Rel(app, store, "Saves progress in")
+Rel(app, speech, "Falls back to")
+@enduml

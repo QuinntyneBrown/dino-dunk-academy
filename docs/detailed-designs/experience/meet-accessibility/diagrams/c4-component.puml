@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(frame, "ScreenFrame", "React", "Title, heading and landmarks")
+  Component(focus, "FocusScope", "React", "Holds and returns focus")
+  Component(live, "LiveStatus", "React", "Announces results")
+  Component(cap, "CaptionBar", "React", "Shows captions")
+  Component(mask, "maskWord", "Pure function", "Hides an unfinished word")
+  Component(motion, "MotionPolicy", "TypeScript", "Allows or refuses movement")
+  Component(mark, "StateMark", "React", "Shape and icon for state")
+  Component(narr, "Narrator", "TypeScript", "Publishes utterances")
+  Component(stage, "CourtStage", "React, SVG", "Animates the court")
+}
+Rel(narr, cap, "Sends captions to")
+Rel(cap, mask, "Hides words with")
+Rel(live, mask, "Hides words with")
+Rel(stage, motion, "Asks before moving")
+Rel(frame, focus, "Wraps layers with")
+Rel(frame, live, "Contains")
+Rel(stage, mark, "Shows state with")
+@enduml

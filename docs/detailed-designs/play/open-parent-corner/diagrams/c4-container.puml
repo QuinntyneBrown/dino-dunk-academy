@@ -1,0 +1,15 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(parent, "Parent", "Sees progress and changes settings")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+  ContainerDb(cache, "Offline cache", "Cache Storage", "Release files and media")
+}
+Rel(parent, app, "Passes the gate and manages the game in")
+Rel(app, store, "Reads, changes and erases progress in")
+Rel(app, cache, "Reads offline state from")
+@enduml

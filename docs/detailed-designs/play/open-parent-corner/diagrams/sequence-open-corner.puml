@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: pass the gate
+
+actor Parent as parent
+box "Frontend - Game app interface" #E0F2FE
+  participant "ParentScreen" as screen
+  participant "AdultGate" as gate
+  participant "ParentSummary" as sum
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "progressReport" as report
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+end box
+parent -> screen : Open the parent control
+screen -> gate : New question (L2-020)
+parent -> gate : Enter a product
+alt wrong
+  gate --> parent : New question, no penalty
+else right
+  gate -> screen : Gate open
+  screen -> sum : Show the summary (L2-070)
+  parent -> sum : Open progress
+  sum -> progress : Learner state
+  sum -> report : Build rows (L2-021)
+  report --> parent : Skills and waiting items
+end
+@enduml

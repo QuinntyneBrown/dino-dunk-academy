@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: download for offline play
+
+box "Frontend - Game app interface" #E0F2FE
+  participant "TipOffScreen" as tip
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "OfflineService" as svc
+end box
+box "Frontend - Service worker" #F4EBFF
+  participant "Service worker" as sw
+  database "Cache Storage" as cache
+end box
+tip -> svc : First-shot files loaded, 2 s of calm
+svc -> sw : Register
+sw -> cache : Store the shell for this release
+loop files missing from the cache
+  svc -> sw : Fetch, two at a time
+  sw -> cache : Store after hash check
+  alt network drops
+    sw --> svc : Failed
+    svc -> svc : Wait for online, keep finished files (L2-058)
+  end
+end
+svc -> svc : State ready
+@enduml

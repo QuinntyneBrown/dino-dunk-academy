@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: open the next court
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "MatchResult" as result
+  participant "SeasonMapScreen" as map
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "RewardService" as rewards
+  participant "courtProgress" as rules
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+  participant "Narrator" as narr
+end box
+result -> rewards : award(summary)
+rewards -> rules : openAfterBigGame (L2-015)
+rules --> rewards : Open courts plus the next
+rewards -> progress : Commit stars, trophy and courts (L2-016)
+child -> result : Tap the highlighted next step
+result -> map : Open the map
+map -> progress : Read rewards
+map -> narr : Speak the recommended court
+child -> map : Tap the closed court
+map -> map : Open the trail at that court
+map -> narr : Say how to open it
+@enduml

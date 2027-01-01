@@ -1,0 +1,24 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(tests, "Test suites") {
+  Component(spec, "Journey specs", "Playwright", "Assert visible outcomes")
+  Component(pages, "Page objects", "TypeScript", "Locators and actions")
+  Component(comps, "Component objects", "TypeScript", "Shared parts of screens")
+  Component(fix, "Fixtures", "Playwright", "Guard, probes and failures")
+  Component(sup, "Test support", "TypeScript", "Saves, players and solver")
+  Component(unit, "Unit and content tests", "Vitest", "Rules and records")
+  Component(srv, "static-server.mjs", "Node.js", "Serves dist only")
+  Component(trace, "check-traceability", "Node.js", "Finds criteria without tests")
+}
+Rel(spec, pages, "Acts through")
+Rel(pages, comps, "Composed of")
+Rel(spec, fix, "Runs inside")
+Rel(spec, sup, "Prepares saves with")
+Rel(fix, srv, "Loads the game from")
+Rel(unit, sup, "Uses fakes from")
+Rel(trace, spec, "Reads titles of")
+Rel(trace, unit, "Reads titles of")
+@enduml

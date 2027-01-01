@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: turn an answer into a basket
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayScreen" as screen
+  participant "CourtStage" as stage
+  participant "MovePlayer" as player
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "MoveDirector" as dir
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "SoundBoard" as board
+end box
+screen -> stage : act(success)
+stage -> dir : directMove(hero, recent)
+dir --> stage : Move (L2-037)
+stage -> player : play(move) within 100 ms
+player -> board : Cue sounds on the timeline
+opt child taps on the beat
+  child -> stage : Tap
+  stage -> player : Add flair
+end
+alt animation ends
+  player --> stage : finished
+else animation stalls
+  player --> stage : finished after length plus 500 ms
+end
+stage --> screen : Action complete
+@enduml

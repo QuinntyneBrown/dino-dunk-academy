@@ -1,0 +1,21 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(map, "SeasonMapScreen", "React", "Recommended court and two choices")
+  Component(trail, "TrailLayer", "React", "All courts, stars and trophies")
+  Component(court, "CourtLayer", "React", "Three activities")
+  Component(rules, "courtProgress", "Pure functions", "Opens and recommends courts")
+  Component(pic, "PictureButton", "React", "Picture control that speaks its name")
+  Component(link, "GameLink", "React Router", "Moves between screens without a reload")
+  Component(progress, "ProgressService", "TypeScript", "Supplies rewards")
+}
+Rel(map, trail, "Opens")
+Rel(map, court, "Opens")
+Rel(map, rules, "Asks what to recommend")
+Rel(map, progress, "Reads rewards from")
+Rel(trail, pic, "Uses")
+Rel(court, link, "Starts an activity through")
+@enduml

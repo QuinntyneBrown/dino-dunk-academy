@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: a file fails
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "Activity" as screen
+  participant "NotReadyScene" as scene
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "AssetLoader" as loader
+  participant "FaultLog" as log
+end box
+child -> screen : Open an activity
+screen -> loader : ready(activity)
+loop three attempts
+  loader -> loader : Request, at most 2.5 s (L2-064)
+end
+alt loaded
+  loader --> screen : ready
+else one picture or sound failed
+  loader -> log : ASSET-404
+  loader --> screen : Stand-in
+  screen -> child : Activity continues
+else whole group failed
+  loader -> log : ASSET-TIMEOUT
+  loader --> scene : failed
+  scene -> child : Offer a ready activity
+end
+@enduml

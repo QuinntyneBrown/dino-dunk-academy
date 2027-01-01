@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+enum Phase {
+  open
+  hinted
+  solution
+  done
+}
+class AttemptState {
+  +phase: Phase
+  +misses: 0..2
+  +hintUsed: boolean
+  +bonusAvailable: boolean
+}
+interface AttemptEvent
+class itemAttempt <<function>> {
+  +(state, event): [AttemptState, AttemptEffect[]]
+}
+class BonusTimer {
+  +isAllowed(level, settings): boolean
+}
+class ItemOutcome {
+  +misses: 0..2
+  +hintUsed: boolean
+  +activeMs: number
+}
+AttemptState --> Phase
+itemAttempt ..> AttemptState : returns new
+itemAttempt ..> AttemptEvent : reads
+BonusTimer ..> AttemptEvent : sends
+AttemptState ..> ItemOutcome : becomes when done
+@enduml

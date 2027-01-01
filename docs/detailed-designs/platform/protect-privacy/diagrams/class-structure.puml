@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class parseSave <<function>> {
+  +(text, catalog): ParsedSave
+}
+class routeFromAddress <<function>> {
+  +(path): RouteId
+}
+class contentSecurityPolicy <<function>> {
+  +(inlineHashes): string
+}
+class ParsedSave {
+  +save: Save | null
+  +dropped: string[]
+}
+enum RouteId {
+  index
+  map
+  parent
+  notFound
+}
+class AuditException {
+  +advisory: string
+  +reason: string
+  +reviewBy: string
+}
+class OutsideLink <<component>> {
+  +href: ApprovedAddress
+}
+class PrivacyNote <<component>>
+parseSave ..> ParsedSave : returns
+routeFromAddress ..> RouteId : returns
+PrivacyNote *-- OutsideLink
+note bottom of contentSecurityPolicy : Runs in the build.\nNo run-time code can widen it.
+AuditException .. contentSecurityPolicy : both checked in npm test
+@enduml

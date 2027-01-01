@@ -1,0 +1,49 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface SpeechPort {
+  +play(utterance, volume): SpeechHandle
+}
+interface SoundPort {
+  +unlock(): void
+  +effect(id): void
+  +ambience(id): void
+  +duck(on): void
+  +suspend(): void
+}
+class Narrator {
+  -current?: SpeechHandle
+  +say(utterance): Promise<SpeechResult>
+  +replay(): void
+  +stop(): void
+}
+class Utterance {
+  +clips: ClipId[]
+  +caption: string
+  +spoken: string
+  +hiddenWord?: string
+}
+class AudioEngine
+class BrowserSpeech
+class SoundBoard {
+  +play(id): void
+  +setVolumes(volumes): void
+}
+SpeechPort <|.. AudioEngine
+SpeechPort <|.. BrowserSpeech
+SoundPort <|.. AudioEngine
+Narrator --> "2" SpeechPort : clip, then fallback
+Narrator ..> Utterance : speaks
+Narrator ..> SoundPort : ducks
+SoundBoard --> SoundPort
+@enduml

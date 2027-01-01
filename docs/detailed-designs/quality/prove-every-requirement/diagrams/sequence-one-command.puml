@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: run every check
+
+actor Contributor as dev
+box "Build - Node.js pipeline" #D1FADF
+  participant "test.mjs" as run
+  participant "Group A" as a
+  participant "Group B" as b
+  participant "Group C" as c
+end box
+dev -> run : npm test
+par static checks
+  run -> a : Format, lint, types, secrets, traceability
+else rules and content
+  run -> b : Content by league, unit, audit
+end
+a --> run : Results
+b --> run : Results
+run -> c : Build, size, build tests
+c -> c : Browser tests
+c -> c : Performance tests alone
+c --> run : Results
+alt any check failed
+  run --> dev : Check, file or requirement, expectation; non-zero exit
+else all passed
+  run --> dev : Exit 0
+end
+@enduml

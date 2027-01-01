@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class ScreenInventory {
+  +route: RouteId
+  +mainAction: ControlId
+  +choices: ControlId[0..2]
+  +utilities: map | replay
+}
+class LayerCue {
+  +id: LayerId
+  +cue: ControlId
+}
+class ScreenElement {
+  +id: string
+  +purpose: play | understand | choose
+  +why: string
+}
+class HelperText {
+  +text: TextId
+  +neededBecause: string
+}
+class MomentQueue {
+  +add(moment): Promise<void>
+  +isIdle(): boolean
+}
+class LayerHost <<component>> {
+  +open?: LayerId
+}
+class useLayer <<hook>> {
+  +open(id): void
+  +close(): void
+}
+class featureVisibility <<function>> {
+  +(save): Set<FeatureId>
+}
+ScreenInventory *-- "*" LayerCue
+ScreenInventory *-- "1..*" ScreenElement
+ScreenInventory *-- "*" HelperText
+useLayer --> LayerHost : controls
+LayerHost ..> ScreenInventory : reads cues
+featureVisibility ..> ScreenInventory : filters choices
+MomentQueue ..> LayerHost : waits for layer to close
+@enduml

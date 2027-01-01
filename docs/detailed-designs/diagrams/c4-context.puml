@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Context>
+LAYOUT_WITH_LEGEND()
+title System context
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(parent, "Parent", "Sees progress and changes settings")
+Person(dev, "Contributor", "Edits content and builds the game")
+System(dda, "Dino Dunk Academy", "Browser basketball game that teaches numbers and spelling")
+System_Ext(host, "Static file host or launcher", "Serves the built folder")
+System_Ext(speech, "Browser speech", "Installed English voice, fallback only")
+System_Ext(os, "Device settings", "Theme and motion preferences")
+Rel(child, dda, "Plays")
+Rel(parent, dda, "Manages")
+Rel(dev, dda, "Builds")
+Rel(host, dda, "Delivers files of")
+Rel(dda, speech, "Falls back to")
+Rel(dda, os, "Reads preferences from")
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(build, "Build pipeline") {
+  Component(src, "ContentSource", "Port", "Returns raw content")
+  Component(fsrc, "FileContentSource", "Adapter", "Reads content files")
+  Component(val, "validateContent", "Zod and rules", "Collects every issue")
+  Component(comp, "compileContent", "Node.js", "Writes chunks")
+}
+Container_Boundary(app, "Game app") {
+  Component(cat, "ContentCatalog", "Port", "Read-only content")
+  Component(chunk, "ChunkCatalog", "Adapter", "Loads compiled chunks")
+  Component(engine, "LearningEngine", "Pure TypeScript", "Reads words and settings")
+}
+Rel(fsrc, src, "Implements")
+Rel(val, src, "Loads through")
+Rel(comp, val, "Compiles the result of")
+Rel(chunk, cat, "Implements")
+Rel(chunk, comp, "Loads chunks written by")
+Rel(engine, cat, "Reads")
+@enduml

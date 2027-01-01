@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  Container(sw, "Service worker", "TypeScript", "Serves and refreshes the offline copy")
+  ContainerDb(cache, "Offline cache", "Cache Storage", "Release files and media")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+}
+System_Ext(host, "Static file host", "Serves dist without rewrite rules")
+Rel(child, app, "Plays with or without a connection in")
+Rel(app, sw, "Requests files through")
+Rel(sw, cache, "Answers from and fills")
+Rel(sw, files, "Downloads once from", "same origin")
+Rel(host, files, "Serves")
+@enduml

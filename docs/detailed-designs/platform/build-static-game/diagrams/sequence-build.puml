@@ -1,0 +1,30 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: build the game
+
+actor Contributor as dev
+box "Build - Node.js pipeline" #D1FADF
+  participant "build.mjs" as run
+  participant "validateContent" as val
+  participant "vite-react-ssg" as ssg
+  participant "finalize.mjs" as fin
+  participant "checkOutput" as chk
+end box
+dev -> run : npm run build
+run -> run : Delete dist and .build
+run -> val : Validate content (L2-054)
+alt content, type or asset error
+  val --> run : BuildError with file, entry and field
+  run --> dev : Non-zero exit, no dist (L2-056)
+else valid
+  run -> ssg : Bundle and prerender nine pages (L2-052)
+  run -> fin : Relative addresses and policy (L2-057)
+  run -> chk : Check every route and file
+  run -> run : Rename .build to dist
+  run --> dev : Exit 0
+end
+@enduml

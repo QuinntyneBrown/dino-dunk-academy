@@ -1,0 +1,54 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class Hero {
+  +skinTone: string
+  +hair: HairKind
+  +traits: string[]
+  +signatureMove: MoveId
+  +celebration: MoveId
+  +accessoryAnchor: AnchorId
+}
+class Dino {
+  +id: string
+  +hintBubble: AnchorId
+}
+class RewardItem {
+  +kind: RewardKind
+  +art: string
+  +howToEarn: Utterance
+}
+interface RewardRule
+class FirstBigGame {
+  +courtId: string
+}
+class Trophy {
+  +league: LeagueId
+}
+class TotalStars {
+  +count: number
+}
+class Choices {
+  +heroId: string | null
+  +dinoId: string | null
+  +outfit: Record<WearableKind, string | null>
+  +courtStyleId: string | null
+}
+RewardItem *-- RewardRule
+RewardRule <|.. FirstBigGame
+RewardRule <|.. Trophy
+RewardRule <|.. TotalStars
+Choices --> Hero
+Choices --> Dino
+Choices --> RewardItem : wears unlocked
+@enduml

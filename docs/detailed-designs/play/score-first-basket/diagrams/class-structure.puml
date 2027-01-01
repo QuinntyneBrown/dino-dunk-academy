@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+enum FirstShotPhase {
+  opening
+  ready
+  flying
+  scored
+}
+class firstShot <<function>> {
+  +(phase, event): FirstShotPhase
+}
+class TipOffScreen <<component>> {
+  -phase: FirstShotPhase
+}
+class resolveReturn <<function>> {
+  +(save, today): ReturnTarget
+}
+class ReturnTarget {
+  +kind: firstShot | resume | choice | map
+  +route?: RouteId
+}
+class TeamChoice {
+  +heroId: HeroId | null
+  +dinoId: DinoId | null
+  +introDone: boolean
+}
+class ChooseTeamScreen <<component>> {
+  -step: hero | dino
+}
+TipOffScreen --> FirstShotPhase
+TipOffScreen ..> firstShot : uses
+TipOffScreen ..> resolveReturn : uses
+resolveReturn ..> ReturnTarget : returns
+ChooseTeamScreen --> TeamChoice : updates
+@enduml

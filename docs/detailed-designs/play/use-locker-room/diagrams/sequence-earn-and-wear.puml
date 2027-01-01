@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: earn and wear an item
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "MatchResult" as result
+  participant "LockerRoomScreen" as room
+  participant "CharacterView" as view
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "RewardService" as rewards
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+  participant "Narrator" as narr
+end box
+result -> rewards : award(match finished)
+rewards -> rewards : Match rules with new totals (L2-019)
+rewards -> progress : Add items, never remove
+result -> narr : Announce the new item
+child -> room : Open outfits and tap the item
+room -> progress : Save choice (L2-017)
+room -> view : Draw at once
+child -> room : Tap a locked item
+room -> narr : Say how to earn it
+@enduml

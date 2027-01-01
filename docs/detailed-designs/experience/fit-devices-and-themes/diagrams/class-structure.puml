@@ -1,0 +1,46 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class PlayLayout <<component>> {
+  +court: ReactNode
+  +choices: ReactNode
+  +captions: ReactNode
+  +utilities: ReactNode
+}
+interface ActionProps {
+  +onAction(): void
+  +label: string
+  +picture: PictureId
+}
+class useAction <<hook>>
+class useDragToHoop <<hook>>
+class usePlayKeys <<hook>>
+class PointerGuard {
+  -activeId?: number
+  +claim(id): boolean
+  +release(id): void
+}
+class ThemeProvider <<component>> {
+  +theme: home | night
+}
+class resolveTheme <<function>> {
+  +(saved, deviceDark): Theme
+}
+useAction ..> ActionProps : calls
+useDragToHoop ..> ActionProps : calls
+usePlayKeys ..> ActionProps : calls
+useAction --> PointerGuard
+useDragToHoop --> PointerGuard
+ThemeProvider ..> resolveTheme : uses
+PlayLayout ..> ActionProps : places controls with
+@enduml

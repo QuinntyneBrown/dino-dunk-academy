@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: reset safely
+
+actor Parent as parent
+box "Frontend - Game app interface" #E0F2FE
+  participant "ResetDialog" as dialog
+  participant "TipOffScreen" as tip
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "ProgressService" as progress
+  participant "ProgressStore" as store
+end box
+parent -> dialog : Choose reset
+dialog --> parent : List what is erased, Cancel focused
+parent -> dialog : Confirm, then confirm again (L2-023)
+dialog -> progress : reset()
+progress -> store : Remove this copy's keys
+alt removed
+  store --> progress : ok
+  progress -> progress : Broadcast reset to other tabs
+  progress -> tip : First-visit opening screen
+else storage refuses
+  store --> progress : blocked
+  progress --> dialog : Show how to clear site data
+end
+@enduml

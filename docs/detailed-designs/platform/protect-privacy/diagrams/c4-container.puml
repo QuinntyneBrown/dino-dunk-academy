@@ -1,0 +1,19 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(parent, "Parent", "Sees progress and changes settings")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  ContainerDb(store, "Progress storage", "localStorage", "Two save slots, settings and fault log")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+}
+System_Ext(host, "Static file host", "Serves dist without rewrite rules")
+Rel(child, app, "Plays in")
+Rel(parent, app, "Reads the privacy note in")
+Rel(app, files, "Requests only its own files", "same origin")
+Rel(app, store, "Keeps progress only in")
+Rel(host, files, "Serves")
+@enduml

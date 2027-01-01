@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+class GateSession {
+  +question: GateQuestion
+  +openedAt?: number
+  +lastActiveAt: number
+}
+class GateQuestion {
+  +a: 13..19
+  +b: 6..9
+}
+class Settings {
+  +startingLeague: LeagueId
+  +effects: Volume
+  +music: Volume
+  +voice: Volume
+  +captions: boolean
+  +reducedMotion: boolean | device
+  +timers: boolean
+  +theme: home | night | device
+}
+class ProgressReport {
+  +waitingWords: string[]
+  +waitingFacts: string[]
+}
+class SkillRow {
+  +items: number
+  +firstTryShare: number | justStarted
+  +lastPlayed: string
+}
+class progressReport <<function>> {
+  +(learner, catalog): ProgressReport
+}
+interface ProgressService {
+  +updateSettings(change): void
+  +reset(): ResetResult
+}
+GateSession *-- GateQuestion
+ProgressReport *-- "*" SkillRow
+progressReport ..> ProgressReport : returns
+ProgressService --> Settings : stores
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include <C4/C4_Component>
+LAYOUT_WITH_LEGEND()
+title Components
+
+Container_Boundary(app, "Game app") {
+  Component(screen, "NumberDunkScreen", "React", "Shows one question")
+  Component(round, "roundSession", "Pure reducer", "Counts plays and stars")
+  Component(attempt, "itemAttempt", "Pure reducer", "Handles answers and misses")
+  Component(engine, "LearningEngine", "Pure TypeScript", "Selects the next item")
+  Component(gen, "QuestionGenerator", "Pure TypeScript", "Builds questions and choices")
+  Component(guard, "isAnswerable", "Pure function", "Checks for one correct answer")
+  Component(qty, "QuantityView", "React, SVG", "Draws what numbers mean")
+  Component(stage, "CourtStage", "React, SVG", "Plays the action")
+}
+Rel(screen, round, "Reports plays to")
+Rel(screen, attempt, "Sends answers to")
+Rel(screen, qty, "Draws quantities with")
+Rel(screen, stage, "Plays actions on")
+Rel(round, engine, "Requests items from")
+Rel(engine, gen, "Generates with")
+Rel(engine, guard, "Checks each item with")
+@enduml

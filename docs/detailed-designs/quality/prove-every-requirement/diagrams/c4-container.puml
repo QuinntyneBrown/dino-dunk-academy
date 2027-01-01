@@ -1,0 +1,20 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(dev, "Contributor", "Edits content and builds the game")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(tests, "Test suites", "Vitest, Playwright", "Prove every requirement")
+  Container(content, "Content files", "JSON and media", "Words, skills, characters, rewards and text")
+  Container(build, "Build pipeline", "Node.js, Vite, vite-react-ssg", "Validates content and writes the static site")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+}
+Rel(dev, tests, "Runs npm test in")
+Rel(tests, content, "Checks every record of")
+Rel(tests, build, "Runs once")
+Rel(build, files, "Writes")
+Rel(tests, files, "Serves and inspects")
+Rel(tests, app, "Plays through", "Playwright")
+@enduml

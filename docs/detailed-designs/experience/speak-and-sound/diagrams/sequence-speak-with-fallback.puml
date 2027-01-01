@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: speak, with a fallback
+
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayScreen" as screen
+  participant "CaptionBar" as cap
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "Narrator" as narr
+  participant "AudioEngine" as audio
+  participant "BrowserSpeech" as bs
+end box
+screen -> narr : say(utterance)
+narr -> narr : Stop the current line (L2-033)
+opt captions on, or voice volume is zero
+  narr -> cap : Show caption within 200 ms (L2-044)
+end
+narr -> audio : Lower music and crowd (L2-034)
+narr -> audio : Play clips
+alt clip starts within 2 s
+  audio --> narr : ended
+else clip missing, damaged or late
+  narr -> bs : Speak the same words (L2-036)
+  alt local English voice
+    bs --> narr : ended
+  else no voice
+    narr -> cap : Show the caption and keep it
+  end
+end
+narr -> audio : Restore music and crowd
+narr --> screen : Result
+@enduml

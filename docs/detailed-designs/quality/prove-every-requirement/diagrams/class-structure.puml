@@ -1,0 +1,62 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+abstract class GamePage {
+  #page: Page
+  +input: InputDriver
+  +open(save): Promise<void>
+}
+class TipOffPage {
+  +tapPlay(): Promise<void>
+  +tapHoop(): Promise<void>
+}
+class NumberDunkPage {
+  +question(): Locator
+  +choose(value): Promise<void>
+}
+class SpellAndScorePage {
+  +shootLetter(letter): Promise<void>
+  +slots(): Locator
+}
+class BigGamePage {
+  +scoreboard: ScoreboardComponent
+}
+interface InputDriver {
+  +activate(target): Promise<void>
+}
+class TapDriver
+class MouseDriver
+class KeyboardDriver
+class NetworkGuard {
+  +outsideRequests: string[]
+}
+class FailureInjector {
+  +abort(glob, times): Promise<void>
+  +fulfil(glob, body): Promise<void>
+}
+class SaveBuilder {
+  +atLevel(track, level): SaveBuilder
+  +withRewards(rewards): SaveBuilder
+  +build(): Save
+}
+GamePage <|-- TipOffPage
+GamePage <|-- NumberDunkPage
+GamePage <|-- SpellAndScorePage
+GamePage <|-- BigGamePage
+GamePage --> InputDriver
+InputDriver <|.. TapDriver
+InputDriver <|.. MouseDriver
+InputDriver <|.. KeyboardDriver
+NetworkGuard .. FailureInjector : both use page.route
+SaveBuilder ..> GamePage : prepares state for
+@enduml

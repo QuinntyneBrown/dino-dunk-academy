@@ -1,0 +1,50 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+skinparam class {
+  BorderColor #344054
+  FontColor #101828
+  BackgroundColor #F9FAFB
+}
+title Class structure
+
+interface QuestionGenerator {
+  +type: QuestionType
+  +generate(level, settings, rng): NumberItem
+}
+class AddSubtractGenerator
+class FactsGenerator
+class CompareFractionsGenerator
+class TwoStepGenerator
+class NumberItem {
+  +operands: number[]
+  +answer: Choice
+  +choices: Choice[]
+  +explanation: HintModel
+}
+class Choice {
+  +value: number | Fraction
+  +misconception?: MisconceptionId
+}
+class HintModel {
+  +kind: tenFrame | groups | numberLine | blocks | fraction
+  +speech: Utterance
+}
+class RoundState {
+  +length: number
+  +index: number
+  +firstTry: number
+  +done: boolean
+}
+QuestionGenerator <|.. AddSubtractGenerator
+QuestionGenerator <|.. FactsGenerator
+QuestionGenerator <|.. CompareFractionsGenerator
+QuestionGenerator <|.. TwoStepGenerator
+QuestionGenerator ..> NumberItem : creates
+NumberItem *-- Choice
+NumberItem *-- HintModel
+RoundState ..> NumberItem : plays
+@enduml

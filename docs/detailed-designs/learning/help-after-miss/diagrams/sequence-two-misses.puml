@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam defaultFontName Arial
+skinparam ArrowColor #344054
+title Behaviour: two misses, then a shown solution
+
+actor Child as child
+box "Frontend - Game app interface" #E0F2FE
+  participant "PlayScreen" as screen
+  participant "CourtStage" as stage
+end box
+box "Frontend - Play sessions and learning engine" #ECFDF3
+  participant "itemAttempt" as attempt
+  participant "LearningEngine" as engine
+end box
+box "Frontend - Platform adapters" #FFF4E5
+  participant "Narrator" as narr
+end box
+child -> screen : Chooses a wrong answer
+screen -> attempt : answer
+attempt --> screen : hinted, kindMiss and showHint (L2-027)
+screen -> stage : Kind animation
+screen -> narr : Speak the hint
+child -> screen : Chooses another wrong answer
+screen -> attempt : answer
+attempt --> screen : solution, showSolution
+screen -> narr : Explain the solution
+child -> screen : Plays the highlighted answer
+screen -> attempt : answer
+attempt --> screen : done, score
+screen -> stage : Successful action
+screen -> engine : record(two misses)
+@enduml

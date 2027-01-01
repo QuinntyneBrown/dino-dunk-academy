@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Container>
+LAYOUT_WITH_LEGEND()
+title Containers
+
+Person(child, "Child", "Plays, aged 6 to 9")
+Person(dev, "Contributor", "Edits content and builds the game")
+System_Boundary(dda, "Dino Dunk Academy") {
+  Container(app, "Game app", "React 18, TypeScript", "Prerendered screens, play sessions and learning engine")
+  Container(files, "Static files", "HTML, JSON, MP3, SVG", "Prerendered pages, content chunks and media")
+  Container(content, "Content files", "JSON and media", "Words, skills, characters, rewards and text")
+}
+System_Ext(speech, "Browser speech", "Installed English voice, fallback only")
+Rel(dev, content, "Makes and reviews clips in")
+Rel(child, app, "Listens to and replays speech in")
+Rel(app, files, "Loads clips from", "fetch")
+Rel(app, speech, "Falls back to", "Web Speech, local voices")
+@enduml

@@ -28,8 +28,9 @@ The first "Round 0 Game" design was rejected outright on 31 December 2026, above
 - Heroes, dinosaurs and courts are rendered 3D art at the level of a modern animated film: soft skin, real hair, cloth, strong light and a clear silhouette. Each hero has her own face, body, pose, attitude and sense of humour.
 - The player is inside the action: a packed arena with lights, glossy floor, crowd, depth and a low, moving camera. An empty pale background is a failure.
 - Learn from the best, side by side in every round: see "Art bar" in the design benchmark. Take their quality, never their characters or artwork.
-- Show one finished hero and one finished play scene to the owner first. Do not design any other screen until the owner says yes to both.
-- If good art cannot be made with the tools available, stop and say so. Do not fill the gap with clip art.
+- Start from the rendered hero, dinosaur and play scene in [docs/art](art/README.md). Use those pictures in the designs. They replace every round 0 character and scene.
+- The owner has seen them but has not approved them yet. Design the other screens in the meantime, and apply the owner's feedback when it arrives.
+- If a screen needs art that cannot be made to this level with the tools available, reuse the rendered art, list the missing picture and continue with the rest. Do not fill the gap with clip art.
 
 ## Simple first, deeper on request
 The owner's rule for every screen, and it wins over any wish to show more. Build the interface like an onion and reveal one layer at a time.

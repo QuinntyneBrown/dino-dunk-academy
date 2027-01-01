@@ -17,9 +17,13 @@ More pictures, rendered from the same scripts for the round 0 screens. The owner
 | Picture | Use |
 | --- | --- |
 | `juno-oops` | Juno after a near miss |
-| `amara-hold` | Amara, a second hero, with curly puffs |
+| `amara-hold` | Amara, with curly puffs |
+| `safiya-hold` | Safiya, with a sport hijab |
+| `mei-leap` | Mei, with a ponytail |
+| `plates` | Plates, a second dino teammate |
 | `rex` | Rex, the friendly captain of the rival team |
-| `court-side` | A sunny neighbourhood court for Home Court. The hoop stands where it does in `plate-side` |
+| `court-side`, `court-front` | A sunny neighbourhood court for Home Court. The hoop stands where it does in `plate-side` and `plate-front` |
+| `map-day`, `map-night` | The city with all twelve courts on one path. The `-tall` versions are for phones held upright |
 
 ## Known gaps
 

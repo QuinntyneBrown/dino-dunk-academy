@@ -6,8 +6,10 @@ def pic(name,objs,loc,tgt,lens=70):
     for o in sc.collection.objects:
         if o.type not in('LIGHT','CAMERA'): o.hide_render=o not in objs
     aim(loc,tgt,lens); shoot(DIR+'/'+name+'.png',RES,RES,SPP)
+def gold(n,r):
+    m=M(n,'#d6a300',r,0,coat=.6); b=m.node_tree.nodes['Principled BSDF'].inputs; b['Metallic'].default_value=.45; b['Emission Color'].default_value=lin('#ffb400'); b['Emission Strength'].default_value=.05; return m
 def metal(n,c,r=.2): m=M(n,c,r); m.node_tree.nodes['Principled BSDF'].inputs['Metallic'].default_value=1; return m
-GOLD=metal('gold','#ffb52e',.18); SILV=metal('silv','#d8dae6',.2); PUR=M('pur','#5a1cc0',.25,0,coat=1)
+GOLD=gold('gold',.2); SILV=metal('silv','#d8dae6',.2); PUR=M('pur','#5a1cc0',.25,0,coat=1)
 # shoes, modelled once in body.py
 seg=cut(_b,'# ---------- shoes','from mathutils import Matrix'); exec(seg); SHOE=list(parts)
 for o in SHOE: o.matrix_world=Ro(math.radians(-58),4,'Z')
@@ -42,11 +44,11 @@ c_=G((-1.25,-.9,-1.35),(1.25,.9,1.25),.014); r=np.hypot(c_.x,c_.y); z=c_.z
 prof=np.interp(z,[-1.3,-1.02,-1.0,-.80,-.62,-.45,-.30,-.05,.30,.75,1.12],[.58,.58,.50,.34,.13,.12,.20,.48,.64,.70,.74]); cup=smax((r-prof)*.8,np.abs(z+.09)-1.20,.03); cup=smax(cup,-np.maximum((r-prof+.07)*.8,-(z+.02)),.02)
 for s in (-1,1): cup=smin(cup,c_.path([(s*.68,0,.92),(s*1.02,0,.90),(s*1.10,0,.55),(s*.86,0,.20),(s*.54,0,.10)],[.065,.07,.07,.065,.055],.03),.04)
 cl=np.minimum.reduce([c_.path([(x0+.10,-.75,.72),(x0+.02,-.75,.42),(x0-.10,-.62,.12)],[.015,.055,.012],.01) for x0 in (-.22,0,.22)]); cup=smax(cup,-cl,.02)
-world('#ffe2b8',1.3); CUP=c_.mesh(cup,'cup',GOLD); smooth(CUP,2); pic('cup',[CUP],(.8,-8,1.3),(0,0,-.05),92)
+world('#fff0c0',.7); CUP=c_.mesh(cup,'cup',GOLD); smooth(CUP,2); pic('cup',[CUP],(.8,-8,1.3),(0,0,-.05),92)
 # star: solid when earned, and a hollow ring of silver while it is still to come
 g3=G((-1.15,-.4,-1.15),(1.15,.4,1.15),.013); a5=np.arctan2(g3.x,g3.z); rr=np.hypot(g3.x,g3.z); th=np.abs((a5+math.pi/5)%(2*math.pi/5)-math.pi/5); px=rr*np.cos(th); py=rr*np.sin(th)
 R1,R2=1.0,.50; A=V3(R1,0,0); Bp=V3(R2*math.cos(math.pi/5),R2*math.sin(math.pi/5),0); n_=V3(Bp[1]-A[1],-(Bp[0]-A[0]),0); n_/=np.linalg.norm(n_); sd_=(px-A[0])*n_[0]+(py-A[1])*n_[1]; sd_=sd_*(1 if (0-A[0])*n_[0]<0 else -1)
-st=smax(sd_+.10,np.abs(g3.y)-.10+.16*np.clip(rr,0,1)*0-.10*np.clip(-sd_*1.6,0,.6),.12)-.05; ST=g3.mesh(st,'star',metal('sg','#ffb019',.22)); smooth(ST,3); pic('star',[ST],(.9,-8,.6),(0,0,0),104)
+st=smax(sd_+.10,np.abs(g3.y)-.10+.16*np.clip(rr,0,1)*0-.10*np.clip(-sd_*1.6,0,.6),.12)-.05; ST=g3.mesh(st,'star',gold('sg',.24)); smooth(ST,3); pic('star',[ST],(.9,-8,.6),(0,0,0),104)
 ho=smax(st,-(sd_+.30),.05); SO=g3.mesh(ho,'starring',M('glassy','#8f86a8',.3,0,coat=.6)); smooth(SO,2); pic('star-open',[SO],(.9,-8,.6),(0,0,0),104)
 # ball trails
 world('#1a0c2a',.6)
@@ -80,7 +82,7 @@ import types
 def solid(f,n,mat): o=f; return o
 gm=G((-1.2,-1.05,-1.1),(1.55,1.05,1.1),.014); r=np.hypot(gm.x,gm.y); wall=smax(smax(r-(.86+.05*gm.z),np.abs(gm.z)-.95,.10),-smax(r-(.74+.05*gm.z),-(gm.z+.78),.06),.05)
 hd=gm.path([(.78,0,.55),(1.22,0,.50),(1.34,0,.02),(1.18,0,-.42),(.74,0,-.50)],[.12,.12,.12,.12,.12],.03); hd=smax(hd,-(r-.80),.03); mug=smin(wall,hd,.06)
-MG=gm.mesh(mug,'mug',M('mugm','#d5213f',.18,0,coat=.9)); smooth(MG,3); pic('clue-cup',[MG],(1.2,-8,3.0),(.12,0,0),84)
+MG=gm.mesh(mug,'mug',M('mugm','#a30a20',.18,0,coat=.9)); smooth(MG,3); pic('clue-cup',[MG],(1.2,-8,3.0),(.12,0,0),84)
 def block(pts,z0,z1,mat,bev):
     n=len(pts); me=bpy.data.meshes.new('sh'); me.from_pydata([(x,y,z0) for x,y in pts]+[(x*1.06,y*1.14,z1) for x,y in pts],[],[tuple(range(n))[::-1],tuple(range(n,2*n))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)]); o=bpy.data.objects.new('sh',me); sc.collection.objects.link(o); me.materials.append(mat); m=o.modifiers.new('b','BEVEL'); m.width=bev; m.segments=4; me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool)); m.harden_normals=True; return o
 oval=lambda a,b,p:[(a*math.copysign(abs(math.cos(t))**p,math.cos(t))+(.34*a*max(0,math.cos(t))**3),b*math.copysign(abs(math.sin(t))**.8,math.sin(t))*(1-.45*max(0,math.cos(t))**2)) for t in np.linspace(0,2*math.pi,48,endpoint=False)]

@@ -1,87 +1,188 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img alt="Bozza" src="docs/assets/logo-light.svg" width="290">
-  </picture>
-</p>
+# Dino Dunk Academy
 
-<p align="center">
-  <strong>A starting point for projects built with coding agents.</strong>
-</p>
+A joyful basketball game that will teach numbers and spelling to children aged 6
+to 9. The player joins a dino basketball academy in Toronto, trains with friendly
+dinosaur teammates and wins games by solving number and spelling plays.
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
-  <a href=".agents/skills/"><img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-187759"></a>
-  <a href="AGENTS.md"><img alt="Shared instructions" src="https://img.shields.io/badge/instructions-AGENTS.md-37496b"></a>
-</p>
+> **Status: planning. There is no game to play yet.** This repository holds the
+> project brief, a link to the design project and instructions for coding agents.
+> It has no application code, build or test suite. Anything marked *planned* below
+> does not exist yet.
 
-<!-- Replace the logo pair, alt text, tagline and badges above with your project branding. -->
+## Contents
 
-## Overview
-
-Bozza gives a new project a shared instruction file and the coding skills from
-[Tutti](https://github.com/QuinntyneBrown/tutti). Replace this paragraph with
-your project name, who it helps and what they can accomplish with it.
-
-## Table of contents
-
-- [Features](#features)
-- [Getting started](#getting-started)
-- [Usage](#usage)
-- [Repository layout](#repository-layout)
+- [Purpose](#purpose)
+- [What works today](#what-works-today)
+- [Planned features](#planned-features)
+- [Prerequisites](#prerequisites)
+- [Quick start](#quick-start)
+- [Local development](#local-development)
+- [Testing](#testing)
 - [Documentation](#documentation)
 - [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
 
-## Features
+## Purpose
 
-- **[Primary feature]** — Describe the main task a user can complete.
-- **[Second feature]** — Explain what makes that task easier.
+The game is designed first for girls who love basketball.
 
-## Getting started
+- **A 6-year-old who is only starting to read** should be able to open the game
+  alone and be having fun within 10 seconds, with no typing, account or setup.
+- **Children aged 7 to 9** should find real challenge, and be able to grow through
+  the game for three years.
+- **Parents** should be able to see progress and change settings.
 
-### Prerequisites
+Every answer will cause basketball action: a pass, a dribble move, a dunk or a
+buzzer beater. A miss will bring a hint and another try, never a failure screen.
 
-[List the tools, versions and accounts needed to run the project.]
+The artwork, names and marks will be original. This project is not affiliated with
+or endorsed by the Toronto Raptors or the NBA.
 
-### Install and test
+## What works today
+
+| Available now | Not built yet |
+| --- | --- |
+| [Project brief](docs/project-brief.md) | The game itself |
+| [Link to the design project](docs/designs.md) | Screen designs |
+| [Instructions for coding agents](AGENTS.md) | Requirements and detailed designs |
+| [Agent skills](.agents/skills/) | Build, tests and launchers |
+
+## Planned features
+
+| Feature | What it will do |
+| --- | --- |
+| Tip-off | Go from one giant play button straight to a first shot |
+| Number Dunk | Solve a number play to pass, shoot or dunk |
+| Spell and Score | Hear a word, then dribble its letters into the hoop in order |
+| Big Game | Play a match of about three minutes that mixes both skills |
+| Season map | Travel through four leagues on Toronto-inspired courts |
+| Locker room | Choose heroes, dino teammates and outfits earned by playing |
+| Parent corner | See progress and change settings behind a simple adult gate |
+
+The four leagues will follow the Ontario curriculum for grades 1 to 4:
+
+| League | Age |
+| --- | --- |
+| Rookie | 6 |
+| Starter | 7 |
+| All-Star | 8 |
+| Champion | 9 |
+
+The game will be built with React 18 and TypeScript as a folder of static files,
+with no server. It will work offline after the first load, save progress only in
+the browser, and have no accounts, ads, tracking or purchases.
+
+The [project brief](docs/project-brief.md) has the full scope, including what is
+left out of this version.
+
+## Prerequisites
+
+| Tool | Needed for |
+| --- | --- |
+| [Git](https://git-scm.com/downloads) | Getting the repository |
+| [Node.js](https://nodejs.org/en/download) | The repository check below, and the planned build |
+
+No Node.js version is pinned yet. The check below was last run with Node.js 24.
+
+## Quick start
+
+Get the repository:
 
 ```sh
-git clone <repository-url>
-cd <project-directory>
-# Add the installation and test commands here.
+git clone https://github.com/QuinntyneBrown/dino-dunk-academy.git
+cd dino-dunk-academy
 ```
 
-## Usage
+There is nothing to install or start yet. Read the
+[project brief](docs/project-brief.md) next.
 
-[Show one complete example, including the result a new user should expect.]
+## Local development
 
-## Repository layout
+Work today means editing Markdown, so any text editor will do. There is no
+development server.
 
-| Path | Purpose |
+These commands are **planned**. Do not run them until this repository has a
+`package.json`. Without one, npm looks for a project in the parent folders, and
+`npm ci` can delete and reinstall that project's packages.
+
+| Planned command | What it will do |
 | --- | --- |
-| [AGENTS.md](AGENTS.md) | Add project instructions here. |
-| [CLAUDE.md](CLAUDE.md) and [GEMINI.md](GEMINI.md) | Import the shared instructions. |
-| [.agents/skills/](.agents/skills/) | Agent skills and supporting files |
-| [.claude/skills/](.claude/skills/) | Claude Code skills and supporting files |
-| [docs/assets/](docs/assets/) | Light and dark README logos |
+| `npm ci` | Install the locked dependencies |
+| `npm run build` | Build the complete game |
+| `npm test` | Run every required check |
+| `npm run issues` | Browse the project's issues in a local viewer |
+
+Launchers for Windows and macOS are also planned. Each will open the built game in
+the default browser with a double-click.
+
+## Testing
+
+There are no automated tests yet. Before you commit a documentation change, run
+both checks from the repository root. Each prints nothing when it passes.
+
+Check uncommitted changes for whitespace errors:
+
+```sh
+git diff HEAD --check
+```
+
+Check that each agent file still points to `AGENTS.md`:
+
+```sh
+node -e "for (const f of ['CLAUDE.md','GEMINI.md','.github/copilot-instructions.md','.cursorrules','.windsurfrules']) require('assert').equal(require('fs').readFileSync(f,'utf8').trimEnd(), '@AGENTS.md', f)"
+```
+
+Also open every link you added or changed.
+
+Once there is code, unit tests will cover the learning engine, and
+[Playwright](https://playwright.dev/) tests will cover every journey against the
+static build. Each test will be written before the code it covers. See the
+[test rules](AGENTS.md#mandatory-test-rules).
 
 ## Documentation
 
-[Link to the project guides, requirements and design decisions.]
+| Path | Contents |
+| --- | --- |
+| [docs/project-brief.md](docs/project-brief.md) | What the game is, who it is for and its constraints |
+| [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
+| [AGENTS.md](AGENTS.md) | Conventions, test rules and delivery steps |
+| [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
+| [.claude/skills/](.claude/skills/) | The same guides for Claude Code |
+
+Requirements, user journeys, detailed designs and issues are planned. Their
+locations are listed in
+[AGENTS.md](AGENTS.md#current-state-and-structure).
 
 ## Contributing
 
-[Describe how to propose a change and which checks to run before submitting it.]
+These steps are for people and coding agents with write access. There is no
+process for outside contributions yet.
+
+1. Read the [project brief](docs/project-brief.md) and [AGENTS.md](AGENTS.md).
+   The brief is the owner's text, so do not edit it.
+2. Update your copy with `git pull --ff-only`.
+3. For a software change, start from a numbered issue file. The `docs/issues/`
+   folder is planned, and [AGENTS.md](AGENTS.md#issue-tracking) explains how to set
+   it up. Do not use GitHub Issues.
+4. Make one small, complete change. For software, write the failing acceptance test
+   first.
+5. Run the [checks](#testing), then commit and push to `main`. Do not open a branch
+   or pull request unless the owner asks, and never force-push.
+
+Change shared agent instructions only in `AGENTS.md`. The other agent files are
+one-line pointers to it. When you add something marked *planned*, update this file
+and `AGENTS.md` in the same commit.
 
 ## Security
 
-[Provide a private channel for reporting vulnerabilities.]
+There is no private channel for reporting vulnerabilities yet. Please do not post
+the details of one publicly. Never commit passwords, keys or personal information.
 
 ## License
 
-The included skills come from [Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529)
-under the [MIT License](LICENSE).
-
-[Specify the license for your project.]
+The repository has an [MIT License](LICENSE). It came with the project template,
+along with the agent skills from
+[Tutti](https://github.com/QuinntyneBrown/tutti/tree/e83b92fd05e8845a076bf3abd3ac275365aa8529).
+The `implementing-incrementally` skill has its own
+[MIT License](.agents/skills/implementing-incrementally/LICENSE).

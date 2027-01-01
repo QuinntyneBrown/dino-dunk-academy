@@ -65,10 +65,10 @@ The repository holds documentation and skills only. There is no application code
 | --- | --- |
 | [docs/project-brief.md](docs/project-brief.md) | The owner's brief |
 | [docs/designs.md](docs/designs.md) | Link to the Magic Patterns project and its designs |
-| [docs/assets/](docs/assets/) | README logos, still the template's branding |
+| [docs/assets/](docs/assets/) | The template's `bozza` logos. Nothing uses them |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
-| [README.md](README.md) | Still the `bozza` template's placeholder text; not a source of facts |
+| [README.md](README.md) | Public overview, quick start, checks and contribution steps |
 | [LICENSE](LICENSE) | MIT License, from the template and covering its skills |
 
 Planned documentation, at the paths the skills use:

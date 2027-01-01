@@ -271,7 +271,8 @@ and a 2023 App Store Award. Apple praised its thoughtful design, subtle haptics 
 - **Layout:** the picture is the interface. Scenes run edge to edge.
 - **Navigation:** one round button with four dots opens the toy box. Nothing else
   competes with the scene.
-- **Typography:** none in play. The brand uses a warm, slightly wobbly sans serif.
+- **Typography:** none in play. The website uses a warm, slightly wobbly sans serif, but
+  the App Store screens set their headings in a serif, so the brand has two voices.
 - **Colour:** a small set of red, yellow, blue and green on white, used everywhere.
 - **Motion:** slow and gentle, according to the maker. Apple called the interactions mesmerizing.
 - **Accessibility:** wordless, offline and calm. Characters include wheelchair users. No

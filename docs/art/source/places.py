@@ -159,4 +159,8 @@ else:
     l=bpy.data.lights.new('sun','SUN'); l.energy=4.4; l.angle=.05; l.color=lin('#fff0d4')[:3]; o=bpy.data.objects.new('sun',l); sc.collection.objects.link(o); o.rotation_euler=Vector((-.45,.5,-.75) if 'front' in WHAT else (-.75,.35,-.7)).to_track_quat('-Z','Y').to_euler()
     if 'front' in WHAT: aim((2.0,-16.4,-5.2),(1.25,0,-3.0),42); cam.dof.focus_distance=55; f_=.25
     else: aim((23.5,27.0,-.6),(0,32.6,.35),34); cam.dof.focus_distance=20; f_=.2
-    cam.dof.use_dof=True; cam.dof.aperture_fstop=f_; shoot(OUT,RES,int(RES*.625),SPP)
+    cam.dof.use_dof=True; cam.dof.aperture_fstop=f_
+    PART=os.environ.get('PART')
+    if PART: exec(open('hoop_parts.py').read())
+    if os.environ.get('CROP'): r=sc.render; r.use_border=r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=map(float,os.environ['CROP'].split(','))
+    shoot(OUT,RES,int(RES*.625),SPP)

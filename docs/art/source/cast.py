@@ -13,16 +13,33 @@ POSE=dict(
  oops =('EL={-1:V3(-1.42,-.12,-2.0),1:V3(1.42,-.12,-2.0)}; WR={-1:V3(-1.18,-.95,-1.25),1:V3(1.18,-.95,-1.25)}; KN={-1:V3(-.52,-.30,-4.62),1:V3(.56,-.38,-4.58)}; AN2={-1:V3(-.62,.30,-5.66),1:V3(.66,.14,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(6,4,0),0),
  chest=('EL={-1:V3(-1.18,.25,-2.72),1:V3(1.18,.25,-2.72)}; WR={-1:V3(-.72,-.78,-2.62),1:V3(.80,-.78,-2.66)}; KN={-1:V3(-.52,.02,-4.66),1:V3(.66,-.10,-4.62)}; AN2={-1:V3(-.62,.42,-5.72),1:V3(.90,.30,-5.72)}; BC=V3(-.02,-1.16,-2.62)',(-8,4,14),0),
  spin =('EL={-1:V3(-1.50,-.05,-2.25),1:V3(1.46,.40,-2.50)}; WR={-1:V3(-1.86,-.55,-1.10),1:V3(.98,-.02,-3.02)}; KN={-1:V3(-.46,.05,-4.66),1:V3(.80,-.18,-4.60)}; AN2={-1:V3(-.44,.40,-5.72),1:V3(1.12,.25,-5.70)}; BC=V3(-1.98,-.68,-.18)',(10,2,-12),0),
+ # round 1: both hands open, no ball. shot-* just let it go toward the hoop on the right, call-* ask for the ball
+ **{'shot-juno' :('EL={-1:V3(-1.50,-.30,-1.95),1:V3(1.42,-.42,-1.00)}; WR={-1:V3(-2.02,-.72,-1.02),1:V3(1.98,-.70,.02)}; KN={-1:V3(-.62,-.72,-4.30),1:V3(.74,.34,-4.86)}; AN2={-1:V3(-.60,.22,-5.28),1:V3(1.00,1.40,-5.46)}; BC=V3(-3.9,-.2,-5.0)',(-4,-16,26),0),
+ 'shot-amara':('EL={-1:V3(-1.44,-.40,-1.10),1:V3(1.46,-.40,-1.10)}; WR={-1:V3(-2.02,-.72,-.16),1:V3(2.02,-.72,-.10)}; KN={-1:V3(-.70,-.50,-4.50),1:V3(.66,-.60,-4.42)}; AN2={-1:V3(-.86,.55,-5.24),1:V3(.84,.52,-5.20)}; BC=V3(-3.9,-.2,-5.0)',(-6,-14,24),0),
+ 'shot-safiya':('EL={-1:V3(-1.38,-.45,-1.70),1:V3(1.44,-.40,-1.02)}; WR={-1:V3(-1.20,-1.18,-.95),1:V3(1.86,-.78,.04)}; KN={-1:V3(-.52,-.10,-4.66),1:V3(.62,-.16,-4.64)}; AN2={-1:V3(-.60,.34,-5.66),1:V3(.84,.28,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(-3,-16,28),0),
+ 'shot-mei'  :('EL={-1:V3(-1.52,.10,-2.10),1:V3(1.40,-.45,-.98)}; WR={-1:V3(-2.20,-.20,-1.40),1:V3(1.82,-.80,.08)}; KN={-1:V3(-.60,.30,-4.84),1:V3(.72,-.80,-4.24)}; AN2={-1:V3(-.86,1.30,-5.46),1:V3(.74,.10,-5.26)}; BC=V3(-3.9,-.2,-5.0)',(4,-14,22),0),
+ 'call-juno' :('EL={-1:V3(-1.50,-.20,-1.15),1:V3(1.50,-.20,-1.15)}; WR={-1:V3(-2.10,-.55,-.18),1:V3(2.10,-.55,-.18)}; KN={-1:V3(-.66,-.20,-4.64),1:V3(.70,-.22,-4.62)}; AN2={-1:V3(-.92,.34,-5.66),1:V3(1.00,.30,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(10,2,0),0),
+ 'call-amara':('EL={-1:V3(-1.48,-.20,-1.15),1:V3(1.46,.40,-2.50)}; WR={-1:V3(-1.98,-.55,-.12),1:V3(.98,-.02,-3.02)}; KN={-1:V3(-.46,.05,-4.66),1:V3(.80,-.18,-4.60)}; AN2={-1:V3(-.44,.40,-5.72),1:V3(1.12,.25,-5.70)}; BC=V3(-3.9,-.2,-5.0)',(10,2,-8),0),
+ 'call-safiya':('EL={-1:V3(-1.34,-.20,-2.50),1:V3(1.34,-.20,-2.50)}; WR={-1:V3(-1.14,-1.22,-2.22),1:V3(1.14,-1.22,-2.22)}; KN={-1:V3(-.64,-.24,-4.62),1:V3(.70,-.26,-4.60)}; AN2={-1:V3(-.88,.34,-5.66),1:V3(.98,.30,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(-6,6,8),0),
+ 'call-mei'  :('EL={-1:V3(-1.44,.38,-2.50),1:V3(1.46,-.30,-1.10)}; WR={-1:V3(-.98,-.04,-3.02),1:V3(1.86,-.62,-.02)}; KN={-1:V3(-.70,-.16,-4.62),1:V3(.56,.02,-4.66)}; AN2={-1:V3(-1.02,.28,-5.66),1:V3(.56,.40,-5.70)}; BC=V3(-3.9,-.2,-5.0)',(-10,2,10),0)},
+ # round 1: a near miss. A hand to her cheek and a small smile, never a cheer
+ **{'oops-amara' :('EL={-1:V3(-1.48,.40,-2.50),1:V3(1.42,-.12,-2.0)}; WR={-1:V3(-.98,-.02,-3.02),1:V3(1.18,-.95,-1.25)}; KN={-1:V3(-.62,-.18,-4.62),1:V3(.56,.02,-4.66)}; AN2={-1:V3(-.90,.28,-5.68),1:V3(.60,.40,-5.72)}; BC=V3(-3.9,-.2,-5.0)',(4,-8,18),0),
+ 'oops-safiya':('EL={-1:V3(-1.36,-.16,-2.1),1:V3(1.36,-.16,-2.1)}; WR={-1:V3(-1.10,-1.06,-1.40),1:V3(1.10,-1.06,-1.40)}; KN={-1:V3(-.50,-.16,-4.64),1:V3(.56,-.24,-4.62)}; AN2={-1:V3(-.60,.34,-5.66),1:V3(.70,.26,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(6,8,8),0),
+ 'oops-mei'   :('EL={-1:V3(-1.42,-.12,-2.0),1:V3(1.46,.40,-2.50)}; WR={-1:V3(-1.18,-.95,-1.25),1:V3(.98,-.02,-3.02)}; KN={-1:V3(-.50,.02,-4.66),1:V3(.74,-.18,-4.60)}; AN2={-1:V3(-.56,.40,-5.72),1:V3(1.04,.25,-5.70)}; BC=V3(-3.9,-.2,-5.0)',(4,12,-4),0)},
  leap =('EL={-1:V3(-1.42,-.35,-1.25),1:V3(1.30,-.30,-1.15)}; WR={-1:V3(-.92,-.72,-.02),1:V3(1.02,-.72,.10)}; KN={-1:V3(-.60,-.62,-4.42),1:V3(.66,.30,-4.80)}; AN2={-1:V3(-.62,.38,-5.30),1:V3(.86,1.26,-5.50)}; BC=V3(-.10,-.62,1.60)',(0,-6,0),0))
-h=H[WHO]; h['pose']=os.environ.get('POSE',h['pose']); src=open('head.py').read(); body=open('body.py').read()
+h=H[WHO]; h['pose']=os.environ.get('POSE',h['pose']); OPEN=h['pose']=='oops' or '-' in h['pose']; AIR=h['pose'] in ('leap','shot-juno','shot-amara','shot-mei'); src=open('head.py').read(); body=open('body.py').read()
 def sub(s,a,b,n=1):
     assert a in s,(WHO,a[:60]); return s.replace(a,b) if n==0 else s.replace(a,b,n)
 # own face: proportions, grin and brows differ for each girl
-F=dict(juno=[('W,ZC=.365,-.455','W,ZC=.17,-.50'),('.80*x*x','-1.2*x*x'),('.022*np.sqrt(np.clip(1-(x/W)**2,0,1))','.10*np.sqrt(np.clip(1-(x/W)**2,0,1))'),('lift=.06 if s>0 else 0','lift=.13')],
+F=dict(juno=[] if os.environ.get('POSE','oops')!='oops' else [('W,ZC=.365,-.455','W,ZC=.17,-.50'),('.80*x*x','-1.2*x*x'),('.022*np.sqrt(np.clip(1-(x/W)**2,0,1))','.10*np.sqrt(np.clip(1-(x/W)**2,0,1))'),('lift=.06 if s>0 else 0','lift=.13')],
  amina=[('(.93,1.0,.92)','(.90,1.0,.95)'),('(.74,.72,.55)','(.66,.70,.58)'),('(.33,.30,.27)','(.29,.28,.25)'),('EX,EY,EZ,ER=.365,-.555,-.045,.325','EX,EY,EZ,ER=.355,-.555,-.03,.31'),('(.088,.078,.068)','(.074,.082,.064)'),('lift=.06 if s>0 else 0','lift=.02')],
  ruby=[('(.93,1.0,.92)','(.97,1.0,.88)'),('(.74,.72,.55)','(.82,.72,.50)'),('(.33,.30,.27)','(.38,.32,.29)'),('(.088,.078,.068)','(.108,.076,.070)'),('lift=.06 if s>0 else 0','lift=.10 if s<0 else -.01')],
  mei=[('(.93,1.0,.92)','(.95,1.0,.90)'),('(.74,.72,.55)','(.70,.72,.56)'),('d=smin(d,g.cap((0,-.84,.10),(0,-.93,-.20),.03,.05),.14)','d=smin(d,g.cap((0,-.84,.06),(0,-.90,-.20),.02,.04),.14)'),('(.088,.078,.068)','(.072,.066,.058)'),('lift=.06 if s>0 else 0','lift=.03 if s>0 else .05'),('.205 if s>0 else .188','.175 if s>0 else .165')])[WHO]
 for a,b in F: src=sub(src,a,b)
+if h['pose'].startswith('oops-'):                                  # a small soft smile and raised brows: nearly!
+    src=sub(src,'W,ZC=.365,-.455','W,ZC=.21,-.49'); src=sub(src,'.80*x*x','1.5*x*x'); src=sub(src,'.022*np.sqrt(np.clip(1-(x/W)**2,0,1))','.006*np.sqrt(np.clip(1-(x/W)**2,0,1))')
+    src,n_=re.subn(r'lift=[^;\n]*',"lift=.13",src,count=1); assert n_
+if h['pose'].startswith('shot'): src=sub(src,'(0,.20,-1.9),.27,.33)','(0,.26,-1.42),.27,.29)')   # looking up: a shorter neck stays inside the jersey
 if WHO!='juno':                                                    # only Juno has the gap in her teeth
     src=sub(src,'x0=s*(x+(.012))','x0=s*(x-.004)'); body=sub(body,"'#70422d'","'"+h['skin']+"'")
     src=sub(src,"lin('#70422d')","lin('"+h['skin']+"')")
@@ -46,9 +63,9 @@ ly=smax(ly,-(j-.01),.01); smooth(b.mesh(ly,'layer',LY),2)
 # her pose
 pj,(hy,hx,hz),lean=POSE[h['pose']]
 body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,1.9),.019) if MODE=='title'")
-if h['pose']!='leap':                                              # feet flat on the floor, turned out a little
+if not AIR:                                              # feet flat on the floor, turned out a little
     body=sub(body,"if MODE=='title': place","if False: place"); body=sub(body,"(1,V3(.14,.75,-.6))) if MODE=='title'","(1,V3(.14,.75,-.6))) if False")
-if h['pose']=='oops':                                              # no ball: two open hands at her cheeks
+if OPEN:                                              # no ball: two open hands at her cheeks
     i=body.index('# hand that grips the ball'); j=body.index('# open, happy hand'); k=body.index("SK=skin.copy()"); hand=body[j:k]
     both='\n'.join(['for s_ in (-1,1):']+['    '+l for l in hand.replace('WR[1]','WR[s_]').replace('EL[1]','EL[s_]').splitlines()])+'\n'
     both=both.replace("add(b.cap(pc+up*.07","pn=pn*s_\n    add(b.cap(pc+up*.07"); body=body[:i]+both+body[k:]
@@ -99,17 +116,17 @@ if h['hair']!='braids':
 if WHO=='mei': src=sub(src,"HM=hairmat('hair')","HM=M('hair','#0b0605',.5,0,spec=.06)")
 if Q<.6: src=src.replace('26000','7000').replace('15000','4000').replace('n=2600','n=900')
 src=src.replace("open('body.py').read()","BODYSRC"); BODYSRC=body
-pose=open('pose.py').read().replace("(9,17,-6) if MODE=='title' else (-5,9,-34)",repr((hy,hx,hz))); pose=re.sub(r"LEAN=.*","LEAN=T((0,0,0))",pose) if h['pose']!='leap' else re.sub(r"LEAN=.*","LEAN=T((0,0,0))@Ro(math.radians(5),4,'Y')",pose)
+pose=open('pose.py').read().replace("(9,17,-6) if MODE=='title' else (-5,9,-34)",repr((hy,hx,hz))); pose=re.sub(r"LEAN=.*","LEAN=T((0,0,0))",pose) if not AIR else re.sub(r"LEAN=.*","LEAN=T((0,0,0))@Ro(math.radians(5),4,'Y')",pose)
 src=src.replace("open('pose.py').read()","POSESRC"); POSESRC=pose
 SHOT='''
-if '%s'=='oops': ball.hide_render=True
+if %s: ball.hide_render=True
 sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; sc.render.resolution_y=int(RES*1.6)
 W0=sc.world.node_tree.nodes['Background'].inputs; W0[0].default_value=lin('#1a0c2a'); W0[1].default_value=.45
 sc.view_settings.exposure=.1; sc.cycles.transparent_max_bounces=24; sc.cycles.sample_clamp_indirect=6
 area((-5,-11,3.5),(.5,0,-1.2),3.0,2700,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,2400,'#ff4a64'); area((-7,7,3),(0,0,-1.5),2.6,2400,'#9a5cff'); area((1,5,9),(1,0,-1),2.5,900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,420,'#e6d8ff')
-tz=-1.55 if '%s' in ('spin','leap') else -2.05
+tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05
 cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
-'''%(h['pose'],h['pose'])
+'''%(OPEN,h['pose'],h['pose'])
 src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
 import time; T0=time.time()
 exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

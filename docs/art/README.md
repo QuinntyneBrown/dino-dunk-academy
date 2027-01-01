@@ -29,6 +29,19 @@ More pictures, rendered from the same scripts for the round 0 screens. The owner
 | `jersey-*`, `shoes-*`, `band-*`, `trail-*` | Outfits and ball trails for the locker room |
 | `clue-cup`, `clue-ship` | The picture clues for two Spell and Score words |
 
+Design round 1 added these, so that the ball can leave her hands and go through the net:
+
+| Picture | Use |
+| --- | --- |
+| `juno-call`, `amara-call`, `safiya-call`, `mei-call` | Each hero with open hands, asking for the ball |
+| `juno-shot`, `amara-shot`, `safiya-shot`, `mei-shot` | Each hero just after her shot, with empty hands |
+| `trike-wait`, `plates-wait` | Each dino listening while it asks |
+| `amara-oops2`, `safiya-oops2`, `mei-oops2` | Each hero at a near miss: a hand to her cheek and a small smile. Juno has `juno-oops` |
+| `trike-oops2`, `plates-oops2` | Each dino at a near miss |
+| `hoop-day-*`, `hoop-night-*` | The hoop in four layers over `court-side` and `plate-side`: `clear` is the place without its net, then `far` net, `near` net and `rim`. The ball goes between `far` and `near` |
+
+The layers cover x 1344 to 1708 and y 84 to 432 of the 1920 by 1200 place.
+
 ## Known gaps
 
 - Juno's hair is too smooth on top and her jersey needs cloth folds.
@@ -46,9 +59,8 @@ Until these exist, the designs reuse a picture from the tables above.
 | A hero who uses a wheelchair and one with a hearing aid (Tala and Rosie in the [detailed design](../detailed-designs/play/use-locker-room/README.md)) | Nothing. The designs show four heroes, not six |
 | The dinos Stretch and Swoop | Nothing. The designs show two teammates, not four |
 | Each hero wearing each jersey, pair of shoes and hair accessory | The item by itself, beside her |
-| Near-miss poses for Amara, Safiya and Mei | Their standing pose, and Juno on the error pages |
-| Calling, cheering and near-miss poses for the dinos | One pose each |
-| A hero with empty hands after her shot, and the ball in the net | Her dunk pose, still holding the ball |
+| A hero landing after a dunk | Her asking pose, with both feet on the floor |
+| A hero running, and hanging from the rim | Her leap, moved to the rim |
 | Twelve different courts at play height | One neighbourhood court and the arena |
 | The neighbourhood court at night | The arena |
 | A picture for each sticker and each word that can have one | Seven stickers from existing art; `clue-cup`, `clue-ship` and the ball for words |
@@ -76,5 +88,13 @@ WHAT=plate-side-home blender -b -P places.py -- court-side.png 1920 32
 python pack.py <renders folder> ../cutouts
 ```
 
-`cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`.
+Round 1 has one script for everything it added. It skips pictures that are already there:
+
+```bash
+B=<path to blender> bash round1.sh <renders folder>
+python pack_round1.py <renders folder> ../cutouts
+```
+
+`cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`,
+or `call-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`.
 `pack.py` needs Pillow. It trims each render, gives it its final name and saves it as WebP.

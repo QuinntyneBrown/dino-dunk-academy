@@ -20,8 +20,8 @@ only for comparison.
 | Amara | 55 | Not yet | Not yet | No |
 | Safiya | 50 | Not yet | Not yet | No |
 | Mei | 38 | Not yet | Not yet | No |
-| Trike | 76 | 47 | **69** | No |
-| Plates | None | Not yet | Not yet | No |
+| Trike | 76 | 47 | **66**, middle of three | No |
+| Plates | None | 54 | **58**, middle of three | No |
 | Bounce | 70 | 47 | **71**, middle of three | No |
 | Rex | 68 | 38 | **66** | No |
 
@@ -62,6 +62,16 @@ compared exactly with the 66 before it.
 **Still to fix, and all three agree:** long, thin arms, knobbly hands, legs that still look muscular, pale rims around staring
 eyes, one small mouth in most poses, a stiff body, and a ball that rests on one wrist.
 
+### Juno, fourth change: 66, from all three reviewers. Not used
+
+![Juno after the third change above, and after the fourth below](round-3/juno-4.webp)
+
+Shorter, thicker arms, three-finger hands, a rounder tummy, lower eyelids, and wider smiles with a tongue. **It did not help.**
+The third change scored 70 with the same questions, so Juno keeps that version.
+
+**Still to fix, and all three agree:** curled fingers that look like claws, a long, boxy body, white around the irises, teeth
+like one slab, shiny skin, and a ball that rests on one wrist.
+
 ### Bounce, first change: 47 to 68
 
 ![Bounce in round 2 above, and after the first change below](round-3/bounce-1.webp)
@@ -98,6 +108,24 @@ His eyes are fully open, his mouth is smaller, and his skin and horns are smooth
 and his near miss has its own face.
 
 **Still to fix, from the reviewer:** the same eyes in every pose, hard eyelid corners, thick horns, and a red speck on his chin.
+
+### Trike, third change: 66, the middle of 68, 66 and 63
+
+![Trike after the second change above, and after the third below](round-3/trike-3.webp)
+
+Friendlier eyelids, shorter horns and no red speck on his chin. Too small a change to matter: the earlier 69 came from one
+review beside a weaker picture, so the two numbers do not show a fall.
+
+**Still to fix, and all three agree:** a hard ledge under each eye, egg-shaped teeth, a blank near miss, long tube arms, and
+the same squat in every pose.
+
+### Plates, first change: 54 to 58, the middle of 61, 58 and 56
+
+![Plates in round 2 above, and after the first change below](round-3/plates-1.webp)
+
+The same changes as Trike: larger open eyes, a shorter body, smooth skin, hands, toes and a star. The round 2 pictures were
+scored by one reviewer who saw nothing else. **A gain of 4 is within the spread of these reviews.** Sharp, see-through spikes
+that turned into thorns as Plates listened cost the most. An old edit for that pose had halved their width by mistake.
 
 ### Rex, first change: 38 to 62
 

@@ -153,7 +153,7 @@ if HEAD>1: ball.matrix_world=T(ball.matrix_world.translation)@BS.to_4x4()       
 for o in HEADOBJ: o.matrix_world=T(piv)@mathutils.Matrix.Scale(%f,4)@T(-piv)@o.matrix_world
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05
 cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
-'''%(OPEN,os.environ.get('EXP',str(cute.EXPOSURE[WHO]) if CUTE else '-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,HEAD,h['pose'],h['pose'])
+'''%(OPEN,os.environ.get('EXP',str(cute.EXPOSURE[WHO]) if CUTE else '-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62; [setattr(q_.node_tree.nodes['Principled BSDF'].inputs['Roughness'],'default_value',.80) for q_ in bpy.data.materials if CUTE and q_.name.startswith('skin')]" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,HEAD,h['pose'],h['pose'])
 src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
 import time; T0=time.time()
 exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

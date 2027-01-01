@@ -7,6 +7,10 @@ The screens are the same as in [round 2](round-02.md), which stays unchanged. Wo
 
 A fresh AI reviewer scores the old and new pictures of a character under plain names, without knowing which is which.
 50 is an average children's app, 75 is good commercial work and 90 is the best film and toy characters.
+**One review is not a reliable score.** The same pictures scored very differently in two reviews: Juno in round 2 got 43, then
+37; Rex after his first change got 62, then 50; Trike after his got 65, then 47. Reviewers seem to mark a version down when a
+better one sits beside it. The order inside one review is more useful than the number. Before any character counts as
+90, three new reviewers must each score the current pictures alone, and the middle score is the one recorded.
 No child has judged them. "First opinion" is an earlier score by the same AI that draws the characters, and is kept
 only for comparison.
 
@@ -16,10 +20,10 @@ only for comparison.
 | Amara | 55 | Not yet | Not yet | No |
 | Safiya | 50 | Not yet | Not yet | No |
 | Mei | 38 | Not yet | Not yet | No |
-| Trike | 76 | Not yet | Not yet | No |
+| Trike | 76 | 47 | **69** | No |
 | Plates | None | Not yet | Not yet | No |
-| Bounce | 70 | Not yet | Not yet | No |
-| Rex | 68 | Not yet | Not yet | No |
+| Bounce | 70 | 47 | **68** | No |
+| Rex | 68 | 38 | **66** | No |
 
 ## Changes
 
@@ -38,8 +42,60 @@ only for comparison.
 **Still to fix, from the reviewer:** the same wide eyes in every pose, a heavy jaw, a stiff body with thin arms and
 knobbly knees, orange hands, stray lashes and hairs, and a near miss that reads as shock.
 
+### Juno, second change: 66 to 66
+
+![Juno after the first change above, and after the second below](round-3/juno-2.webp)
+
+She has closed, happy eyes when she cheers, a hopeful smile for a near miss, higher cheeks, a shorter body, rounder arms and
+mitten hands in the colour of her face. **It gained nothing.** The reviewer liked the cheer, but a dark smudge on her
+chin in the near miss, blotches on her jersey and lumpy legs cancelled it out. The smudge was her hand's shadow. The
+blotches came from two lights that together overexposed the red.
+
+### Bounce, first change: 47 to 68
+
+![Bounce in round 2 above, and after the first change below](round-3/bounce-1.webp)
+
+A much larger head on a shorter neck, bigger eyes and rounder cheeks.
+
+**Still to fix, from the reviewer:** slanted eyelids that look cross, hard creases by the eyes, sharp spikes, straight legs and
+a dented tail.
+
+### Trike, first change: 47 to 65
+
+![Trike in round 2 above, and after the first change below](round-3/trike-1.webp)
+
+Larger eyes, short round horns, and a body 30% shorter under the same head.
+
+**Still to fix, from the reviewer:** heavy eyelids, a bulging tongue, a patch of tongue showing through his chin as he
+listens, bumpy skin, and a near miss that reuses his cheering face.
+
+### Trike, second change: 47 to 69 in the same review
+
+![Trike after the first change above, and after the second below](round-3/trike-2.webp)
+
+His eyes are fully open, his mouth is smaller, and his skin and horns are smooth. He has three-finger hands, toes and a star,
+and his near miss has its own face.
+
+**Still to fix, from the reviewer:** the same eyes in every pose, hard eyelid corners, thick horns, and a red speck on his chin.
+
+### Rex, first change: 38 to 62
+
+![Rex in round 2 on the left, and after the first change on the right](round-3/rex-1.webp)
+
+Two rounded teeth replace his fangs, his angry brow is gone, and his eyes are larger on a shorter body.
+
+**Still to fix, from the reviewer:** flat eyelids that leave a slight scowl, a wide, sharp mouth, lumpy skin, and stubs for
+hands and feet.
+
+### Rex, second change: 50 to 66 in the same review
+
+![Rex after the first change on the left, and after the second on the right](round-3/rex-2.webp)
+
+The same changes as Trike. **Still to fix, from the reviewer:** brows that look sly, wide-set eyes, heavy jowls, and a dark slit
+under his chin.
+
 ## Designs
 
 The cast is in [Round 3 Cute Cast](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=aGmJFinD3mb75xHAH395Z2).
-Characters without a round 3 score above still show their round 2 pictures. This round has no board of states yet.
+Juno's first change and the second changes to Trike and Rex are there so far. The others still show round 2. This round has no board of states yet.
 The pictures are in [art/cutouts/round-3](../art/cutouts/round-3/), and the [art notes](../art/README.md#render-again) say how to draw them.

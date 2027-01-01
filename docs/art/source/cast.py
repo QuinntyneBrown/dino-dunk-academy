@@ -76,8 +76,8 @@ ly=smax(ly,-(j-.01),.01); smooth(b.mesh(ly,'layer',LY),2)
 """)
 # her pose
 pj,(hy,hx,hz),lean=POSE[h['pose']]
-if CUTE: hx=max(hx,-7); pj=cute.arms(pj,h['pose'])                                             # her eyes stay on us, not on the sky
-body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,%s),.019)"%('2.9' if CUTE and AIR else '1.9')+" if MODE=='title'")
+if CUTE: hx=max(hx,-7); hy+=cute.TILT.get(h['pose'],0); pj=cute.arms(pj,h['pose'])                                             # her eyes stay on us, not on the sky
+body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,%s),.019)"%('3.2' if CUTE and AIR else '1.9')+" if MODE=='title'")
 if not AIR:                                              # feet flat on the floor, turned out a little
     body=sub(body,"if MODE=='title': place","if False: place"); body=sub(body,"(1,V3(.14,.75,-.6))) if MODE=='title'","(1,V3(.14,.75,-.6))) if False")
 if OPEN:                                              # no ball: two open hands at her cheeks
@@ -147,7 +147,7 @@ sc.view_settings.exposure=%s; sc.cycles.transparent_max_bounces=24; sc.cycles.sa
 area((-5,-11,3.5),(.5,0,-1.2),%s,%d,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,%d,'%s'); area((-7,7,3),(0,0,-1.5),2.6,%d,'%s')
 P_=T((0,.2,-.25))@mathutils.Matrix.Diagonal((%f,%f,%f,1))@T((0,-.2,.25))
 BS=ball.matrix_world.to_3x3().copy()
-for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,420,'#e6d8ff')
+for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,300 if HEAD>1 else 900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,400 if HEAD>1 else 420,'#f6e6e0' if HEAD>1 else '#e6d8ff')
 if HEAD>1: ball.matrix_world=T(ball.matrix_world.translation)@BS.to_4x4()          # the ball stays round
 for o in HEADOBJ: o.matrix_world=T(piv)@mathutils.Matrix.Scale(%f,4)@T(-piv)@o.matrix_world
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05

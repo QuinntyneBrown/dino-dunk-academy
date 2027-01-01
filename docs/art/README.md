@@ -58,7 +58,7 @@ Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictu
 | `plate-side` | The arena again, with fewer and dimmer lights behind the question |
 | `hoop-day-clear`, `hoop-night-clear` | Each new place without its net. The net, rim and ball layers from round 1 lie over it |
 
-Design round 3 is redrawing the cast in [cutouts/round-3](cutouts/round-3/), under the same names as round 2. Juno, Bounce, Trike and Rex are there so far. Their
+Design round 3 is redrawing the cast in [cutouts/round-3](cutouts/round-3/), under the same names as round 2. Juno, Bounce, Trike, Plates and Rex are there so far. Their
 scores are in the [round 3 record](../design-rounds/round-03.md).
 
 ## Brand files

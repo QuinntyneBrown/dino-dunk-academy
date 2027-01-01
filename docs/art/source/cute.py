@@ -3,7 +3,7 @@
 import re
 # head size, and the body's width, depth and height
 SIZE=dict(juno=(1.30,(1.0,1.0,.66)),ruby=(1.28,(.96,1.0,.71)),amina=(1.26,(.98,1.0,.66)),mei=(1.30,(1.0,1.0,.63)))
-EXPOSURE=dict(juno=-.62,ruby=-.66,amina=-.80,mei=-1.0)             # lighter skin needs less light, or her blush washes out
+EXPOSURE=dict(juno=-.62,ruby=-.66,amina=-.55,mei=-1.0)             # lighter skin needs less light, or her blush washes out
 def sub(s,a,b):
     assert a in s,('cute',a[:70]); return s.replace(a,b)
 def face(s,pose):
@@ -117,8 +117,8 @@ for s in (-1,1):
         t=sub(t,'return ZC+.42*x*x','return ZC+.95*x*x+.13*x')
         t=sub(t,'paint(TB,tcx)',"""paint(TB,tcx)
 for s in (-1,1):
-    bx=np.linspace(EX-.30,EX+.24,16); bz=EZ+ER+.20-.20*np.linspace(0,1,16)**1.3; by=k.front(hh,s*bx,bz,-1.9,.3)-.012; gl=G((s*EX-.5,-1.5,EZ+.2),(s*EX+.5,.3,EZ+1.0),.012)
-    gl.mesh(gl.path(list(zip(s*bx,by,bz)),.062-.022*np.linspace(0,1,16),.01),'brow',M('brow','#2a1246',.7,0,spec=.1))""")
+    bx=np.linspace(EX-.30,EX+.24,16); bz=EZ+ER+BROW-.20*np.linspace(0,1,16)**1.3; by=k.front(hh,s*bx,bz,-1.9,.3)-.012; gl=G((s*EX-.5,-1.5,EZ+.2),(s*EX+.5,.3,EZ+1.0),.012)
+    gl.mesh(gl.path(list(zip(s*bx,by,bz)),.062-.022*np.linspace(0,1,16),.01),'brow',M('brow','#2a1246',.7,0,spec=.1))""".replace('BROW','.07' if who=='trike' else '.20'))
     t=sub(t,'for xx in (.13,)','for xx in (.104,)'); t=re.sub(r'\(s\*xx,yf,ZC-\.0\d\),\([^)]*\)','(s*xx,yf+.02,ZC-.045),(.112,.060,.115)',t)      # two teeth, side by side and under the gum
     t=sub(t,'; hh=smin(hh,k.path([a0,a1,a2]','; a1=a0+(a1-a0)*.84; a2=a0+(a2-a0)*.84; hh=smin(hh,k.path([a0,a1,a2]'); t=t.replace('vv*.43,.15,.135','vv*.33,.165,.15').replace('vv*.41,.145,.13','vv*.32,.16,.145')
     t=sub(t,'l1=V3(s*.92,','l1=V3(s*.80,'); t=sub(t,'l2=V3(s*1.02,','l2=V3(s*.84,')

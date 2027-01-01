@@ -75,6 +75,8 @@ for s in (-1,1):
     l=l+.010*np.sin(zb*19+xb*7)*np.exp(-(b.sph(KN[s],0)/.4)**2); q=np.minimum(q,l); ly=q if ly is None else np.minimum(ly,q)
 ly=smax(ly,-(j-.01),.01); smooth(b.mesh(ly,'layer',LY),2)
 """)
+    if CUTE:                                                       # her sleeves and leggings grow with her chubbier arms and legs
+        for a_,b_ in (('SH[s],.265)','SH[s],.325)'),('EL[s],.232,.195)','EL[s],.300,.270)'),('d1,.190,.205)','d1,.270,.270)'),('w1,.205,.160)','w1,.270,.215)'),('KN[s],.385,.262)','KN[s],.405,.335)'),('d2,.252,.262)','d2,.335,.320)'),('a1,.262,.180)','a1,.320,.255)'),('V3(0,-.05,.02),.226)','V3(0,0,.02),.15)')): body=sub(body,a_,b_)
 # her pose
 pj,(hy,hx,hz),lean=POSE[h['pose']]
 if CUTE: hx=max(hx,-7); hy+=cute.TILT.get(h['pose'],0); pj=cute.arms(pj,h['pose'])                                             # her eyes stay on us, not on the sky

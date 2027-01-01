@@ -20,10 +20,10 @@ only for comparison.
 | Amara | 55 | Not yet | Not yet | No |
 | Safiya | 50 | Not yet | Not yet | No |
 | Mei | 38 | Not yet | Not yet | No |
-| Trike | 76 | 47 | **66**, middle of three | No |
-| Plates | None | 54 | **58**, middle of three | No |
+| Trike | 76 | 47 | **69**, middle of three | No |
+| Plates | None | 54 | **64**, middle of three | No |
 | Bounce | 70 | 47 | **71**, middle of three | No |
-| Rex | 68 | 38 | **66** | No |
+| Rex | 68 | 38 | **71**, middle of three | No |
 
 ## Changes
 
@@ -91,6 +91,16 @@ up when he cheers.
 **Still to fix, and all three agree:** the ball looks like cargo and not his body, his legs and neck are too long, his tail has
 kinks, and his teeth look stuck on.
 
+### Bounce, third change: 71 to 71, the middle of 71, 71 and 68
+
+![Bounce after the second change above, and after the third below](round-3/bounce-3.webp)
+
+The ball is now his tummy. He has short legs, almost no neck, one smooth tail curl, and both front paws up when he cheers.
+**The score did not move**, although the reviewers no longer mention his long legs or kinked tail.
+
+**Still to fix, and all three agree:** a wide, flat muzzle, teeth like loose beads, paws that merge as he cheers, rough edges by
+the far eye, no soft join between ball and body, uneven back plates, and shiny skin.
+
 ### Trike, first change: 47 to 65
 
 ![Trike in round 2 above, and after the first change below](round-3/trike-1.webp)
@@ -119,6 +129,16 @@ review beside a weaker picture, so the two numbers do not show a fall.
 **Still to fix, and all three agree:** a hard ledge under each eye, egg-shaped teeth, a blank near miss, long tube arms, and
 the same squat in every pose.
 
+### Trike, fourth change: 66 to 69, the middle of 73, 69 and 69
+
+![Trike after the third change above, and after the fourth below](round-3/trike-4.webp)
+
+Closed, happy eyes when he cheers, no ledge under his eyes, teeth side by side, shorter arms, stubbier horns and a solid star.
+
+**Still to fix, and all three agree:** a blank near miss, lumpy arms and hands, puffy closed eyes, teeth like loose beads, and a
+bulky body. His worried brows were hidden behind his horns, so they were lowered after this review. That change has
+no score.
+
 ### Plates, first change: 54 to 58, the middle of 61, 58 and 56
 
 ![Plates in round 2 above, and after the first change below](round-3/plates-1.webp)
@@ -126,6 +146,16 @@ the same squat in every pose.
 The same changes as Trike: larger open eyes, a shorter body, smooth skin, hands, toes and a star. The round 2 pictures were
 scored by one reviewer who saw nothing else. **A gain of 4 is within the spread of these reviews.** Sharp, see-through spikes
 that turned into thorns as Plates listened cost the most. An old edit for that pose had halved their width by mistake.
+
+### Plates, second change: 58 to 64, the middle of 66, 64 and 64
+
+![Plates after the first change above, and after the second below](round-3/plates-2.webp)
+
+The same changes as Trike, plus a solid, chubby crest with yellow tips that no longer turns into thorns, and worried brows for
+a near miss.
+
+**Still to fix, and all three agree:** crest spikes that look like pegs or fingers, lumpy arms and hands, brows that float too
+far above the eyes, and one low arm that weakens the cheer. Two also mention puffy closed eyes and teeth like loose beads.
 
 ### Rex, first change: 38 to 62
 
@@ -143,8 +173,18 @@ hands and feet.
 The same changes as Trike. **Still to fix, from the reviewer:** brows that look sly, wide-set eyes, heavy jowls, and a dark slit
 under his chin.
 
+### Rex, third change: 71, the middle of 71, 71 and 69
+
+![Rex after the second change on the left, and after the third on the right](round-3/rex-3.webp)
+
+Rounder eyelids that no longer look sly, two teeth side by side, a wider smile, shorter arms and a solid star. The 66 before it
+came from one reviewer, so the two numbers cannot be compared exactly.
+
+**Still to fix, and all three agree:** lumpy arms and hands, a stare with no raised lower lids, a wide, flat muzzle, a
+single spike that looks stuck on, rippled legs, and a stiff, pale jersey.
+
 ## Designs
 
 The cast is in [Round 3 Cute Cast](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=aGmJFinD3mb75xHAH395Z2).
-Juno, Bounce, Trike and Rex have new pictures there so far. The others still show round 2. This round has no board of states yet.
+Juno, Bounce, Trike, Plates and Rex have new pictures there so far. The others still show round 2. This round has no board of states yet.
 The pictures are in [art/cutouts/round-3](../art/cutouts/round-3/), and the [art notes](../art/README.md#render-again) say how to draw them.

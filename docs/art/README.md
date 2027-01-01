@@ -17,9 +17,9 @@ More pictures, rendered from the same scripts for the round 0 screens. The owner
 | Picture | Use |
 | --- | --- |
 | `juno-oops` | Juno after a near miss |
-| `amara-hold` | Amara, with curly puffs |
-| `safiya-hold` | Safiya, with a sport hijab |
-| `mei-leap` | Mei, with a ponytail |
+| `amara-hold`, `amara-leap` | Amara, with curly puffs |
+| `safiya-hold`, `safiya-leap` | Safiya, with a sport hijab |
+| `mei-hold`, `mei-leap` | Mei, with a ponytail |
 | `plates` | Plates, a second dino teammate |
 | `rex` | Rex, the friendly captain of the rival team |
 | `court-side`, `court-front` | A sunny neighbourhood court for Home Court. The hoop stands where it does in `plate-side` and `plate-front` |
@@ -34,7 +34,25 @@ More pictures, rendered from the same scripts for the round 0 screens. The owner
 - Juno's hair is too smooth on top and her jersey needs cloth folds.
 - Trike's hands and feet are too simple.
 - In Number Dunk the nearest fans look like pegs, and Juno should look at the hoop.
-- Show no hero, dinosaur or place until it has its own rendered art here. More are being rendered now.
+- In `juno-oops` there are small marks beside her lips, and Mei's hairline is patchy and her ponytail looks solid, not like strands.
+- Show no hero, dinosaur or place until it has its own rendered art here.
+
+## Pictures still missing
+
+Until these exist, the designs reuse a picture from the tables above.
+
+| Picture | Used instead |
+| --- | --- |
+| A hero who uses a wheelchair and one with a hearing aid (Tala and Rosie in the [detailed design](../detailed-designs/play/use-locker-room/README.md)) | Nothing. The designs show four heroes, not six |
+| The dinos Stretch and Swoop | Nothing. The designs show two teammates, not four |
+| Each hero wearing each jersey, pair of shoes and hair accessory | The item by itself, beside her |
+| Near-miss poses for Amara, Safiya and Mei | Their standing pose |
+| Calling, cheering and near-miss poses for the dinos | One pose each |
+| A hero with empty hands after her shot, and the ball in the net | Her dunk pose, still holding the ball |
+| Twelve different courts at play height | One neighbourhood court and the arena |
+| The neighbourhood court at night | The arena |
+| A picture for each sticker and each word that can have one | Seven stickers from existing art; `clue-cup`, `clue-ship` and the ball for words |
+| Signature moves and celebrations for each hero | Her leap |
 
 ## Render again
 

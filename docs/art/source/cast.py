@@ -31,6 +31,18 @@ if WHO!='juno':                                                    # only Juno h
 body=body.replace("'#9c0c22'","'%s'"%h['jersey']).replace("-.020,up),'#e9e5ea'","-.020,up),'%s'"%('#120d17' if WHO=='mei' else '#e9e5ea'))
 body=body.replace("np.maximum(-e,up),'#120d17'","np.maximum(-e,up),'%s'"%h['side'])
 body=re.sub(r"(def shc\(v\):\n    c=np\.tile\(RGB\()'#120d17'",r"\1'%s'"%h['shorts'],body).replace("'#b3122b'","'%s'"%h['trim']).replace("'#5416b8'","'%s'"%h['shoe'])
+if h['hair']=='hijab':                                             # ears stay under the hijab; sleeves and leggings under her kit
+    src=sub(src,"for s in (-1,1):                                                                   # ears","for s in ():")
+    body=sub(body,"paint(S_,shc)\n","""paint(S_,shc)
+LY=M('layer','#d8d2e6',.7,0,sheen=.5,bump=.35,bs=170,spec=.25); ly=None
+for s in (-1,1):
+    w1=EL[s]+(WR[s]-EL[s])*.82; d1=EL[s]+(WR[s]-EL[s])*.3; a1=AN2[s]-(AN2[s]-KN[s])*.18; d2=KN[s]+(AN2[s]-KN[s])*.32+V3(0,.06,0)
+    q=smin(b.sph(SH[s],.265),b.cap(SH[s],EL[s],.232,.195),.1); q=smin(q,smin(b.cap(EL[s],d1,.190,.205),b.cap(d1,w1,.205,.160),.06),.07)
+    q=q+.010*np.sin(zb*17+xb*9)*np.exp(-(b.sph(EL[s],0)/.35)**2)
+    l=smin(b.cap(HP[s],KN[s],.385,.262),smin(b.cap(KN[s],d2,.252,.262),b.cap(d2,a1,.262,.180),.07),.09); l=smin(l,b.sph(KN[s]+V3(0,-.05,.02),.226),.08)
+    l=l+.010*np.sin(zb*19+xb*7)*np.exp(-(b.sph(KN[s],0)/.4)**2); q=np.minimum(q,l); ly=q if ly is None else np.minimum(ly,q)
+ly=smax(ly,-(j-.01),.01); smooth(b.mesh(ly,'layer',LY),2)
+""")
 # her pose
 pj,(hy,hx,hz),lean=POSE[h['pose']]
 body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,1.9),.019) if MODE=='title'")

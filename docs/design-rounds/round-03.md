@@ -136,8 +136,8 @@ the same squat in every pose.
 Closed, happy eyes when he cheers, no ledge under his eyes, teeth side by side, shorter arms, stubbier horns and a solid star.
 
 **Still to fix, and all three agree:** a blank near miss, lumpy arms and hands, puffy closed eyes, teeth like loose beads, and a
-bulky body. His worried brows were hidden behind his horns, so they were lowered after this review. That change has
-no score.
+bulky body. His worried brows are hidden behind his
+horns. Lowering them was tried and not used: they broke up around the horns and looked like smudges.
 
 ### Plates, first change: 54 to 58, the middle of 61, 58 and 56
 

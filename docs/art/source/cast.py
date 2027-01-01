@@ -137,13 +137,13 @@ SHOT='''
 if %s: ball.hide_render=True
 sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; sc.render.resolution_y=int(RES*1.6)
 W0=sc.world.node_tree.nodes['Background'].inputs; W0[0].default_value=lin('#1a0c2a'); W0[1].default_value=.45
-sc.view_settings.exposure=%s; sc.cycles.transparent_max_bounces=24; sc.cycles.sample_clamp_indirect=6
-area((-5,-11,3.5),(.5,0,-1.2),3.0,%d,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,%d,'%s'); area((-7,7,3),(0,0,-1.5),2.6,%d,'%s')
+sc.view_settings.exposure=%s; sc.cycles.transparent_max_bounces=24; sc.cycles.sample_clamp_indirect=6%s
+area((-5,-11,3.5),(.5,0,-1.2),%s,%d,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,%d,'%s'); area((-7,7,3),(0,0,-1.5),2.6,%d,'%s')
 P_=T((0,.2,-.25))@mathutils.Matrix.Diagonal((%f,%f,%f,1))@T((0,-.2,.25))
 for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,420,'#e6d8ff')
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05
 cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
-'''%(OPEN,'-.42' if R2 else '.1',2250 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,h['pose'],h['pose'])
+'''%(OPEN,os.environ.get('EXP','-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,h['pose'],h['pose'])
 src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
 import time; T0=time.time()
 exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

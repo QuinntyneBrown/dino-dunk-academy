@@ -46,12 +46,15 @@ Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictu
 
 | Picture | Use |
 | --- | --- |
-| `sign` | The name as a 3D sign on the court. The "o" of "dino" is left open for the ball that the child taps |
+| `bounce-wait`, `bounce-cheer` | Bounce, the logo come to life: a small dinosaur whose body is the ball. It waits to be tapped, and cheers after a basket |
+| `sign-line` | The name as a 3D sign that hangs above the court |
+| `sign` | The first version of that sign, which stood on the court with an open "o". The designs no longer use it |
+| `juno-cheer`, `amara-cheer`, `safiya-cheer`, `mei-cheer` | Each hero cheering after a basket, with both feet on the floor |
 | `juno-ready`, `amara-ready`, `safiya-ready`, `mei-ready` | Each hero waiting in her own way. They differ in height, build, face and stance |
 | `juno-shot`, `amara-shot`, `safiya-shot`, `mei-shot` | The same four just after they let the ball go |
 | `juno-oops`, `amara-oops`, `safiya-oops`, `mei-oops` | The same four after a near miss |
-| `amara-leap`, `safiya-leap`, `mei-leap`, `amara-hold`, `safiya-hold`, `mei-hold` | Going up with the ball, and standing with it, in the round 2 light and with the round 2 faces. Juno keeps her earlier pictures for both |
-| `court-side` | The daytime court, now with full stands, a skyline and a softened crowd |
+| `juno-leap`, `amara-leap`, `safiya-leap`, `mei-leap`, and the same four with `-hold` | Going up with the ball, and standing with it, in the round 2 light and with the round 2 faces |
+| `court-side` | The daytime court, now with full stands, a skyline and a pale, softened crowd |
 | `plate-side` | The arena again, with fewer and dimmer lights behind the question |
 | `hoop-day-clear`, `hoop-night-clear` | Each new place without its net. The net, rim and ball layers from round 1 lie over it |
 
@@ -83,7 +86,7 @@ Until these exist, the designs reuse a picture from the tables above.
 | A hero who uses a wheelchair and one with a hearing aid (Tala and Rosie in the [detailed design](../detailed-designs/play/use-locker-room/README.md)) | Nothing. The designs show four heroes, not six |
 | The dinos Stretch and Swoop | Nothing. The designs show two teammates, not four |
 | Each hero wearing each jersey, pair of shoes and hair accessory | The item by itself, beside her |
-| A hero landing after a dunk | Her asking pose, with both feet on the floor |
+| A hero landing after a dunk | Her cheer, with both feet on the floor |
 | A hero running, and hanging from the rim | Her leap, moved to the rim |
 | Twelve different courts at play height | One neighbourhood court and the arena |
 | The neighbourhood court at night | The arena |
@@ -119,17 +122,18 @@ B=<path to blender> bash round1.sh <renders folder>
 python pack_round1.py <renders folder> ../cutouts
 ```
 
-Round 2 works the same way, and also has a script for the letters of the sign:
+Round 2 works the same way, and also has a script for the letters of the two signs:
 
 ```bash
-python sign_letters.py sign.json
+python sign_letters.py sign.json signline.json
 B=<path to blender> bash round2.sh <renders folder>
 python pack_round2.py <renders folder> ../cutouts ../cutouts/round-2
 ```
 
 `R2=1`, which `round2.sh` sets, chooses the round 2 faces, light and places. Without it the scripts draw the older pictures.
-`sign_letters.py` needs shapely and numpy. `pack_round2.py` needs Pillow and numpy.
+`sign_letters.py` needs shapely and numpy. `pack_round2.py` needs Pillow and numpy. It also
+prints where the ball is in each picture of Bounce, which the designs need for the start of a throw.
 
 `cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`,
-or `call-`, `ready-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`.
+or `call-`, `ready-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`, and `bounce.py` one of `wait` or `cheer`.
 `pack.py` needs Pillow. It trims each render, gives it its final name and saves it as WebP.

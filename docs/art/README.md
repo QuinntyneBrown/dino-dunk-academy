@@ -9,11 +9,16 @@ Rendered 3D key art that replaces the rejected round 0 characters. Every design 
 
 The owner has not approved this look yet. Work continues in the meantime. Apply their feedback when it arrives.
 
+Transparent cut-outs and empty arena plates for building screens are in [cutouts](cutouts/): `juno-dunk`, `juno-dribble`,
+`trike`, `ball`, `plate-front` and `plate-side`, all WebP. The side plate already contains the hoop.
+
 ## Known gaps
 
 - Juno's hair is too smooth on top and her jersey needs cloth folds.
 - Trike's hands and feet are too simple.
 - In Number Dunk the nearest fans look like pegs, and Juno should look at the hoop.
+
+- Only Juno and Trike exist so far. Show no other hero or dinosaur until each has its own rendered art.
 
 ## Render again
 

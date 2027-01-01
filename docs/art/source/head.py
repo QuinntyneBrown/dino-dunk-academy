@@ -174,7 +174,7 @@ cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.o
 sc.render.engine='CYCLES'; p=bpy.context.preferences.addons['cycles'].preferences if 'cycles' in bpy.context.preferences.addons else None
 if p: p.compute_device_type='METAL'; p.get_devices(); [setattr(x,'use',x.type=='METAL') for x in p.devices]; sc.cycles.device='GPU'
 sc.cycles.samples=SPP; sc.cycles.use_denoising=True; sc.render.resolution_x=RES; sc.render.resolution_y=RES; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.25; sc.render.filepath=os.path.abspath(OUT); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('head.blend')) if 'save' in args else None
-exec(open('shot_'+MODE+'.py').read())
+exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())
 if os.environ.get('CROP'):
     r=sc.render; r.use_border=r.use_crop_to_border=True; r.border_min_x,r.border_max_x,r.border_min_y,r.border_max_y=map(float,os.environ['CROP'].split(','))
 bpy.ops.render.render(write_still=True)

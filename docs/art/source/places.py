@@ -124,11 +124,11 @@ elif WHAT=='locker':
 else:
     # Home Court: a sunny neighbourhood court with the same hoop, seen from the same place as the arena
     DAY='1'; W_=w; MODE='title' if 'front' in WHAT else 'play'; HEADOBJ=[]; a=open('arena.py').read(); a=a[:a.index('# crowd')]+a[a.index('# far basket'):a.index('# lamps with')]; exec(a); w=W_
-    world('#a8d4ff',1.25); sc.view_settings.exposure=.12
+    R2=os.environ.get('R2'); world('#86b4ff' if R2 else '#a8d4ff',.85 if R2 else 1.25); sc.view_settings.exposure=-.12 if R2 else .12
     for o in [o for o in sc.collection.objects if o.name.startswith('floor')]: bpy.data.objects.remove(o)
     R=30.; edge=49.
-    quad('court',[(-R,-40,FZ),(R,-40,FZ),(R,edge,FZ),(-R,edge,FZ)],M('court','#8a55cc',.6,0,coat=.15,bump=.04,bs=6)); quad('grass',[(-900,-300,FZ-.25),(900,-300,FZ-.25),(900,1200,FZ-.25),(-900,1200,FZ-.25)],M('grass','#7fc47c',.9,0))
-    bpy.data.materials['paint'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=lin('#d5304a'); bpy.data.materials['post'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=lin('#3b2a78')
+    quad('court',[(-R,-40,FZ),(R,-40,FZ),(R,edge,FZ),(-R,edge,FZ)],M('court','#6a2fc0' if R2 else '#8a55cc',.35 if R2 else .6,0,coat=.5 if R2 else .15,bump=.04,bs=6)); quad('grass',[(-900,-300,FZ-.25),(900,-300,FZ-.25),(900,1200,FZ-.25),(-900,1200,FZ-.25)],M('grass','#7fc47c',.9,0))
+    bpy.data.materials['paint'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=lin('#b8142e' if R2 else '#d5304a'); bpy.data.materials['post'].node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=lin('#3b2a78')
     bpy.data.materials['paint'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.6; bpy.data.materials['paint'].node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value=.1
     strip([(-R+.6,-40),(-R+.6,edge-.6),(R-.6,edge-.6),(R-.6,-40)],.4)
     GR=[M('t%d'%k,c,.85,0,sheen=.4) for k,c in enumerate(('#3f9d68','#57b374','#8dc35a','#e2767e','#a884e0'))]; tr=M('trunk','#7a4f3a',.8); TW=[tower_mat(k) for k in range(4)]; roof=M('roof','#6a5a9c',.6); HC=[M('h%d'%k,c,.7,0) for k,c in enumerate(('#f0d3c0','#e7c3e0','#c7d6f5','#f3b9a8'))]; RF=[M('r%d'%k,c,.7,0) for k,c in enumerate(('#a2405c','#6b4bb0','#c4584e'))]; win=M('wn','#5f79b8',.2,0); dr=M('door','#8a3350',.6); rng=np.random.default_rng(5)
@@ -150,15 +150,33 @@ else:
         for x in np.arange(-80,90,19): house(x,92+rng.uniform(-3,3),rng.uniform(-.1,.1),1.1)
         for row in range(3):
             for x in np.arange(-230,240,27): far(x+rng.uniform(-5,5),215+row*50,13)
+    elif R2:
+        # round 2: a big game in the neighbourhood. Full stands, flags and the skyline in late sun
+        rng=np.random.default_rng(7); A_=open('arena.py').read(); A_=A_[A_.index('# crowd'):]; exec(A_[:A_.index('stepm=M(')],globals())
+        kits[:]=[RGB(h) for h in ('#c4122e','#c4122e','#e8e4ee','#5a22b8','#1c1626','#f2b23a','#8b4cf0')]
+        wood=M('bench','#e9dff2',.6,0); leg=M('leg','#4a2490',.6)
+        for row in range(9):
+            x_=-35-row*2.9; z=FZ+1.2+row*1.75; box(x_-.9,33,z-1.5,2.0,190,.35,wood,.05); box(x_-1.7,33,z-3.2,.3,190,1.8,leg,0)
+            for y in np.arange(-55,126,2.15): person(x_+rng.normal()*.2,y+rng.normal()*.3,z+.3+rng.normal()*.12,1.18)
+            y_=72+row*2.9; box(0,y_+.9,z-1.5,150,2.0,.35,wood,.05); box(0,y_+1.7,z-3.2,150,.3,1.8,leg,0)
+            for x in np.arange(-32,70,2.15): person(x+rng.normal()*.3,y_+rng.normal()*.2,z+.3+rng.normal()*.12,1.18)
+        cm=bpy.data.meshes.new('crowd'); cm.from_pydata(np.concatenate(VV),[],np.concatenate(FF).tolist()); cm.polygons.foreach_set('use_smooth',np.ones(len(cm.polygons),bool)); a_=cm.color_attributes.new('c','FLOAT_COLOR','POINT'); cc=np.concatenate(CC); a_.data.foreach_set('color',np.concatenate([cc,np.ones((len(cc),1))],1).astype(np.float32).ravel())
+        cmt=M('crowdm','#ffffff',.75,sheen=.2); N=cmt.node_tree.nodes; q=N.new('ShaderNodeAttribute'); q.attribute_name='c'; cmt.node_tree.links.new(q.outputs[0],N['Principled BSDF'].inputs['Base Color']); cm.materials.append(cmt); sc.collection.objects.link(bpy.data.objects.new('crowd',cm))
+        box(-33,33,FZ,.5,190,2.0,M('board','#8f1026',.4,0,coat=.4),.05); box(0,70.5,FZ,150,.5,2.0,bpy.data.materials['board'],.05)
+        for t in np.linspace(0,1,14): tree(-72+rng.uniform(-4,4),-50+t*190,rng.uniform(1.9,2.5))
+        for x in np.arange(-60,60,16): tree(x,112+rng.uniform(-4,5),rng.uniform(1.9,2.4))
+        for row in range(3):
+            for y in np.arange(-190,330,25): far(-215-row*50,y+rng.uniform(-5,5),10.5)
+        con=M('con','#efe6f4',.5,0); tx,ty=-190,52; cyl(tx,ty,FZ,6,84,con,1.9); cyl(tx,ty,FZ+62,3,6,con,9); cyl(tx,ty,FZ+68,9.5,5,M('pod','#d42a44',.4)); cyl(tx,ty,FZ+73,9,4,con,3); cyl(tx,ty,FZ+82,1.2,26,con,.2)
     else:
         for t in np.linspace(0,1,15): tree(-46+rng.uniform(-5,4),-45+t*125,rng.uniform(.75,1.15))
         for x in np.arange(-34,40,11): tree(x,70+rng.uniform(-4,5),rng.uniform(.8,1.1))
         for y in np.arange(-30,110,20): house(-76,y,math.pi/2,1.1)
         for row in range(3):
             for y in np.arange(-190,330,27): far(-215-row*50,y+rng.uniform(-5,5),12)
-    l=bpy.data.lights.new('sun','SUN'); l.energy=4.4; l.angle=.05; l.color=lin('#fff0d4')[:3]; o=bpy.data.objects.new('sun',l); sc.collection.objects.link(o); o.rotation_euler=Vector((-.45,.5,-.75) if 'front' in WHAT else (-.75,.35,-.7)).to_track_quat('-Z','Y').to_euler()
+    l=bpy.data.lights.new('sun','SUN'); l.energy=5.6 if R2 else 4.4; l.angle=.03; l.color=lin('#ffd9a0' if R2 else '#fff0d4')[:3]; o=bpy.data.objects.new('sun',l); sc.collection.objects.link(o); o.rotation_euler=Vector((-.45,.5,-.75) if 'front' in WHAT else (-.80,.42,-.42) if R2 else (-.75,.35,-.7)).to_track_quat('-Z','Y').to_euler()
     if 'front' in WHAT: aim((2.0,-16.4,-5.2),(1.25,0,-3.0),42); cam.dof.focus_distance=55; f_=.25
-    else: aim((23.5,27.0,-.6),(0,32.6,.35),34); cam.dof.focus_distance=20; f_=.2
+    else: aim((23.5,27.0,-.6),(0,32.6,.35),34); cam.dof.focus_distance=20; f_=.13 if R2 else .2
     cam.dof.use_dof=True; cam.dof.aperture_fstop=f_
     PART=os.environ.get('PART')
     if PART: exec(open('hoop_parts.py').read())

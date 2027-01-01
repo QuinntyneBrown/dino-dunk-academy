@@ -42,6 +42,24 @@ Design round 1 added these, so that the ball can leave her hands and go through 
 
 The layers cover x 1344 to 1708 and y 84 to 432 of the 1920 by 1200 place.
 
+Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictures stay where they are:
+
+| Picture | Use |
+| --- | --- |
+| `sign` | The name as a 3D sign on the court. The "o" of "dino" is left open for the ball that the child taps |
+| `juno-ready`, `amara-ready`, `safiya-ready`, `mei-ready` | Each hero waiting in her own way. They differ in height, build, face and stance |
+
+## Brand files
+
+The round 2 logo and wordmark are vectors in [brand](brand/). Gaps such as the eye are see-through, so they work on any background.
+
+| File | Use |
+| --- | --- |
+| [logo.svg](brand/logo.svg), [logo-on-dark.svg](brand/logo-on-dark.svg) | The logo on light and on dark |
+| [logo-16.svg](brand/logo-16.svg) | The same animal drawn again on a 16-unit grid, for 24 px and below |
+| [logo-one-colour.svg](brand/logo-one-colour.svg) | One ink |
+| [wordmark.svg](brand/wordmark.svg), [wordmark-line.svg](brand/wordmark-line.svg), [wordmark-one-colour.svg](brand/wordmark-one-colour.svg) | The name stacked, in a line and in one ink |
+
 ## Known gaps
 
 - Juno's hair is too smooth on top and her jersey needs cloth folds.
@@ -95,6 +113,17 @@ B=<path to blender> bash round1.sh <renders folder>
 python pack_round1.py <renders folder> ../cutouts
 ```
 
+Round 2 works the same way, and also has a script for the letters of the sign:
+
+```bash
+python sign_letters.py sign.json
+B=<path to blender> bash round2.sh <renders folder>
+python pack_round2.py <renders folder> ../cutouts ../cutouts/round-2
+```
+
+`R2=1`, which `round2.sh` sets, chooses the round 2 faces, light and places. Without it the scripts draw the older pictures.
+`sign_letters.py` needs shapely and numpy. `pack_round2.py` needs Pillow and numpy.
+
 `cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`,
-or `call-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`.
+or `call-`, `ready-`, `shot-` and `oops-` with the hero's name in the designs, such as `shot-amara`. For Juno's near miss, use plain `oops`. `dinos.py` takes a `POSE` of `wait` or `oops`.
 `pack.py` needs Pillow. It trims each render, gives it its final name and saves it as WebP.

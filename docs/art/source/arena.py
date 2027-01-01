@@ -30,7 +30,7 @@ def person(x,y,z,s):
     up_=rng.random()<.35; kt=kits[rng.integers(len(kits))]
     for c,rr,co_ in [((0,0,-.1),(.56,.42,.85),kt),((0,0,.55),(.72,.38,.38),kt),((0,-.05,1.35),(.38,.40,.45),sk[rng.integers(5)]),((0,.05,1.5),(.42,.42,.40),hr[rng.integers(4)])]+([((.7,-.1,1.3),(.14,.14,.75),sk[rng.integers(5)]),((-.7,-.1,1.3),(.14,.14,.75),sk[rng.integers(5)])] if up_ else []):
         VV.append((iv*rr+c)*s+np.array([x,y,z])); FF.append(ifc+nb); CC.append(np.tile(co_,(NV,1))); nb+=NV
-    if rng.random()<.10: LP.append((x+.5*s,y-.6*s,z+1.5*s))
+    if rng.random()<(.022 if os.environ.get('R2') else .10): LP.append((x+.5*s,y-.6*s,z+1.5*s))
 stepm=M('step','#1a1022',.7)
 for row in range(34):
     y=54+row*2.3; z=FZ+2.0+row*1.45; w=45+row*2.3
@@ -41,10 +41,11 @@ for row in range(34):
 cm=bpy.data.meshes.new('crowd'); cm.from_pydata(np.concatenate(VV),[],np.concatenate(FF).tolist()); cm.polygons.foreach_set('use_smooth',np.ones(len(cm.polygons),bool)); a=cm.color_attributes.new('c','FLOAT_COLOR','POINT'); cc=np.concatenate(CC); a.data.foreach_set('color',np.concatenate([cc,np.ones((len(cc),1))],1).astype(np.float32).ravel())
 cmt=M('crowdm','#ffffff',.8); N=cmt.node_tree.nodes; q=N.new('ShaderNodeAttribute'); q.attribute_name='c'; cmt.node_tree.links.new(q.outputs[0],N['Principled BSDF'].inputs['Base Color']); cm.materials.append(cmt); sc.collection.objects.link(bpy.data.objects.new('crowd',cm))
 P=np.array(LP); pv=(iv0[None]*.16+P[:,None]).reshape(-1,3); pf=(ifc0[None]+np.arange(len(P))[:,None,None]*12).reshape(-1,3); pm=bpy.data.meshes.new('phones'); pm.from_pydata(pv,[],pf.tolist()); pm.materials.append(emis('ph','#fff0dc',26)); sc.collection.objects.link(bpy.data.objects.new('phones',pm))
-# glowing ribbon boards
+# glowing ribbon boards, dimmer in round 2 so that the question leads
+DIM=.45 if os.environ.get('R2') else 1
 for z,c,st in ((FZ+.9,'#a80d24',1.6),(FZ+20,'#6a22e0',2.6),(FZ+36,'#c00e28',2.6),(FZ+51,'#6a22e0',2.6)):
-    y=51.5 if z<FZ+2 else 54+(z-FZ-2)/1.45*2.3-1.6; X=y-8; quad('rb',[(-X,y,z-.7),(X,y,z-.7),(X,y,z+.7),(-X,y,z+.7)],emis('rb',c,st))
-    for sd in (-1,1): x=sd*X; quad('rb',[(x,-20,z-.7),(x,y,z-.7),(x,y,z+.7),(x,-20,z+.7)],emis('rb',c,st))
+    y=51.5 if z<FZ+2 else 54+(z-FZ-2)/1.45*2.3-1.6; X=y-8; quad('rb',[(-X,y,z-.7),(X,y,z-.7),(X,y,z+.7),(-X,y,z+.7)],emis('rb',c,st*DIM))
+    for sd in (-1,1): x=sd*X; quad('rb',[(x,-20,z-.7),(x,y,z-.7),(x,y,z+.7),(x,-20,z+.7)],emis('rb',c,st*DIM))
 # far basket
 gl=M('glass','#cfd6ff',.05); gl.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.25; Yb=43; Zr=FZ+RIM
 quad('board',[(-4.6,Yb,Zr-.8),(4.6,Yb,Zr-.8),(4.6,Yb,Zr+5.0),(-4.6,Yb,Zr+5.0)],gl); wht=M('wh','#ffffff',.4); red=M('rim','#e0301a',.3)

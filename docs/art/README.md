@@ -46,7 +46,7 @@ Until these exist, the designs reuse a picture from the tables above.
 | A hero who uses a wheelchair and one with a hearing aid (Tala and Rosie in the [detailed design](../detailed-designs/play/use-locker-room/README.md)) | Nothing. The designs show four heroes, not six |
 | The dinos Stretch and Swoop | Nothing. The designs show two teammates, not four |
 | Each hero wearing each jersey, pair of shoes and hair accessory | The item by itself, beside her |
-| Near-miss poses for Amara, Safiya and Mei | Their standing pose |
+| Near-miss poses for Amara, Safiya and Mei | Their standing pose, and Juno on the error pages |
 | Calling, cheering and near-miss poses for the dinos | One pose each |
 | A hero with empty hands after her shot, and the ball in the net | Her dunk pose, still holding the ball |
 | Twelve different courts at play height | One neighbourhood court and the arena |

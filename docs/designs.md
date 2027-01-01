@@ -46,7 +46,7 @@ Open a screen and pick a state from its `state` control. Every state is also lai
 | [Choose Teammate](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=nYfQrBR4JACCfRoBiSh1yu) | `choosing`, `chosen`, for each of two dinos | Keep this teammate, or see another |
 | [Season Map](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=o5PFi6xuAvMduertagWtTn) | `first-visit`, `playing`, `trail`, `court-details`, `closed-court`, `league-finished`, `league-trail`, `early-league`, `season-finished` | Play the next court |
 | [Number Dunk](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=tMjRaiazSYaLHbUCkiLNDQ) | `loading`, `ask`, `nudge`, `hint`, `miss`, `shown`, `flair`, `scored`, with ten question types and an optional timer | Answer, and the answer is the shot |
-| [Spell and Score](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=mawJ4zUkFiR5KYYZfL7miL) | `listen`, `ready`, `partway`, `dragging`, `miss`, `shown`, `complete`, with five words | Put the next letter in the hoop |
+| [Spell and Score](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=mawJ4zUkFiR5KYYZfL7miL) | `listen`, `ready`, `partway`, `dragging`, `hint`, `miss`, `shown`, `complete`, with five words | Put the next letter in the hoop |
 | [Big Game](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=m2yPNWaDRyojHyxKdYv8pM) | `intro`, `number`, `spelling`, `special-earned`, `special-ready`, `special-move`, `final`, `final-basket` | Answer each play of the match |
 | [Round Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=b1eYfrRYbRtsUc5jcMkhD4) | One, two and three stars | Next play, or the map |
 | [Match Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=jecAD57ykqqqxoNw2jAHZs) | `celebrate`, `stars`, `reward`, `trophy`, `next` | Go on, one thing at a time |
@@ -83,7 +83,7 @@ Each closes with one tap or Escape, and focus returns to where it was.
 
 | Condition | Where it is designed |
 | --- | --- |
-| Desktop and mobile | Every state on desktop and phone. Thirty key states were also checked on a landscape phone and a tablet |
+| Desktop and mobile | Every state on desktop, upright phone, landscape phone and tablet |
 | Home Court and Night Game | Every screen has a `theme` control. The title and Big Game stay in the arena in both |
 | Keyboard focus | Every screen with a `focus` control, and the focus column of [Round 0 States](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=kdHGvF3azNwEEYTx8EANQw) |
 | Empty | [Locker Room](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=fNeGz7hWmNkjqHjD5wLPVz) `no-stickers`; [Parent Corner](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=egaaHDfL1tD4ZmqY1S4BdE) `no-progress`; [Adult Gate](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=vLu4P7ENsg5uFGe1H8Kqsv) `empty`; [Season Map](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=o5PFi6xuAvMduertagWtTn) `first-visit` |
@@ -98,7 +98,7 @@ Each closes with one tap or Escape, and focus returns to where it was.
 | --- | --- | --- |
 | 1. Tip-off | [Tip-off](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=jabJ5dacdYjrWf9NXLKaaN), [First Shot](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=jXHN9r1w6NtCjuzNam7tRN), [Choose Hero](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=jZmt5sGqQwcYWrv5TG8PCa), [Choose Teammate](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=nYfQrBR4JACCfRoBiSh1yu) | Two taps to the first basket. The hero is chosen afterwards |
 | 2. Number Dunk | [Number Dunk](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=tMjRaiazSYaLHbUCkiLNDQ), [Round Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=b1eYfrRYbRtsUc5jcMkhD4) | Every league has question types. A first miss gets a hint and another try, a second shows the answer |
-| 3. Spell and Score | [Spell and Score](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=mawJ4zUkFiR5KYYZfL7miL), [Round Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=b1eYfrRYbRtsUc5jcMkhD4) | Tap or drag letters in order, with a picture where one exists |
+| 3. Spell and Score | [Spell and Score](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=mawJ4zUkFiR5KYYZfL7miL), [Round Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=b1eYfrRYbRtsUc5jcMkhD4) | Tap, drag or type letters in order, with a picture where one exists. The drop target is the visible rim and net. A first miss keeps two letters large to choose from, a second shows the letter |
 | 4. Big Game | [Big Game](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=m2yPNWaDRyojHyxKdYv8pM), [Match Result](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=jecAD57ykqqqxoNw2jAHZs) | Mixes both skills, with one special and a last shot |
 | 5. Season map | [Season Map](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=o5PFi6xuAvMduertagWtTn) | Twelve courts in four leagues on one path |
 | 6. Locker room | [Locker Room](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=fNeGz7hWmNkjqHjD5wLPVz) | Everything is earned. Nothing is for sale |
@@ -113,7 +113,8 @@ Each closes with one tap or Escape, and focus returns to where it was.
 - **No hero with a visible disability yet.** The detailed design asks for six heroes and
   four dinos. Round 0 has four and two, and a rival.
 - **The ball stays in her hand** after it should have gone through the hoop.
-- **A number line keeps its "?"** after Number Dunk shows the answer.
+- **Only Juno has a picture for a problem**, so she appears on the error pages whichever hero was chosen.
+- **A long hint can cover part of the rim** in Number Dunk on upright phones and tablets. Numbers are tapped there, not dragged.
 - **Sound is a stand-in.** The designs use browser speech and simple tones, not recorded
   clips, crowd or music.
 - **Other faults** found in review are in the [scoreboard](design-rounds/scoreboard.md#faults-to-fix).

@@ -24,6 +24,10 @@ More pictures, rendered from the same scripts for the round 0 screens. The owner
 | `rex` | Rex, the friendly captain of the rival team |
 | `court-side`, `court-front` | A sunny neighbourhood court for Home Court. The hoop stands where it does in `plate-side` and `plate-front` |
 | `map-day`, `map-night` | The city with all twelve courts on one path. The `-tall` versions are for phones held upright |
+| `locker` | The empty locker room |
+| `star`, `star-open`, `cup` | A star, a star still to win, and a trophy |
+| `jersey-*`, `shoes-*`, `band-*`, `trail-*` | Outfits and ball trails for the locker room |
+| `clue-cup`, `clue-ship` | The picture clues for two Spell and Score words |
 
 ## Known gaps
 

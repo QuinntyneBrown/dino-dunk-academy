@@ -3,7 +3,7 @@
 import re
 # head size, and the body's width, depth and height
 SIZE=dict(juno=(1.27,(.98,1.0,.74)),ruby=(1.25,(.93,.98,.80)),amina=(1.23,(.96,1.0,.73)),mei=(1.28,(1.0,1.0,.69)))
-EXPOSURE=-.62
+EXPOSURE=dict(juno=-.62,ruby=-.66,amina=-.80,mei=-1.0)             # lighter skin needs less light, or her blush washes out
 def sub(s,a,b):
     assert a in s,('cute',a[:70]); return s.replace(a,b)
 def face(s,pose):
@@ -116,7 +116,7 @@ def bounce(t,up):
 FRINGE="""
 def fringe(n):                                                            # a soft fringe that stops above her brows
     a=rng.uniform(-1.12,1.12,n); x0=np.sin(a)*.74; z0=1.04-.36*(np.abs(a)/1.12)**2; k=np.linspace(0,1,12); lock=.035*np.sin(a*19)
-    x=x0[:,None]*(1+.10*k)+(.05+lock[:,None])*k**2; z=z0[:,None]*(1-k)+(.70-.13*np.abs(a)+rng.normal(size=n)*.025+lock*.6)[:,None]*k
+    x=x0[:,None]*(1+.10*k)+(.05+lock[:,None])*k**2; z=z0[:,None]*(1-k)+(.80-.15*np.abs(a)+rng.normal(size=n)*.025+lock*.6)[:,None]*k
     P=np.stack([x.ravel(),np.full(n*12,-.5),z.ravel()],-1); P[:,1]=g.front(D,P[:,0],P[:,2]); P,nn=push(P,.0); off=((.012+.040*rng.random(n))[:,None]*(.55+.6*np.sin(np.pi*(.15+.75*k)))).reshape(-1,1)
     strands('fringe',(P+nn*off).reshape(n,12,3),.0046,HD,.35)
 fringe(9000)

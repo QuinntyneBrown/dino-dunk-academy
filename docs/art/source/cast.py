@@ -58,6 +58,7 @@ if WHO!='juno':                                                    # only Juno h
     src=sub(src,"lin('#70422d')","lin('"+h['skin']+"')")
     if WHO!='ruby':
         src=sub(src,"'#a83f2b'","'#d8664f'"); src=sub(src,"'#a4472f'","'#cf7258'"); src=sub(src,"'#9c4530'","'#cf7a60'"); src=sub(src,"'#5e2f20'","'#a8674a'" if WHO=='amina' else "'#d49a7c'"); src=sub(src,"'#8f3f38'","'#b8504c'"); body=sub(body,"RGB('#9a4a35')","RGB('#cf7a5c')")
+if CUTE and WHO!='juno': src=sub(src,"mix(.42*np.exp","mix(.66*np.exp"); src=src.replace('#d8664f','#dd4a3c')     # rosy cheeks
 if CUTE: src=cute.face(src,h['pose']); body=cute.body(body)
 body=body.replace("'#9c0c22'","'%s'"%h['jersey']).replace("-.020,up),'#e9e5ea'","-.020,up),'%s'"%('#120d17' if WHO=='mei' else '#e9e5ea'))
 body=body.replace("np.maximum(-e,up),'#120d17'","np.maximum(-e,up),'%s'"%h['side'])
@@ -152,7 +153,7 @@ if HEAD>1: ball.matrix_world=T(ball.matrix_world.translation)@BS.to_4x4()       
 for o in HEADOBJ: o.matrix_world=T(piv)@mathutils.Matrix.Scale(%f,4)@T(-piv)@o.matrix_world
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05
 cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
-'''%(OPEN,os.environ.get('EXP',str(cute.EXPOSURE) if CUTE else '-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,HEAD,h['pose'],h['pose'])
+'''%(OPEN,os.environ.get('EXP',str(cute.EXPOSURE[WHO]) if CUTE else '-.58') if R2 else '.1',"; sc.view_settings.look='AgX - High Contrast'; bpy.data.materials['skin'].node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value=.62" if R2 else '','8.0' if R2 else '3.0',2450 if R2 else 2700,LT[2],LT[0],LT[2],LT[1],*BUILD,HEAD,h['pose'],h['pose'])
 src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
 import time; T0=time.time()
 exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

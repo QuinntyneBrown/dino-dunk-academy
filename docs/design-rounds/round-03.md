@@ -16,13 +16,13 @@ only for comparison.
 
 | Character | First opinion | Round 2, blind | Round 3, blind | Goal met |
 | --- | --: | --: | --: | --- |
-| Juno | 46 | 43 | **66** | No |
+| Juno | 46 | 43 | **70**, middle of three | No |
 | Amara | 55 | Not yet | Not yet | No |
 | Safiya | 50 | Not yet | Not yet | No |
 | Mei | 38 | Not yet | Not yet | No |
 | Trike | 76 | 47 | **69** | No |
 | Plates | None | Not yet | Not yet | No |
-| Bounce | 70 | 47 | **68** | No |
+| Bounce | 70 | 47 | **71**, middle of three | No |
 | Rex | 68 | 38 | **66** | No |
 
 ## Changes
@@ -51,6 +51,17 @@ mitten hands in the colour of her face. **It gained nothing.** The reviewer like
 chin in the near miss, blotches on her jersey and lumpy legs cancelled it out. The smudge was her hand's shadow. The
 blotches came from two lights that together overexposed the red.
 
+### Juno, third change: 70, the middle of 72, 70 and 66
+
+![Juno after the second change above, and after the third below](round-3/juno-3.webp)
+
+Softer lights clean up the jersey. Her legs are smoother, her jaw is narrower, she tilts her head, and she bends her knees and
+bounces when she cheers. This is the first score from three reviewers who each saw only the current pictures. It cannot be
+compared exactly with the 66 before it.
+
+**Still to fix, and all three agree:** long, thin arms, knobbly hands, legs that still look muscular, pale rims around staring
+eyes, one small mouth in most poses, a stiff body, and a ball that rests on one wrist.
+
 ### Bounce, first change: 47 to 68
 
 ![Bounce in round 2 above, and after the first change below](round-3/bounce-1.webp)
@@ -59,6 +70,16 @@ A much larger head on a shorter neck, bigger eyes and rounder cheeks.
 
 **Still to fix, from the reviewer:** slanted eyelids that look cross, hard creases by the eyes, sharp spikes, straight legs and
 a dented tail.
+
+### Bounce, second change: 71, the middle of 74, 71 and 71
+
+![Bounce after the first change above, and after the second below](round-3/bounce-2.webp)
+
+Open eyelids that no longer look cross, round plates in place of sharp spikes, a curled tail, smooth skin, and both front feet
+up when he cheers.
+
+**Still to fix, and all three agree:** the ball looks like cargo and not his body, his legs and neck are too long, his tail has
+kinks, and his teeth look stuck on.
 
 ### Trike, first change: 47 to 65
 
@@ -97,5 +118,5 @@ under his chin.
 ## Designs
 
 The cast is in [Round 3 Cute Cast](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=aGmJFinD3mb75xHAH395Z2).
-Juno's first change and the second changes to Trike and Rex are there so far. The others still show round 2. This round has no board of states yet.
+Juno, Bounce, Trike and Rex have new pictures there so far. The others still show round 2. This round has no board of states yet.
 The pictures are in [art/cutouts/round-3](../art/cutouts/round-3/), and the [art notes](../art/README.md#render-again) say how to draw them.

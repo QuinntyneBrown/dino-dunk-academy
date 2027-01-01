@@ -48,6 +48,11 @@ Design round 2 added these in [cutouts/round-2](cutouts/round-2/). Earlier pictu
 | --- | --- |
 | `sign` | The name as a 3D sign on the court. The "o" of "dino" is left open for the ball that the child taps |
 | `juno-ready`, `amara-ready`, `safiya-ready`, `mei-ready` | Each hero waiting in her own way. They differ in height, build, face and stance |
+| `juno-shot`, `amara-shot`, `safiya-shot`, `mei-shot` | The same four just after they let the ball go |
+| `juno-oops`, `amara-oops`, `safiya-oops`, `mei-oops` | The same four after a near miss |
+| `court-side` | The daytime court, now with full stands, a skyline and a softened crowd |
+| `plate-side` | The arena again, with fewer and dimmer lights behind the question |
+| `hoop-day-clear`, `hoop-night-clear` | Each new place without its net. The net, rim and ball layers from round 1 lie over it |
 
 ## Brand files
 

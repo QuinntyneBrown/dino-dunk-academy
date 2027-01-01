@@ -6,9 +6,24 @@ A round passes at 90 or more, with no criterion below 75% of its points.
 | Round | Date | Score | Result | Designs |
 | --- | --- | --: | --- | --- |
 | 0 | 2026-12-31 | **69** | Does not pass | [Baseline](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=eDHEXJBGN7s1gSs5ugfVhE), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=kdHGvF3azNwEEYTx8EANQw) |
+| 1 | 2027-01-01 | **74** | Does not pass. Best so far | [One Court](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=knwmZQpJZxXM7wHDiUttLD), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=hn52qAMVqKkkWmgiku4hx6) |
 
 For comparison, the best similar apps scored 84 (Pok Pok) and 82 (Sago Mini Jinja's Garden).
-Round 0 starts faster than both and is behind on craft, motion and sound.
+**Round 1 is the best version so far.** Start the next round from it. It starts faster than both of
+those apps and is behind them on craft, motion and sound.
+
+## Round 1
+
+The whole game now happens on one court with one ball. The first right answer takes 3 taps, not 7.
+The [round 1 record](round-01.md) has the weaknesses, changes, scores, checks and next steps.
+
+| | Round 0 | Round 1 |
+| --- | --: | --: |
+| Recorded score, the lowest mark on each row | 69 | **74** |
+| Side by side, first paired reviewer | 66 | 75 |
+| Side by side, second paired reviewer, after fixes | 66 | 77 |
+| Taps to the first basket | 2 | 1 |
+| Taps to the first right answer | 7 | 3 |
 
 ## Round 0
 

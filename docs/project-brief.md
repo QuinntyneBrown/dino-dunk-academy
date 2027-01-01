@@ -22,6 +22,17 @@ A beautiful, joyful basketball game that teaches numbers and spelling to childre
 - Reference for feel: https://github.com/QuinntyneBrown/RIMLIGHT, a street basketball game this audience already enjoys. Study its energy, character select, courts, shot timing, tricks, specials, crowd and sound, and bring that arcade excitement here in a gentler form. Do not copy its code or assets unless the repository's licence notices allow it.
 - It must feel like a real game, not a worksheet with a basketball picture. Every answer causes basketball action: a pass, dribble move, alley-oop, dunk or buzzer beater.
 
+## Simple first, deeper on request
+The owner's rule for every screen, and it wins over any wish to show more. Build the interface like an onion and reveal one layer at a time.
+- Layer 1, play: one focal point, one main action and only what is needed right now. During a play, that is the court, the question and its answers.
+- Layer 2, one tap deeper: hints, replay options, hero choices, the map's court details and rewards. Show them when the child asks or when they become useful.
+- Layer 3, for adults: skill detail, settings and explanations stay in the parent corner, which also opens with a short summary and reveals detail by section.
+- At most three choices on a first layer, besides the answers or letters of a play, plus at most two small, quiet controls such as home and sound. Introduce features as they are earned, never all at once.
+- Every deeper layer has an obvious picture cue to open it and one tap to go back to the same place. Never hide something the child needs to finish the play.
+- No filler, on any screen or layer. Every word, picture, number and control must help the player play, understand or choose something right now. If removing it changes nothing for her, remove it. That means no slogans, welcome text, subtitles that repeat a title, sample statistics, made-up numbers, placeholder content, decorative cards, icons or badges, "coming soon" items or controls that do nothing. Leave empty space empty.
+- Put energy into characters, motion and sound, not into panels, badges, counters, borders and text. Keep backgrounds calm behind questions, and save confetti and sparkle for celebrations.
+- When a screen feels busy, remove or move something deeper before restyling it. Judge every design round on this, and do not accept a busier version as an improvement.
+
 ## Learning
 Four leagues, aligned with the Ontario curriculum for grades 1 to 4. Verify the content against published expectations and use Canadian spelling.
 | League | Age | Numbers | Spelling |

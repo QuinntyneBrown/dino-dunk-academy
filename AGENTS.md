@@ -64,6 +64,7 @@ The repository holds documentation and skills only. There is no application code
 | Path | Contents |
 | --- | --- |
 | [docs/project-brief.md](docs/project-brief.md) | The owner's brief |
+| [docs/designs.md](docs/designs.md) | Link to the Magic Patterns project and its designs |
 | [docs/assets/](docs/assets/) | README logos, still the template's branding |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
@@ -280,8 +281,9 @@ The skills describe other projects in places. Here:
   database and API slices. Write the failing acceptance test first instead, and
   ignore the database and API examples.
 - **Design file:** `implementing-issues` names the "Tutti Peer Network Branding"
-  file in Magic Patterns. That is another product. Use a design made for Dino Dunk
-  Academy; none is recorded yet, so link it here once it exists.
+  file in Magic Patterns. That is another product. Use the Dino Dunk Academy
+  project linked in [docs/designs.md](docs/designs.md), and add each new design
+  there.
 - **Folders:** `frontend/projects/components` and the Angular file rules do not
   apply. Use the layout from the detailed design.
 - **Versions and hooks:** there is no `VERSION` file, version-bumping hook or

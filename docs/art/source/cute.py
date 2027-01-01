@@ -51,10 +51,10 @@ def happy(s):
 def body(s):
     """Chubby arms, legs and hands, all in the same skin as her face."""
     for a,b in (('b.cap(SH[s],EL[s],.205,.165)','b.cap(SH[s],EL[s],.265,.235)'),('b.cap(EL[s],d1,.160,.180)','b.cap(EL[s],d1,.235,.235)'),('b.cap(d1,WR[s],.180,.118)','b.cap(d1,WR[s],.235,.180)'),
-                ('b.cap(HP[s],KN[s],.36,.235)','b.cap(HP[s],KN[s],.37,.30)'),('b.cap(KN[s],d1,.225,.235)','b.cap(KN[s],d1,.30,.285)'),('b.cap(d1,AN2[s],.235,.145)','b.cap(d1,AN2[s],.285,.215)'),('b.sph(KN[s]+V3(0,-.05,.02),.20)','b.sph(KN[s],.10)'),
+                ('b.cap(HP[s],KN[s],.36,.235)','b.cap(HP[s],KN[s],.37,.31)'),('*.32+V3(0,.06,0); add(b.cap(KN[s],d1,.225,.235),.08)','*.32; add(b.cap(KN[s],AN2[s],.31,.225),.03)'),('b.cap(d1,AN2[s],.235,.145),.08','b.cap(d1,AN2[s],.24,.18),.01'),("((EL[s],.2,.3),(KN[s]+V3(0,-.2,0),.2,.3))","((EL[s],.2,.10),(KN[s]+V3(0,-.2,0),.2,.08))"),('b.sph(KN[s]+V3(0,-.05,.02),.20)','b.sph(KN[s],.10)'),
                 ('.172,.160,wb','.225,.205,wb'),(".172,.160,M('band2'",".225,.205,M('band2'"),('AN2[s]+lg*.05,.205,.185,wb','AN2[s]+lg*.05,.255,.225,wb'),
-                ("SK.name='skinb'","SK.name='skinb'; SK.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=.08")): s=sub(s,a,b)
-    i=s.index('# open, happy hand'); h=s[i:]; h=h.replace('b.cap(WR[1],pc,.125,.15)','b.cap(WR[1],pc,.15,.175)').replace('.135,.135)','.215,.215)').replace('[(.55,.44),(.18,.52),(-.17,.49),(-.52,.38)]','[(.42,.20),(.0,.24),(-.40,.20)]').replace('.080,.058)','.150,.140)').replace('.095,.066)','.125,.108)')
+                ("SK.name='skinb'","SK.name='skinb'; SK.node_tree.nodes['Principled BSDF'].inputs['Subsurface Weight'].default_value=.08; SK.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.10")): s=sub(s,a,b)
+    i=s.index('# open, happy hand'); h=s[i:]; h=h.replace('b.cap(WR[1],pc,.125,.15)','b.cap(WR[1],pc,.15,.175)').replace('.135,.135)','.20,.20)').replace('[(.55,.44),(.18,.52),(-.17,.49),(-.52,.38)]','[(.62,.34),(.02,.38),(-.58,.34)]').replace('.080,.058)','.118,.112)').replace('.095,.066)','.120,.112)')
     h=h.replace('(.13-.087*i)','(.13-.13*i)').replace('-pn*.02','').replace('-pn*.06',''); s=s[:i]+h; s=sub(s,'smooth(sb,3)','smooth(sb,8)')                       # mittens: three round fingers and a thumb
     s=sub(s,'(0,.22,-2.08),(.74,.52,.72)','(0,.22,-2.10),(.77,.58,.74)'); s=sub(s,'(0,.30,-3.05),(.68,.53,.95)','(0,.28,-3.05),(.74,.62,.95)')                # a soft, round tummy
     s=sub(s,'add(b.ell((0,.22,-2.05),(.66,.42,.62)))','add(b.ell((0,.26,-2.05),(.60,.34,.58)))')                # nothing shows through the jersey
@@ -62,8 +62,8 @@ def body(s):
 def arms(pj,pose):
     return reach(pj,pose)+('' if pose=='leap' else '; _w=WR[-1].copy(); S_={-1:V3(-.66,.22,-1.74),1:V3(.66,.24,-1.78)}; EL={s:S_[s]+(EL[s]-S_[s])*.86 for s in EL}; WR={s:S_[s]+(WR[s]-S_[s])*.86 for s in WR}'+('; BC=BC+WR[-1]-_w' if pose=='spin' else ''))      # short, chubby arms
 def reach(pj,pose):
-    """Room for the bigger head: the ball goes higher in a leap, and further out to her side when she holds it."""
-    if pose=='leap': return pj+'; WR={s:w+V3(0,0,1.12) for s,w in WR.items()}; EL={s:w+V3(.14*s,0,.52) for s,w in EL.items()}; BC=BC+V3(0,0,1.12)'
+    """Room for the bigger head: the ball goes higher in a leap, with both hands on it, and further out to her side when she holds it."""
+    if pose=='leap': return pj+'; WR={s:w+V3(0,0,1.12) for s,w in WR.items()}; EL={s:w+V3(.14*s,0,.52) for s,w in EL.items()}; BC=BC+V3(0,0,1.12); WR[1]=WR[1]+V3(-.40,0,.35); EL[1]=EL[1]+V3(-.12,0,.20)'
     if pose=='spin': return pj+'; WR[-1]=WR[-1]+V3(-.38,0,.05); EL[-1]=EL[-1]+V3(-.15,0,0); BC=BC+V3(-.42,0,.05)'
     if pose.startswith('oops-'): return pj+'; U_=[s for s in WR if WR[s][2]>-1.7]; WR={s:V3(.94*s,-.84,-2.32) if s in U_ else WR[s] for s in WR}; EL={s:V3(1.36*s,.02,-2.78) if s in U_ else EL[s] for s in EL}'   # raised hands stay below her face
     if pose=='oops': return pj+'; WR={s:V3(.90*s,-.74,-2.42) for s in (-1,1)}; EL={s:V3(1.34*s,.02,-2.80) for s in (-1,1)}'                # hands up in hope, low enough not to shade her face

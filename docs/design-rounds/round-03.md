@@ -17,9 +17,9 @@ only for comparison.
 | Character | First opinion | Round 2, blind | Round 3, blind | Goal met |
 | --- | --: | --: | --: | --- |
 | Juno | 46 | 43 | **70**, middle of three | No |
-| Amara | 55 | Not yet | Not yet | No |
-| Safiya | 50 | Not yet | Not yet | No |
-| Mei | 38 | Not yet | Not yet | No |
+| Amara | 55 | 57, one review | Not yet | No |
+| Safiya | 50 | 50, one review | Not yet | No |
+| Mei | 38 | 50, one review | Not yet | No |
 | Trike | 76 | 47 | **69**, middle of three | No |
 | Plates | None | 54 | **64**, middle of three | No |
 | Bounce | 70 | 47 | **71**, middle of three | No |
@@ -71,6 +71,16 @@ The third change scored 70 with the same questions, so Juno keeps that version.
 
 **Still to fix, and all three agree:** curled fingers that look like claws, a long, boxy body, white around the irises, teeth
 like one slab, shiny skin, and a ball that rests on one wrist.
+
+### Juno, fifth change: 66, the middle of 70, 66 and 66. Not used
+
+![Juno after the fourth change above, and after the fifth below](round-3/juno-5.webp)
+
+A bigger head on a shorter body, mitten hands, less shine on her skin, and both hands on the ball as she jumps. **It did not
+beat the third change**, which stays in use at 70.
+
+**Still to fix, and all three agree:** legs and forearms that look muscular with shiny streaks, knobbly fists, a flat white tooth
+slab, a dark shadow under her chin that looks like a beard, a near miss that reads as doubt, and stiff arms around the ball.
 
 ### Bounce, first change: 47 to 68
 

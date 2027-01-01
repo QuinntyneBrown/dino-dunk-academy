@@ -150,7 +150,7 @@ sc.view_settings.exposure=%s; sc.cycles.transparent_max_bounces=24; sc.cycles.sa
 area((-5,-11,3.5),(.5,0,-1.2),%s,%d,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,%d,'%s'); area((-7,7,3),(0,0,-1.5),2.6,%d,'%s')
 P_=T((0,.2,-.25))@mathutils.Matrix.Diagonal((%f,%f,%f,1))@T((0,-.2,.25))
 BS=ball.matrix_world.to_3x3().copy()
-for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,300 if HEAD>1 else 900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,400 if HEAD>1 else 420,'#f6e6e0' if HEAD>1 else '#e6d8ff')
+for o in BODY: o.matrix_world=P_@o.matrix_world; area((1,5,9),(1,0,-1),2.5,300 if HEAD>1 else 900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,400 if HEAD>1 else 420,'#f6e6e0' if HEAD>1 else '#e6d8ff'); HEAD>1 and area((0,-8,-7),(0,0,-1.9),4,130,'#ffe6d6')
 if HEAD>1: ball.matrix_world=T(ball.matrix_world.translation)@BS.to_4x4()          # the ball stays round
 for o in HEADOBJ: o.matrix_world=T(piv)@mathutils.Matrix.Scale(%f,4)@T(-piv)@o.matrix_world
 tz=-1.55 if '%s' in ('spin','leap') or '-' in '%s' else -2.05

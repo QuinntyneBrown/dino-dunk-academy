@@ -64,7 +64,9 @@ code, build, linter, Git hook or CI workflow yet.
 | Path | Contents |
 | --- | --- |
 | [docs/project-brief.md](docs/project-brief.md) | The owner's brief |
-| [docs/designs.md](docs/designs.md) | Link to the Magic Patterns project and its designs |
+| [docs/designs.md](docs/designs.md) | Index of the Magic Patterns designs: pages, dialogs, notifications, states, coverage and gaps |
+| [docs/design-rounds/](docs/design-rounds/scoreboard.md) | The score, review and pictures of each design round |
+| [docs/art/](docs/art/README.md) | Rendered key art, cut-outs, their scripts and the pictures still missing |
 | [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Similar apps compared, the 100-point design rubric and the tenfold measures |
 | [docs/assets/](docs/assets/) | The template's `bozza` logos. Nothing uses them |
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, status, assumptions, uncertain requirements and curriculum check |

@@ -6,11 +6,27 @@ A round passes at 90 or more, with no criterion below 75% of its points.
 | Round | Date | Score | Result | Designs |
 | --- | --- | --: | --- | --- |
 | 0 | 2026-12-31 | **69** | Does not pass | [Baseline](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=eDHEXJBGN7s1gSs5ugfVhE), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=kdHGvF3azNwEEYTx8EANQw) |
-| 1 | 2027-01-01 | **74** | Does not pass. Best so far | [One Court](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=knwmZQpJZxXM7wHDiUttLD), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=hn52qAMVqKkkWmgiku4hx6) |
+| 1 | 2027-01-01 | **74** | Does not pass | [One Court](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=knwmZQpJZxXM7wHDiUttLD), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=hn52qAMVqKkkWmgiku4hx6) |
+| 2 | 2027-01-01 | **76** | Does not pass. Best so far | [First Play](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=mrNi43bqypEQ65QXf8sb1g), [states](https://www.magicpatterns.com/os/wh2Ct4B5odTSuhJCEh5cgE?file=fjPUtjyyffWqiXtVjYBH3R) |
 
 For comparison, the best similar apps scored 84 (Pok Pok) and 82 (Sago Mini Jinja's Garden).
-**Round 1 is the best version so far.** Start the next round from it. It starts faster than both of
-those apps and is behind them on craft, motion and sound.
+**Round 2 is the best version so far.** Start the next round from it. It starts faster than both of
+those apps and is behind them on craft, sound and a distinctive world.
+
+## Round 2
+
+A new logo and wordmark, and the logo comes to life as Bounce, the dinosaur a child taps to start.
+The [round 2 record](round-02.md) has the concepts, changes, scores, checks and next steps.
+
+| | Round 1 | Round 2 |
+| --- | --: | --: |
+| Recorded score, the lowest mark on each row | 74 | **76** |
+| The same rule, with only this round's final reviewers | 70 | 76 |
+| Side by side, reviewer A | 71 | 77 |
+| Side by side, reviewer B | 71 | 79 |
+| Side by side, reviewer C | 71 | 76 |
+| Logo, all three reviewers | 6 | 8 |
+| Taps to the first right answer | 3 | 3 |
 
 ## Round 1
 

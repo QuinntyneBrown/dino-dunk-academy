@@ -60,7 +60,13 @@ In the game the name hangs over the court as a 3D sign, and lifts away as she sh
 We drew it again pixel by pixel. The same reviewer gave the new one 7 and saw "a dinosaur with an
 orange spot". Round 1's icon got 3, "an orange squirrel or cat". The board above shows the smooth drawing.
 
-![Round 1 and round 2 at 16 px, enlarged, in both themes](round-2/logo-16px.webp)
+**At 16 px in one colour** the two-colour drawing does not work: without orange, the ball is only a hole. So this size
+has [its own drawing](../art/brand/logo-16-one-colour.svg), with an outline that closes the ball and two crossed seams. One new reviewer saw it
+without being told what it was: "a dinosaur", 85% sure, whose body holds "a circle divided by a cross", a globe, window or wheel. They gave it
+6 of 10. **The dinosaur reads and the round body reads, but nothing says basketball without the orange.** Larger balls and curved seams were
+worse. Use the two-colour icon at 16 px wherever colour is possible.
+
+![Round 1, and round 2 in two colours and in one, at 16 px, enlarged, in both themes](round-2/logo-16px.webp)
 
 | Logo | Wordmark |
 | --- | --- |
@@ -135,7 +141,7 @@ The recorded score is the lowest final mark on each row, as in earlier rounds.
 | Craft | 10 | 6 | 6, 6, 6 | 7 | 7 | 7 | **7** | A fuller place and clearer poses. The figures still look placed on it |
 | Type and colour | 5 | 4 | 4, 4, 4 | 4 | 4 | 4 | **4** | Large, clear numbers. Parent pages are plain |
 | Motion and sound | 5 | 3 | 3, 3, 3 | 4 | 4 | 4 | **4** | A clear dunk, and a ball that becomes a friend. Poses still swap |
-| Logo | 10 | 7 | 6, 6, 6 | 8 | 8 | 8 | **8** | At once a dinosaur with a ball, in one colour and at 16 px |
+| Logo | 10 | 7 | 6, 6, 6 | 8 | 8 | 8 | **8** | At once a dinosaur with a ball, in one colour and at 16 px. In one colour at 16 px it is clearly a dinosaur, but not clearly a ball |
 | Wordmark | 10 | 7 | 6, 7, 7 | 7 | 8 | 7 | **7** | Horned letters suit the game. A ball for an o is expected |
 | Accessibility | 10 | 6 | 7, 6, 6 | 7 | 6 | 6 | **6** | Strong support, never tested with people |
 | Originality | 5 | 3 | 3, 3, 3 | 4 | 4 | 4 | **4** | One character is the logo, the start button and the celebration |
@@ -161,14 +167,29 @@ and more evenly finished. Round 2 starts faster and joins learning to the action
 
 ![Pok Pok beside the three rounds](round-2/compare-similar.webp)
 
+## Repairs after the review
+
+A later check of the live previews found four faults. All are fixed. The scores above are from before the repairs and have not been raised.
+
+| Fault | Now |
+| --- | --- |
+| On phones, Juno and Amara floated in front of the crowd, and Mei hid one of Amara's shoes | All four stand on the court in two rows. Nobody covers a shoe, in either theme, before or after choosing |
+| Coming back on a phone, Bounce's tail met Juno's shoe, and the sign was squeezed between the two buttons | Bounce stands at least 52 px from her, and the sign's rods hang at least 25 px from both buttons |
+| On laptops, the first of four answers touched the dino | At least 53 px lies between them. The dino stands nearer to Juno, and the balls are slightly smaller |
+| The 16 px logo had no one-colour version | Drawn, and shown [above](#logo-and-wordmark) |
+
+Two smaller faults went with them: on phones Juno's shoes were on the wall, not the floor, in the opening at night, and on a 1024 px wide
+screen a long sum touched the rim. A script measured the visible pixels in 88 views, in both themes, on four phone and tablet sizes and five
+laptop sizes. It reported 70 faults before the repairs and none after.
+
 ## Checks
 
-All in Chromium, on the final build.
+All in Chromium, on the final build, and run again after the repairs.
 
 | Check | Result |
 | --- | --- |
 | Whole flow: opening, a miss, number round, dino, three spelling words, Big Game, next court | Finished by taps on a phone, by keyboard on desktop and with reduced motion. 24 actions each, no errors |
-| First basket | 1 tap. "You scored!" after 1.9 s by tap, 1.6 s by keyboard and 0.7 s with reduced motion |
+| First basket | 1 tap. "You scored!" after 1.9 s by tap, 1.6 s by keyboard and 0.7 s with reduced motion. After the repairs, with other checks running at the same time: 2.2 s, 2.1 s and 1.0 s |
 | Typing quickly | "ship", "cup" and "basketball" all finish. Round 1 stops after one or two letters |
 | Layout, 123 states each on desktop, upright phone, landscape phone and upright tablet | Every control can be reached, is uncovered and is at least 43 px. Answers ready to tap are at least 64 px |
 | Automated WCAG 2.2 A and AA rules, 123 states on desktop (Home Court) and phone (Night Game) | One report, on the outlined question in 16 states. It is the same false alarm as before: the letters against their own outline measure 17.7:1 and 10.9:1 |
@@ -195,9 +216,10 @@ These need the owner's decision. Neither the brief nor the requirements have cha
 - Juno looks up and away from the question, and does it on every question.
 - Bounce and Trike are both purple, so their jobs can blur. Bounce can also look like a third choice on
   the choosing screens.
-- Coming back on a phone is crowded: the sign hangs between the two buttons, and Bounce's tail meets Juno's shoe.
+- In one colour at 16 px, the ball is a round shape with crossed seams. It does not say basketball.
+- On phones the girls to choose from are smaller than before, so that all four fit on the floor.
 - Bounce turns into a ball abruptly.
-- The first of four answers sits close to the dino's foot on a laptop, and long words need twelve small letter balls.
+- Long words need twelve small letter balls.
 - The jerseys carry claw marks and are not worn by the hero.
 - Sound is browser speech and simple tones.
 

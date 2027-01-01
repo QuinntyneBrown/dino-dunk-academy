@@ -66,7 +66,8 @@ The round 2 logo and wordmark are vectors in [brand](brand/). Gaps such as the e
 | --- | --- |
 | [logo.svg](brand/logo.svg), [logo-on-dark.svg](brand/logo-on-dark.svg) | The logo on light and on dark |
 | [logo-16.svg](brand/logo-16.svg) | The same animal drawn again, pixel by pixel, for 16 px: three spikes, a whole ball, an eye and an open mouth |
-| [logo-one-colour.svg](brand/logo-one-colour.svg) | One ink |
+| [logo-one-colour.svg](brand/logo-one-colour.svg) | One ink, at 32 px or larger |
+| [logo-16-one-colour.svg](brand/logo-16-one-colour.svg) | One ink at 16 px. An outline and two crossed seams mark the ball. Use [logo-16.svg](brand/logo-16.svg) wherever colour is possible |
 | [wordmark.svg](brand/wordmark.svg), [wordmark-line.svg](brand/wordmark-line.svg), [wordmark-one-colour.svg](brand/wordmark-one-colour.svg) | The name stacked, in a line and in one ink |
 
 ## Known gaps

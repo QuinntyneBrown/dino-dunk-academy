@@ -5,9 +5,8 @@ to 9. The player joins a dino basketball academy in Toronto, trains with friendl
 dinosaur teammates and wins games by solving number and spelling plays.
 
 > **Status: planning. There is no game to play yet.** This repository holds the
-> project brief, requirements, a link to the design project and instructions for
-> coding agents.
-> It has no application code, build or test suite. Anything marked *planned* below
+> project brief, requirements, a link to the design project, instructions for coding
+> agents and a local issues viewer. It has no game code or build. Anything marked *planned* below
 > does not exist yet.
 
 ## Contents
@@ -47,7 +46,8 @@ or endorsed by the Toronto Raptors or the NBA.
 | [Project brief](docs/project-brief.md) | The game itself |
 | [Link to the design project](docs/designs.md) | Screen designs |
 | [Instructions for coding agents](AGENTS.md) | Detailed designs |
-| [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | Build, tests and launchers |
+| [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | Game build, tests and launchers |
+| [Issues](docs/issues/README.md) and their local viewer | |
 | [Agent skills](.agents/skills/) | |
 
 ## Planned features
@@ -83,9 +83,7 @@ left out of this version.
 | Tool | Needed for |
 | --- | --- |
 | [Git](https://git-scm.com/downloads) | Getting the repository |
-| [Node.js](https://nodejs.org/en/download) | The repository check below, and the planned build |
-
-No Node.js version is pinned yet. The check below was last run with Node.js 24.
+| [Node.js](https://nodejs.org/en/download) | The issues viewer, the checks and the planned build. Use version 24 or later |
 
 ## Quick start
 
@@ -96,32 +94,46 @@ git clone https://github.com/QuinntyneBrown/dino-dunk-academy.git
 cd dino-dunk-academy
 ```
 
-There is nothing to install or start yet. Read the
-[project brief](docs/project-brief.md) next.
+There is no game to start yet. Browse the project's issues with:
+
+```sh
+npm run issues
+```
+
+Then open <http://127.0.0.1:4321>. Nothing needs installing first. See
+[docs/issues/README.md](docs/issues/README.md) to add an issue or change the port.
 
 ## Local development
 
-Work today means editing Markdown, so any text editor will do. There is no
-development server.
-
-These commands are **planned**. Do not run them until this repository has a
-`package.json`. Without one, npm looks for a project in the parent folders, and
-`npm ci` can delete and reinstall that project's packages.
-
-| Planned command | What it will do |
+| Command | What it does |
 | --- | --- |
 | `npm ci` | Install the locked dependencies |
-| `npm run build` | Build the complete game |
 | `npm test` | Run every required check |
 | `npm run issues` | Browse the project's issues in a local viewer |
+
+`npm run build`, which will build the complete game, is **planned** and does not work
+yet.
 
 Launchers for Windows and macOS are also planned. Each will open the built game in
 the default browser with a double-click.
 
 ## Testing
 
-There are no automated tests yet. Before you commit a documentation change, run
-both checks from the repository root. Each prints nothing when it passes.
+Install the test tools once:
+
+```sh
+npm ci
+npx playwright install chromium
+```
+
+Then run every automated check. Today these cover the issues viewer:
+
+```sh
+npm test
+```
+
+Before you commit a documentation change, also run both checks below from the
+repository root. Each prints nothing when it passes.
 
 Check uncommitted changes for whitespace errors:
 
@@ -137,7 +149,7 @@ node -e "for (const f of ['CLAUDE.md','GEMINI.md','.github/copilot-instructions.
 
 Also open every link you added or changed.
 
-Once there is code, unit tests will cover the learning engine, and
+Once there is game code, unit tests will cover the learning engine, and
 [Playwright](https://playwright.dev/) tests will cover every journey against the
 static build. Each test will be written before the code it covers. See the
 [test rules](AGENTS.md#mandatory-test-rules).
@@ -149,12 +161,13 @@ static build. Each test will be written before the code it covers. See the
 | [docs/project-brief.md](docs/project-brief.md) | What the game is, who it is for and its constraints |
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, assumptions and open questions |
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements with acceptance criteria |
+| [docs/issues/README.md](docs/issues/README.md) | The issues, how to browse them and how to add one |
 | [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
 | [AGENTS.md](AGENTS.md) | Conventions, test rules and delivery steps |
 | [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
 | [.claude/skills/](.claude/skills/) | The same guides for Claude Code |
 
-User journeys, detailed designs and issues are planned. Their locations are
+User journeys and detailed designs are planned. Their locations are
 listed in
 [AGENTS.md](AGENTS.md#current-state-and-structure).
 
@@ -166,9 +179,9 @@ process for outside contributions yet.
 1. Read the [project brief](docs/project-brief.md) and [AGENTS.md](AGENTS.md).
    The brief is the owner's text, so do not edit it.
 2. Update your copy with `git pull --ff-only`.
-3. For a software change, start from a numbered issue file. The `docs/issues/`
-   folder is planned, and [AGENTS.md](AGENTS.md#issue-tracking) explains how to set
-   it up. Do not use GitHub Issues.
+3. For a software change, start from a numbered issue file.
+   [docs/issues/README.md](docs/issues/README.md) explains how to add one. Do not use
+   GitHub Issues.
 4. Make one small, complete change. For software, write the failing acceptance test
    first.
 5. Run the [checks](#testing), then commit and push to `main`. Do not open a branch

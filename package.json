@@ -1,0 +1,17 @@
+{
+  "name": "dino-dunk-academy",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "issues": "node tools/issues-viewer/server.mjs",
+    "test": "npm run test:issues-viewer",
+    "test:issues-viewer": "node --test tools/issues-viewer/tests/handler.test.mjs && playwright test --config tools/issues-viewer/playwright.config.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

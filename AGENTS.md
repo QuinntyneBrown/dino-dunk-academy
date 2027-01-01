@@ -58,8 +58,8 @@ success measures. This file only summarizes it.
 
 ## Current state and structure
 
-The repository holds documentation and skills only. There is no application code,
-`package.json`, test suite, linter, Git hook or CI workflow yet.
+The repository holds documentation, skills and the issues viewer. There is no game
+code, build, linter, Git hook or CI workflow yet.
 
 | Path | Contents |
 | --- | --- |
@@ -68,6 +68,9 @@ The repository holds documentation and skills only. There is no application code
 | [docs/assets/](docs/assets/) | The template's `bozza` logos. Nothing uses them |
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, status, assumptions, uncertain requirements and curriculum check |
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements, acceptance criteria and brief coverage |
+| [docs/issues/](docs/issues/README.md) | Numbered issues, their index and template |
+| [tools/issues-viewer/](tools/issues-viewer/) | The local issues viewer and its tests |
+| [package.json](package.json) | npm commands and development dependencies |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 | [README.md](README.md) | Public overview, quick start, checks and contribution steps |
@@ -80,7 +83,6 @@ Planned documentation, at the paths the skills use:
 | `docs/journeys.md` | User journeys with effort and completion |
 | `docs/detailed-designs/<subsystem>/<feature>/README.md` | Detailed designs |
 | `docs/mocks/`, `docs/design-system/` | HTML mocks, design tokens and components |
-| `docs/issues/`, `tools/issues-viewer/` | Issues and the local viewer |
 | `docs/definition-of-done.md` | The checklist the skills link to |
 
 The detailed design decides the application's folder layout and static generator.
@@ -93,31 +95,31 @@ Working today:
 ```sh
 git clone https://github.com/QuinntyneBrown/dino-dunk-academy.git
 cd dino-dunk-academy
+npm ci
+npx playwright install chromium
 ```
 
-There is nothing to install yet. The planned toolchain is Node.js with npm. No
-Node version is pinned; pin one when `package.json` is added.
+Use Node.js 24 or later, as `package.json` requires. Only the tests need the two
+install commands; `npm run issues` works without them.
 
 ## Build, test and run commands
 
-**Every command in this table is planned.** None works until `package.json`
-exists.
-
-| Planned command | What it must do |
+| Command | What it does |
 | --- | --- |
 | `npm ci` | Install the locked dependencies |
-| `npm run build` | Build the complete static game with one command |
-| `npm test` | Run every required check. It must pass before each push |
-| `npm run issues` | Browse `docs/issues/` at `http://127.0.0.1:4321` |
+| `npm test` | Run every required check. It must pass before each push. Add new suites to it |
+| `npm run test:issues-viewer` | Run only the issues viewer's tests |
+| `npm run issues` | Browse `docs/issues/` at `http://127.0.0.1:4321`. `PORT` changes the port |
+
+**Planned:** `npm run build` must build the complete static game with one command.
 
 Also planned: a double-click launcher for Windows and one for macOS. Each opens
 the built game in the default browser with no developer tools running.
 
-`npm run issues` comes with the `creating-issues-viewer` skill. If the design
-picks other names for the rest, change the table. Add the development, lint,
-type-check, unit and single-test commands here when they exist.
+If the design picks another name for the build, change it here. Add the
+development, lint, type-check, unit and single-test commands here when they exist.
 
-Until then, check a documentation change by running `git diff --check`, confirming
+Also check a documentation change by running `git diff --check`, confirming
 that every path and link you wrote exists, and running the pointer check above if
 you touched an agent file.
 
@@ -215,17 +217,15 @@ and public hosting. Keep the whole scope to about 20 implementation issues.
 
 ## Issue tracking
 
-Issues are numbered Markdown files in `docs/issues/` (planned). **Do not use
+Issues are numbered Markdown files in `docs/issues/`. **Do not use
 GitHub Issues.** Every software change needs an issue.
 
-- Until the folder exists, set it up with the
-  [creating-issues-viewer](.agents/skills/creating-issues-viewer/SKILL.md) skill.
-  It supplies the
-  [issue template](.agents/skills/creating-issues-viewer/assets/TEMPLATE.md).
+- Follow [docs/issues/README.md](docs/issues/README.md), which holds the index, and
+  copy [TEMPLATE.md](docs/issues/TEMPLATE.md). Browse with `npm run issues`.
 - Name files `NNN-short-slug.md`, starting at `001`. Never reuse a number.
 - Give the issue one status line, with fields separated by ` · `:
   `**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day`.
-  Status is `Open` or `Completed`, and type is `Slice` or `Epic`.
+  Status is `Open`, `In progress` or `Completed`, and type is `Slice` or `Epic`.
 - Keep a slice to 3 days or less. Split anything larger, or make it an epic.
 
 ## Definition of done
@@ -298,6 +298,9 @@ The skills describe other projects in places. Here:
   there.
 - **Folders:** `frontend/projects/components` and the Angular file rules do not
   apply. Use the layout from the detailed design.
+- **Issues viewer:** `tools/issues-viewer/` and `docs/issues/TEMPLATE.md` started as
+  copies of the `creating-issues-viewer` assets and have changed since. Edit them
+  directly, tests first, and do not copy the assets over them.
 - **Versions and hooks:** there is no `VERSION` file, version-bumping hook or
   redeploying hook. Do not expect or add them because a skill mentions them.
 - **Commits:** `creating-and-implementing-issues` asks for one commit per request.

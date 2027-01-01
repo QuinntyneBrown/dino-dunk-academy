@@ -82,6 +82,19 @@ beat the third change**, which stays in use at 70.
 **Still to fix, and all three agree:** legs and forearms that look muscular with shiny streaks, knobbly fists, a flat white tooth
 slab, a dark shadow under her chin that looks like a beard, a near miss that reads as doubt, and stiff arms around the ball.
 
+### Juno, sixth change: 66, the middle of 68, 66 and 66. Not used
+
+![Juno after the fifth change above, and after the sixth below](round-3/juno-6.webp)
+
+Smooth legs with no kneecap, open hands with three clear fingers, and a soft light from below. The chin shadow and the
+muscular legs are no longer mentioned. **The score did not move**, so the third change stays in use at 70.
+
+**Still to fix, and all three agree:** staring eyes with stray lashes, hands that look like claws, a flat white tooth slab, dents
+in her chin, shiny streaks on her shins, a stiff, boxy body, and arms that crowd her face in the jump.
+
+**This looks like the limit for her.** Her last three versions all scored 66. Each fix removes the faults named before it, and
+the reviewers then mark down finer ones. Juno is not being redrawn again with this model.
+
 ### Bounce, first change: 47 to 68
 
 ![Bounce in round 2 above, and after the first change below](round-3/bounce-1.webp)

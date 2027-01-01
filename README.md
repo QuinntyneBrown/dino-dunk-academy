@@ -163,6 +163,7 @@ static build. Each test will be written before the code it covers. See the
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements with acceptance criteria |
 | [docs/issues/README.md](docs/issues/README.md) | The issues, how to browse them and how to add one |
 | [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
+| [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Similar apps compared, with a scoring rubric and design targets |
 | [AGENTS.md](AGENTS.md) | Conventions, test rules and delivery steps |
 | [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
 | [.claude/skills/](.claude/skills/) | The same guides for Claude Code |

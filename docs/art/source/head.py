@@ -172,7 +172,7 @@ def area(loc,tgt,size,pw,col):
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=lin('#2a1638'); w.node_tree.nodes['Background'].inputs[1].default_value=.55
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); sc.collection.objects.link(co); cam.lens=75; co.location=(-1.5,-8.1,-.1); co.rotation_euler=(Vector((.0,0,-.28))-co.location).to_track_quat('-Z','Y').to_euler(); cam.dof.use_dof=False; sc.camera=co
 sc.render.engine='CYCLES'; p=bpy.context.preferences.addons['cycles'].preferences if 'cycles' in bpy.context.preferences.addons else None
-if p: p.compute_device_type='METAL'; p.get_devices(); [setattr(x,'use',x.type=='METAL') for x in p.devices]; sc.cycles.device='GPU'
+if p and sys.platform=='darwin': p.compute_device_type='METAL'; p.get_devices(); [setattr(x,'use',x.type=='METAL') for x in p.devices]; sc.cycles.device='GPU'
 sc.cycles.samples=SPP; sc.cycles.use_denoising=True; sc.render.resolution_x=RES; sc.render.resolution_y=RES; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.view_settings.exposure=.25; sc.render.filepath=os.path.abspath(OUT); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('head.blend')) if 'save' in args else None
 exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())
 if os.environ.get('CROP'):

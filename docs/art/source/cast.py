@@ -1,0 +1,103 @@
+# More of the cast, from the same sculpt as Juno and Trike. WHO picks the character, Q<1 is a quick preview.
+#   WHO=amina blender -b -P cast.py -- amina.png 1000 64
+import os,sys,re
+HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
+WHO=os.environ['WHO']; Q=float(os.environ.get('Q','1')); os.environ['MODE']='title'
+import sdf; _i=sdf.G.__init__; sdf.G.__init__=lambda s,lo,hi,h:_i(s,lo,hi,h/Q)
+H=dict(  # skin, warm tint, lids, jersey, side panel, shorts, trim, shoe, hair, pose, iris
+ juno =dict(skin='#70422d',jersey='#9c0c22',side='#120d17',shorts='#120d17',trim='#b3122b',shoe='#5416b8',hair='braids',pose='oops'),
+ amina=dict(skin='#b5764f',jersey='#4a17a6',side='#e9e5ea',shorts='#2b0d66',trim='#e9e5ea',shoe='#b3122b',hair='hijab',pose='chest'),
+ ruby =dict(skin='#8d5636',jersey='#1a1420',side='#9c0c22',shorts='#9c0c22',trim='#e9e5ea',shoe='#e9e5ea',hair='puffs',pose='spin'),
+ mei  =dict(skin='#d39a74',jersey='#d9d6df',side='#4a17a6',shorts='#120d17',trim='#7a3ce0',shoe='#16101c',hair='pony',pose='leap'))
+POSE=dict(
+ oops =('EL={-1:V3(-1.42,-.12,-2.0),1:V3(1.42,-.12,-2.0)}; WR={-1:V3(-1.18,-.95,-1.25),1:V3(1.18,-.95,-1.25)}; KN={-1:V3(-.52,-.30,-4.62),1:V3(.56,-.38,-4.58)}; AN2={-1:V3(-.62,.30,-5.66),1:V3(.66,.14,-5.66)}; BC=V3(-3.9,-.2,-5.0)',(6,4,0),0),
+ chest=('EL={-1:V3(-1.18,.25,-2.72),1:V3(1.18,.25,-2.72)}; WR={-1:V3(-.72,-.78,-2.62),1:V3(.80,-.78,-2.66)}; KN={-1:V3(-.52,.02,-4.66),1:V3(.66,-.10,-4.62)}; AN2={-1:V3(-.62,.42,-5.72),1:V3(.90,.30,-5.72)}; BC=V3(-.02,-1.16,-2.62)',(-8,4,14),0),
+ spin =('EL={-1:V3(-1.50,-.05,-2.25),1:V3(1.46,.40,-2.50)}; WR={-1:V3(-1.86,-.55,-1.10),1:V3(.98,-.02,-3.02)}; KN={-1:V3(-.46,.05,-4.66),1:V3(.80,-.18,-4.60)}; AN2={-1:V3(-.44,.40,-5.72),1:V3(1.12,.25,-5.70)}; BC=V3(-1.98,-.68,-.18)',(10,2,-12),0),
+ leap =('EL={-1:V3(-1.42,-.35,-1.25),1:V3(1.30,-.30,-1.15)}; WR={-1:V3(-.92,-.72,-.02),1:V3(1.02,-.72,.10)}; KN={-1:V3(-.60,-.62,-4.42),1:V3(.66,.30,-4.80)}; AN2={-1:V3(-.62,.38,-5.30),1:V3(.86,1.26,-5.50)}; BC=V3(-.10,-.62,1.60)',(0,-6,0),0))
+h=H[WHO]; h['pose']=os.environ.get('POSE',h['pose']); src=open('head.py').read(); body=open('body.py').read()
+def sub(s,a,b,n=1):
+    assert a in s,(WHO,a[:60]); return s.replace(a,b) if n==0 else s.replace(a,b,n)
+# own face: proportions, grin and brows differ for each girl
+F=dict(juno=[('W,ZC=.365,-.455','W,ZC=.17,-.50'),('.80*x*x','-1.2*x*x'),('.022*np.sqrt(np.clip(1-(x/W)**2,0,1))','.10*np.sqrt(np.clip(1-(x/W)**2,0,1))'),('lift=.06 if s>0 else 0','lift=.13')],
+ amina=[('(.93,1.0,.92)','(.90,1.0,.95)'),('(.74,.72,.55)','(.66,.70,.58)'),('(.33,.30,.27)','(.29,.28,.25)'),('EX,EY,EZ,ER=.365,-.555,-.045,.325','EX,EY,EZ,ER=.355,-.555,-.03,.31'),('(.088,.078,.068)','(.074,.082,.064)'),('lift=.06 if s>0 else 0','lift=.02')],
+ ruby=[('(.93,1.0,.92)','(.97,1.0,.88)'),('(.74,.72,.55)','(.82,.72,.50)'),('(.33,.30,.27)','(.38,.32,.29)'),('(.088,.078,.068)','(.108,.076,.070)'),('lift=.06 if s>0 else 0','lift=.10 if s<0 else -.01')],
+ mei=[('(.93,1.0,.92)','(.95,1.0,.90)'),('(.74,.72,.55)','(.70,.72,.56)'),('d=smin(d,g.cap((0,-.84,.10),(0,-.93,-.20),.03,.05),.14)','d=smin(d,g.cap((0,-.84,.06),(0,-.90,-.20),.02,.04),.14)'),('(.088,.078,.068)','(.072,.066,.058)'),('lift=.06 if s>0 else 0','lift=.03 if s>0 else .05'),('.205 if s>0 else .188','.175 if s>0 else .165')])[WHO]
+for a,b in F: src=sub(src,a,b)
+if WHO!='juno':                                                    # only Juno has the gap in her teeth
+    src=sub(src,'x0=s*(x+(.012))','x0=s*(x-.004)'); body=sub(body,"'#70422d'","'"+h['skin']+"'")
+    src=sub(src,"lin('#70422d')","lin('"+h['skin']+"')")
+    if WHO!='ruby':
+        src=sub(src,"'#a83f2b'","'#d8664f'"); src=sub(src,"'#a4472f'","'#cf7258'"); src=sub(src,"'#9c4530'","'#cf7a60'"); src=sub(src,"'#5e2f20'","'#a8674a'" if WHO=='amina' else "'#d49a7c'"); src=sub(src,"'#8f3f38'","'#b8504c'"); body=sub(body,"RGB('#9a4a35')","RGB('#cf7a5c')")
+body=body.replace("'#9c0c22'","'%s'"%h['jersey']).replace("-.020,up),'#e9e5ea'","-.020,up),'%s'"%('#120d17' if WHO=='mei' else '#e9e5ea'))
+body=body.replace("np.maximum(-e,up),'#120d17'","np.maximum(-e,up),'%s'"%h['side'])
+body=re.sub(r"(def shc\(v\):\n    c=np\.tile\(RGB\()'#120d17'",r"\1'%s'"%h['shorts'],body).replace("'#b3122b'","'%s'"%h['trim']).replace("'#5416b8'","'%s'"%h['shoe'])
+# her pose
+pj,(hy,hx,hz),lean=POSE[h['pose']]
+body=sub(body,"b=G((-3.1,-1.95,-5.95),(3.1,2.1,1.6),.019) if MODE=='title'",pj+"\nb=G((-3.1,-1.95,-6.1),(3.1,2.1,1.9),.019) if MODE=='title'")
+if h['pose']!='leap':                                              # feet flat on the floor, turned out a little
+    body=sub(body,"if MODE=='title': place","if False: place"); body=sub(body,"(1,V3(.14,.75,-.6))) if MODE=='title'","(1,V3(.14,.75,-.6))) if False")
+if h['pose']=='oops':                                              # no ball: two open hands at her cheeks
+    i=body.index('# hand that grips the ball'); j=body.index('# open, happy hand'); k=body.index("SK=skin.copy()"); hand=body[j:k]
+    both='\n'.join(['for s_ in (-1,1):']+['    '+l for l in hand.replace('WR[1]','WR[s_]').replace('EL[1]','EL[s_]').splitlines()])+'\n'
+    both=both.replace("add(b.cap(pc+up*.07","pn=pn*s_\n    add(b.cap(pc+up*.07"); body=body[:i]+both+body[k:]
+CAP='''CAPM=M('cap','#120b09',.5,0,spec=.3); bx_=np.arcsin(np.clip((np.abs(X)-.03)/.80,0,1))/1.45; YY_=np.broadcast_to(g.y,g.n); tt_=np.clip((YY_+.30)/.75,0,1); thr=(.88-.70*bx_**1.7)*(1-tt_)-.42*tt_
+cap=smax(D-.030,(thr-Z)*.8,.03); cap=smax(cap,np.abs(X)-.955,.03); HC=g.mesh(cap,'cap',CAPM); HC.modifiers.new('s','SMOOTH').iterations=3
+'''
+HAIR=dict(braids='',
+hijab='''
+def smooth(o,n): o.modifiers.new('s','SMOOTH').iterations=n
+CL=M('cloth','#5a1fc4',.82,.05,(.5,.3,1),.04,sheen=.7,bump=.5,bs=150,spec=.25)
+kh=G((-1.45,-1.25,-2.15),(1.45,1.5,1.55),.0125); hx_,hy_,hz_=kh.x,kh.y,kh.z
+c_=smin(kh.ell((0,.13,.28),(1.05,1.10,1.06)),kh.ell((0,.10,-.62),(.80,.80,.62)),.35); c_=smin(c_,kh.cap((0,.16,-1.0),(0,.20,-1.62),.50,.60),.25)
+ang=np.arctan2(hx_,-(hy_-.15)); c_=c_+.016*np.sin(ang*9+hz_*6+1.2*np.sin(hz_*4))*np.clip((-hz_-.35)*2,0,1)+.010*np.sin(hz_*15+np.abs(hx_)*9)*np.exp(-((hz_+.95)/.35)**2)
+op=np.sqrt((hx_/.735)**2+((hz_+.05)/np.where(hz_>-.05,.78,.80))**2)-1; c_=smax(c_,-np.maximum(op*.7,hy_-.05),.06)
+c_=smax(c_,-(hz_+1.72+.10*hy_),.05); c_=smax(c_,-(kh.ell((0,.13,.28),(.96,1.0,.96))),.02) if False else c_
+smooth(kh.mesh(c_,'hijab',CL),3)
+TR=M('hem','#ffffff',.7,0,sheen=.5,bump=.3,bs=150); pts=[]; cc=np.broadcast_to(c_,kh.n)
+''',
+puffs='''
+AN=[np.array([s*.62,.42,.98]) for s in (-1,1)]
+for s in (-1,1): strands('scalp',scalp(s,26000,.10),.0030,HM,.8)
+wisps(260)
+def puff(c,R,n):
+    u=rng.normal(size=(n,3)); u/=np.linalg.norm(u,axis=1,keepdims=True); k=np.linspace(0,1,44)[None,:,None]; l=R*(.80+.22*rng.random(n))[:,None,None]
+    a=np.cross(u,[.3,.5,.8]); a/=np.linalg.norm(a,axis=1,keepdims=True); b_=np.cross(u,a); ph=rng.random(n)[:,None]*6.28; w=np.linspace(0,1,44)[None]*(26+8*rng.random(n))[:,None]+ph; r=(.045*(1+.4*rng.random(n)))[:,None]*np.clip(np.linspace(0,3,44),0,1)[None]
+    P=np.array(c)+u[:,None]*k*l*np.array([1,1,.94])+(np.cos(w)*r)[...,None]*a[:,None]+(np.sin(w)*r)[...,None]*b_[:,None]; strands('puff',P,.0052,HM,.7)
+for s in (-1,1): puff((s*.84,.46,1.26),.66,15000)
+''',
+pony='''
+AN=[np.array([0,.86,.92]) for s in (-1,1)]
+for s in (-1,1): strands('scalp',scalp(s,26000,.075),.0030,HM,.8)
+wisps(150)
+def tail(n=15000):
+    C=np.array([(0,.80,1.02),(.10,.98,1.42),(.55,1.05,1.66),(1.12,1.0,1.42),(1.50,.92,.80),(1.62,.86,.10),(1.95,.84,-.45)]); m=40; t=np.linspace(0,1,m); T=t*(len(C)-1); i=np.clip(T.astype(int),0,len(C)-2); f=(T-i)[:,None]; p=lambda j:C[np.clip(j,0,len(C)-1)]
+    B=.5*((2*p(i))+(-p(i-1)+p(i+1))*f+(2*p(i-1)-5*p(i)+4*p(i+1)-p(i+2))*f**2+(-p(i-1)+3*p(i)-3*p(i+1)+p(i+2))*f**3); tg=np.gradient(B,axis=0); tg/=np.linalg.norm(tg,axis=1,keepdims=True); u=np.cross(tg,[.1,1,.2]); u/=np.linalg.norm(u,axis=1,keepdims=True); w=np.cross(tg,u)
+    R=.40*np.clip(np.sin(np.pi*(t*.90+.08)),0,1)**.55*(1-.35*t); r=np.sqrt(rng.random(n))[:,None]; th=(rng.random(n)*6.283)[:,None]+t[None]*.8+.10*np.sin(t[None]*9+rng.random(n)[:,None]*2); R=np.maximum(R,.07)
+    S=B[None]+(r*np.cos(th)*R)[...,None]*u[None]+(r*np.sin(th)*R*.8)[...,None]*w[None]; strands('tail',S,.0042,HM,.5)
+tail()
+''')
+i=src.index('wisps(260)\n'); j=src.index("for s in (-1,1): strands('scalp'")
+if h['hair']!='braids':
+    a=src.index("PUR=M('bead'"); z=src.index('for s in (-1,1):\n    c=[(s*.90,.30,.02)'); e=src.index('HEADOBJ=list(')
+    extra=(CAP if h['hair'] in ('pony','puffs') else '')+HAIR[h['hair']]
+    if h['hair']=='puffs': extra+="for s in (-1,1): torus(Vector((s*.68,.43,1.02)),(s*.25,.05,.35),.27,.075,M('tie','#b3122b',.6,0,sheen=.5))\n"
+    if h['hair']=='pony': extra+="torus(Vector((.02,.90,.96)),(.15,.45,.5),.17,.07,M('tie','#6a1fd0',.6,0,sheen=.5))\n"
+    src=src[:z]+extra+src[e:]
+    src=src.replace("for s in (-1,1): strands('scalp',scalp(s,26000,.105),.0030,HM,.8)\n",'',1).replace('\nwisps(260)\ndef under','\ndef under',1)
+if WHO=='mei': src=sub(src,"HM=hairmat('hair')","HM=M('hair','#0b0605',.5,0,spec=.06)")
+if Q<.6: src=src.replace('26000','7000').replace('15000','4000').replace('n=2600','n=900')
+src=src.replace("open('body.py').read()","BODYSRC"); BODYSRC=body
+pose=open('pose.py').read().replace("(9,17,-6) if MODE=='title' else (-5,9,-34)",repr((hy,hx,hz))); pose=re.sub(r"LEAN=.*","LEAN=T((0,0,0))",pose) if h['pose']!='leap' else re.sub(r"LEAN=.*","LEAN=T((0,0,0))@Ro(math.radians(5),4,'Y')",pose)
+src=src.replace("open('pose.py').read()","POSESRC"); POSESRC=pose
+SHOT='''
+if '%s'=='oops': ball.hide_render=True
+sc.render.film_transparent=True; sc.render.image_settings.color_mode='RGBA'; sc.render.resolution_y=int(RES*1.6)
+W0=sc.world.node_tree.nodes['Background'].inputs; W0[0].default_value=lin('#1a0c2a'); W0[1].default_value=.45
+sc.view_settings.exposure=.1; sc.cycles.transparent_max_bounces=24; sc.cycles.sample_clamp_indirect=6
+area((-5,-11,3.5),(.5,0,-1.2),3.0,2700,'#fff0e0'); area((8,7,4),(1.5,0,-1.5),2.6,2400,'#ff4a64'); area((-7,7,3),(0,0,-1.5),2.6,2400,'#9a5cff'); area((1,5,9),(1,0,-1),2.5,900,'#ffe0b0'); area((6,-9,-6),(1.5,0,-2),5,420,'#e6d8ff')
+tz=-1.55 if '%s' in ('spin','leap') else -2.05
+cam.lens=58; co.location=(.8,-16.4,-3.0); co.rotation_euler=(Vector((0,0,tz))-co.location).to_track_quat('-Z','Y').to_euler()
+'''%(h['pose'],h['pose'])
+src=src.replace("exec(open('shot_cut.py' if os.environ.get('WHAT') else 'shot_'+MODE+'.py').read())","exec(SHOT)")
+import time; T0=time.time()
+exec(compile(src,'head.py','exec'),globals()); print('SECONDS',time.time()-T0)

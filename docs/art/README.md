@@ -12,13 +12,21 @@ The owner has not approved this look yet. Work continues in the meantime. Apply 
 Transparent cut-outs and empty arena plates for building screens are in [cutouts](cutouts/): `juno-dunk`, `juno-dribble`,
 `trike`, `ball`, `plate-front` and `plate-side`, all WebP. The side plate already contains the hoop.
 
+More pictures, rendered from the same scripts for the round 0 screens. The owner has not seen them yet:
+
+| Picture | Use |
+| --- | --- |
+| `juno-oops` | Juno after a near miss |
+| `amara-hold` | Amara, a second hero, with curly puffs |
+| `rex` | Rex, the friendly captain of the rival team |
+| `court-side` | A sunny neighbourhood court for Home Court. The hoop stands where it does in `plate-side` |
+
 ## Known gaps
 
 - Juno's hair is too smooth on top and her jersey needs cloth folds.
 - Trike's hands and feet are too simple.
 - In Number Dunk the nearest fans look like pegs, and Juno should look at the hoop.
-
-- Only Juno and Trike exist so far. Show no other hero or dinosaur until each has its own rendered art.
+- Show no hero, dinosaur or place until it has its own rendered art here. More are being rendered now.
 
 ## Render again
 
@@ -29,4 +37,18 @@ MODE=title blender -b -P head.py -- title.png 1800 80
 MODE=play blender -b -P head.py -- number-dunk.png 1800 80
 ```
 
-The scripts select a Metal GPU and load Arial Rounded Bold from macOS. On another system, change both first.
+The title and Number Dunk scripts load Arial Rounded Bold from macOS. On another system, change the font first.
+macOS renders on a Metal GPU, and any other system on the processor.
+
+The other pictures choose what to draw with a variable. `Q` lowers the detail for a quick look:
+
+```bash
+WHO=ruby Q=.75 blender -b -P cast.py -- ruby.png 640 40
+WHO=rex Q=.9 blender -b -P dinos.py -- rex.png 860 48
+Q=.9 blender -b -P things.py -- things 420 40
+WHAT=plate-side-home blender -b -P places.py -- court-side.png 1920 32
+python pack.py <renders folder> ../cutouts
+```
+
+`cast.py` takes `juno`, `ruby` (Amara), `amina` (Safiya) or `mei`, and a `POSE` of `spin`, `chest`, `leap` or `oops`.
+`pack.py` needs Pillow. It trims each render, gives it its final name and saves it as WebP.

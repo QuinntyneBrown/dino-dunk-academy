@@ -5,7 +5,8 @@ to 9. The player joins a dino basketball academy in Toronto, trains with friendl
 dinosaur teammates and wins games by solving number and spelling plays.
 
 > **Status: planning. There is no game to play yet.** This repository holds the
-> project brief, a link to the design project and instructions for coding agents.
+> project brief, requirements, a link to the design project and instructions for
+> coding agents.
 > It has no application code, build or test suite. Anything marked *planned* below
 > does not exist yet.
 
@@ -45,8 +46,9 @@ or endorsed by the Toronto Raptors or the NBA.
 | --- | --- |
 | [Project brief](docs/project-brief.md) | The game itself |
 | [Link to the design project](docs/designs.md) | Screen designs |
-| [Instructions for coding agents](AGENTS.md) | Requirements and detailed designs |
-| [Agent skills](.agents/skills/) | Build, tests and launchers |
+| [Instructions for coding agents](AGENTS.md) | Detailed designs |
+| [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | Build, tests and launchers |
+| [Agent skills](.agents/skills/) | |
 
 ## Planned features
 
@@ -145,13 +147,15 @@ static build. Each test will be written before the code it covers. See the
 | Path | Contents |
 | --- | --- |
 | [docs/project-brief.md](docs/project-brief.md) | What the game is, who it is for and its constraints |
+| [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, assumptions and open questions |
+| [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements with acceptance criteria |
 | [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
 | [AGENTS.md](AGENTS.md) | Conventions, test rules and delivery steps |
 | [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
 | [.claude/skills/](.claude/skills/) | The same guides for Claude Code |
 
-Requirements, user journeys, detailed designs and issues are planned. Their
-locations are listed in
+User journeys, detailed designs and issues are planned. Their locations are
+listed in
 [AGENTS.md](AGENTS.md#current-state-and-structure).
 
 ## Contributing

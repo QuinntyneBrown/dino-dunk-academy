@@ -66,6 +66,8 @@ The repository holds documentation and skills only. There is no application code
 | [docs/project-brief.md](docs/project-brief.md) | The owner's brief |
 | [docs/designs.md](docs/designs.md) | Link to the Magic Patterns project and its designs |
 | [docs/assets/](docs/assets/) | The template's `bozza` logos. Nothing uses them |
+| [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, status, assumptions, uncertain requirements and curriculum check |
+| [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements, acceptance criteria and brief coverage |
 | [.agents/skills/](.agents/skills/) | Skills for Codex and other agents |
 | [.claude/skills/](.claude/skills/) | The same skills for Claude Code |
 | [README.md](README.md) | Public overview, quick start, checks and contribution steps |
@@ -75,7 +77,6 @@ Planned documentation, at the paths the skills use:
 
 | Planned path | Contents |
 | --- | --- |
-| `docs/specs/L1.md`, `docs/specs/L2.md` | Requirements and acceptance criteria |
 | `docs/journeys.md` | User journeys with effort and completion |
 | `docs/detailed-designs/<subsystem>/<feature>/README.md` | Detailed designs |
 | `docs/mocks/`, `docs/design-system/` | HTML mocks, design tokens and components |

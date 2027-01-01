@@ -170,14 +170,17 @@ These come from the brief and are not open to change:
 ### Interface and accessibility
 
 - Simple first, deeper on request. Each first layer has one focal point, one main
-  action and at most three choices besides the answers or letters of a play.
+  action and at most two choices besides the answers or letters of a play.
   Reveal the rest one tap deeper, with one tap back. Follow the brief's "Simple
   first, deeper on request" section and [L2-070](docs/specs/L2.md#l2-070-reveal-one-layer-at-a-time)
   in every design, mock, screen and review. If it feels busy, take something away.
+- No captions unless absolutely needed, and one thing happening at a time. Speech
+  captions are off by default; they appear when a parent turns them on or the voice
+  cannot be heard.
 - No filler. Every word, picture, number and control must help the player play,
   understand or choose something right now. Otherwise remove it. Leave empty space
   empty.
-- Meet WCAG 2.2 AA. Support reduced motion and captions for speech. Never rely on
+- Meet WCAG 2.2 AA. Support reduced motion and optional captions for speech. Never rely on
   colour alone, and never flash.
 - Play controls are at least 64 px. Support tap or drag, mouse, touch and
   keyboard, with one clear action at a time.

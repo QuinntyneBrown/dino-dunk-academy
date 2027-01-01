@@ -25,11 +25,13 @@ A beautiful, joyful basketball game that teaches numbers and spelling to childre
 ## Simple first, deeper on request
 The owner's rule for every screen, and it wins over any wish to show more. Build the interface like an onion and reveal one layer at a time.
 - Layer 1, play: one focal point, one main action and only what is needed right now. During a play, that is the court, the question and its answers.
-- Layer 2, one tap deeper: hints, replay options, hero choices, the map's court details and rewards. Show them when the child asks or when they become useful.
+- Layer 2, one tap deeper: hints, hero choices, the map's court details and rewards. Show them when the child asks or when they become useful.
 - Layer 3, for adults: skill detail, settings and explanations stay in the parent corner, which also opens with a short summary and reveals detail by section.
-- At most three choices on a first layer, besides the answers or letters of a play, plus at most two small, quiet controls such as home and sound. Introduce features as they are earned, never all at once.
+- At most two choices on a first layer, besides the answers or letters of a play, plus two small, quiet controls: home, and hear it again. Introduce features as they are earned, never all at once.
 - Every deeper layer has an obvious picture cue to open it and one tap to go back to the same place. Never hide something the child needs to finish the play.
 - No filler, on any screen or layer. Every word, picture, number and control must help the player play, understand or choose something right now. If removing it changes nothing for her, remove it. That means no slogans, welcome text, subtitles that repeat a title, sample statistics, made-up numbers, placeholder content, decorative cards, icons or badges, "coming soon" items or controls that do nothing. Leave empty space empty.
+- No captions unless absolutely needed. No text under or beside pictures, buttons, titles or sections that explains what they already show. Captions for speech are off at first. A parent can turn them on, and they appear by themselves only when the voice cannot be heard, because then the game cannot be played without them.
+- One thing happens at a time. While the game waits for an answer, the scene is calm and only the thing to act on may move. Never run an animation, a message and a reward together. When unsure, show less.
 - Put energy into characters, motion and sound, not into panels, badges, counters, borders and text. Keep backgrounds calm behind questions, and save confetti and sparkle for celebrations.
 - When a screen feels busy, remove or move something deeper before restyling it. Judge every design round on this, and do not accept a busier version as an improvement.
 
@@ -58,7 +60,7 @@ Four leagues, aligned with the Ontario curriculum for grades 1 to 4. Verify the 
 - Everything needed to play is spoken in a warm, clear voice, and every instruction can be replayed. Reading is never required in Rookie. Bundle the audio clips in the build, with browser speech only as a fallback, and use a voice source whose licence allows redistribution.
 - Large touch targets (at least 64 px for play controls), tap or drag, mouse, touch and keyboard. One clear action at a time.
 - Tablet, laptop and phone, in portrait and landscape. Provide a light "Home Court" and a dark "Night Game" theme.
-- WCAG 2.2 AA, reduced motion, captions for speech, no colour-only meaning, no flashing.
+- WCAG 2.2 AA, reduced motion, captions for speech available but off at first, no colour-only meaning, no flashing.
 - Progress saves automatically on the device. She can leave at any time and return to where she was.
 
 ## Technology constraints (mandatory)

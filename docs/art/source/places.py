@@ -165,13 +165,17 @@ else:
         cm=bpy.data.meshes.new('crowd'); cm.from_pydata(np.concatenate(VV),[],np.concatenate(FF).tolist()); cm.polygons.foreach_set('use_smooth',np.ones(len(cm.polygons),bool)); a_=cm.color_attributes.new('c','FLOAT_COLOR','POINT'); cc=np.concatenate(CC); a_.data.foreach_set('color',np.concatenate([cc,np.ones((len(cc),1))],1).astype(np.float32).ravel())
         cmt=M('crowdm','#ffffff',.75,sheen=.2); N=cmt.node_tree.nodes; q=N.new('ShaderNodeAttribute'); q.attribute_name='c'; cmt.node_tree.links.new(q.outputs[0],N['Principled BSDF'].inputs['Base Color']); cm.materials.append(cmt); sc.collection.objects.link(bpy.data.objects.new('crowd',cm))
         box(-33,33,FZ,.5,190,2.0,M('board','#8f1026',.4,0,coat=.4),.05); box(0,70.5,FZ,150,.5,2.0,bpy.data.materials['board'],.05)
-        for t in np.linspace(0,1,17): tree(-50+rng.uniform(-3,3),-50+t*150,rng.uniform(.85,1.2))
+        # nothing stands where her head goes, and the skyline is low behind the question
+        for k_,t in enumerate(np.linspace(0,1,17)):
+            a_,b_=rng.uniform(-3,3),rng.uniform(.85,1.2)
+            if k_!=7: tree(-50+a_,-50+t*150,b_)
         for x in np.arange(-40,60,10): tree(x,88+rng.uniform(-3,4),rng.uniform(.85,1.15))
-        for y in np.arange(-40,130,19): house(-76,y,math.pi/2,1.2)
+        for y in np.arange(-40,130,19):
+            if y!=17: house(-76,y,math.pi/2,1.2)
         for x in np.arange(-60,70,19): house(x,112,0,1.2)
         for row in range(3):
-            for y in np.arange(-190,330,25): far(-215-row*50,y+rng.uniform(-5,5),10.5)
-        con=M('con','#efe6f4',.5,0); tx,ty=-190,52; cyl(tx,ty,FZ,6,84,con,1.9); cyl(tx,ty,FZ+62,3,6,con,9); cyl(tx,ty,FZ+68,9.5,5,M('pod','#d42a44',.4)); cyl(tx,ty,FZ+73,9,4,con,3); cyl(tx,ty,FZ+82,1.2,26,con,.2)
+            for y in np.arange(-190,330,25): far(-215-row*50,y+rng.uniform(-5,5),7 if 30-row*3<y<112+row*10 else 10.5)
+        con=M('con','#efe6f4',.5,0); tx,ty=-190,12; cyl(tx,ty,FZ,6,84,con,1.9); cyl(tx,ty,FZ+62,3,6,con,9); cyl(tx,ty,FZ+68,9.5,5,M('pod','#d42a44',.4)); cyl(tx,ty,FZ+73,9,4,con,3); cyl(tx,ty,FZ+82,1.2,26,con,.2)
     else:
         for t in np.linspace(0,1,15): tree(-46+rng.uniform(-5,4),-45+t*125,rng.uniform(.75,1.15))
         for x in np.arange(-34,40,11): tree(x,70+rng.uniform(-4,5),rng.uniform(.8,1.1))

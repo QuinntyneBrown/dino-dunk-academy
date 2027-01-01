@@ -49,6 +49,7 @@ or endorsed by the Toronto Raptors or the NBA.
 | [Instructions for coding agents](AGENTS.md) | Game build, tests and launchers |
 | [Requirements](docs/specs/L1.md) and [acceptance criteria](docs/specs/L2.md) | |
 | [Detailed designs](docs/detailed-designs/README.md) | |
+| [User journeys](docs/journeys.md) and [estimates](docs/estimates/README.md) | |
 | [Issues](docs/issues/README.md) and their local viewer | |
 | [Agent skills](.agents/skills/) | |
 
@@ -164,16 +165,14 @@ static build. Each test will be written before the code it covers. See the
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, assumptions and open questions |
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements with acceptance criteria |
 | [docs/detailed-designs/](docs/detailed-designs/README.md) | Architecture, feature designs, build order and requirement coverage |
+| [docs/journeys.md](docs/journeys.md) | What each kind of user can do, most valuable first, with estimates and completion |
+| [docs/estimates/](docs/estimates/README.md) | Effort and completion for each design, and the roadmap |
 | [docs/issues/README.md](docs/issues/README.md) | The issues, how to browse them and how to add one |
 | [docs/designs.md](docs/designs.md) | The Magic Patterns design project, which needs the owner's sign-in |
 | [docs/research/design-benchmark.md](docs/research/design-benchmark.md) | Similar apps compared, with a scoring rubric and design targets |
 | [AGENTS.md](AGENTS.md) | Conventions, test rules and delivery steps |
 | [.agents/skills/](.agents/skills/) | Step-by-step guides for coding agents |
 | [.claude/skills/](.claude/skills/) | The same guides for Claude Code |
-
-User journeys are planned. Their location is
-listed in
-[AGENTS.md](AGENTS.md#current-state-and-structure).
 
 ## Contributing
 

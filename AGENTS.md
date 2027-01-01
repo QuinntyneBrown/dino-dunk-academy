@@ -69,6 +69,8 @@ code, build, linter, Git hook or CI workflow yet.
 | [docs/assets/](docs/assets/) | The template's `bozza` logos. Nothing uses them |
 | [docs/specs/L1.md](docs/specs/L1.md) | High-level requirements, status, assumptions, uncertain requirements and curriculum check |
 | [docs/specs/L2.md](docs/specs/L2.md) | Detailed requirements, acceptance criteria and brief coverage |
+| [docs/journeys.md](docs/journeys.md) | User journeys, most valuable first, with fixed estimates and completion |
+| [docs/estimates/](docs/estimates/README.md) | Effort and completion for each design, and the roadmap |
 | [docs/issues/](docs/issues/README.md) | Numbered issues, their index and template |
 | [tools/issues-viewer/](tools/issues-viewer/) | The local issues viewer and its tests |
 | [package.json](package.json) | npm commands and development dependencies |
@@ -82,7 +84,6 @@ Planned documentation, at the paths the skills use:
 
 | Planned path | Contents |
 | --- | --- |
-| `docs/journeys.md` | User journeys with effort and completion |
 | `docs/mocks/`, `docs/design-system/` | HTML mocks, design tokens and components |
 | `docs/definition-of-done.md` | The checklist the skills link to |
 
@@ -313,7 +314,11 @@ The skills describe other projects in places. Here:
 - **Requirements:** `engineering-requirements` assumes sign-in and server concerns.
   Leave those out, but keep input, storage, privacy and dependency safety.
 - **Estimates:** `estimating-designs` assumes Next.js, Postgres and API routes. Use
-  this project's design and code layout as the evidence.
+  this project's design and code layout as the evidence. An estimate never changes
+  once written, whatever a skill says; only the completion does. Each design's days
+  are shared among the journeys, so both totals match.
+- **Journey codes:** `J01` in an issue means the first row of
+  [docs/journeys.md](docs/journeys.md). If rows move, update the codes in the issues.
 - **Missing references:** `implementing-incrementally` mentions
   `git-workflow-and-versioning`, `test-driven-development` and
   `../../references/definition-of-done.md`. None is in this repository. Use this

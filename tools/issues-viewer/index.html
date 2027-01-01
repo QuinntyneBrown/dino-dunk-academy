@@ -271,6 +271,7 @@
       font-family: var(--font-family-mono); font-size: var(--font-size-xs); line-height: 1;
       color: var(--color-fg-muted); background: var(--color-bg-subtle); border-radius: var(--radius-sm);
     }
+    .tag--blocked { color: var(--color-danger-fg); background: var(--color-danger-bg); }
     .tag--epic { color: var(--color-warning-fg); background: var(--color-warning-bg); }
 
     /* ---------------------------------------------------------------------
@@ -305,6 +306,13 @@
     }
     .notice--danger { color: var(--color-danger-fg); background: var(--color-danger-bg); border-color: var(--color-danger-border); }
     .notice code { font-family: var(--font-family-mono); font-size: 0.875em; }
+
+    .dependencies { margin-bottom: var(--space-6); padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border-default); }
+    .dependencies__title { margin: 0 0 var(--space-2); font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+    .dependencies__list { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+    .dependencies__item { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 1.5rem; }
+    .dependencies__link { min-height: 1.5rem; padding: 0; font: inherit; text-align: left; color: var(--color-fg-link); text-decoration: underline; text-underline-offset: 2px; background: none; border: 0; cursor: pointer; }
+    .dependencies__link:hover { color: var(--color-fg-link-hover); }
 
     .local-picker { display: grid; justify-items: start; gap: var(--space-4); }
 
@@ -876,6 +884,28 @@
     return '<span class="status status--' + s.kind + '"><span class="status__dot" aria-hidden="true"></span>' + s.label + '</span>';
   }
 
+  /** Issues named in the status line's "Depends on" field. `issue` is undefined when no file has that number. */
+  function dependenciesOf(issue) {
+    const field = /\*\*Depends on:\*\*\s*([^·|*]+)/i.exec(issue.metaLine || '');
+    return ((field && field[1].match(/\d+/g)) || []).map((number) => (
+      { number, issue: state.issues.find((x) => Number(x.number || NaN) === Number(number)) }
+    ));
+  }
+
+  function isBlocked(issue) {
+    return issue.status !== 'completed' && dependenciesOf(issue).some((d) => !d.issue || d.issue.status !== 'completed');
+  }
+
+  function dependenciesHtml(issue) {
+    const items = dependenciesOf(issue).map((d) => '<li class="dependencies__item"><span class="issue-row__number">#' + d.number + '</span>' +
+      (d.issue
+        ? '<button type="button" class="dependencies__link" data-file="' + escapeHtml(d.issue.filename) + '">' + escapeHtml(d.issue.title) + '</button>' + statusLabel(d.issue)
+        : '<span>Not found</span>') + '</li>');
+    return items.length
+      ? '<section class="dependencies" aria-labelledby="dependencies-title"><h2 class="dependencies__title" id="dependencies-title">Depends on</h2><ul class="dependencies__list">' + items.join('') + '</ul></section>'
+      : '';
+  }
+
   function renderRail() {
     const list = getFilteredIssues();
     if (!list.length) {
@@ -885,6 +915,7 @@
     $('issue-list').innerHTML = list.map((issue) => {
       const current = !state.externalDoc && issue.filename === state.selectedFile;
       const meta = [statusLabel(issue)];
+      if (isBlocked(issue)) meta.push('<span class="tag tag--blocked">Blocked</span>');
       if (issue.isTracking) meta.push('<span class="tag tag--epic">Epic</span>');
       if (issue.journey) meta.push('<span class="tag">' + escapeHtml(issue.journey) + '</span>');
       if (issue.effortDays != null) meta.push('<span class="tag">' + escapeHtml(issue.effortDays) + 'd</span>');
@@ -920,7 +951,7 @@
       return;
     }
 
-    let title, content, baseDir, pathLabel;
+    let title, content, baseDir, pathLabel, dependencies = '';
     if (state.externalDoc) {
       pathLabel = state.externalDoc.path;
       baseDir = dirname(state.externalDoc.path);
@@ -941,6 +972,7 @@
       }
       title = issue.title;
       content = issue.content;
+      dependencies = dependenciesHtml(issue);
       baseDir = state.issuesDir;
       pathLabel = state.issuesDir + '/' + issue.filename;
     }
@@ -948,7 +980,7 @@
     document.title = (title ? title + ' · ' : '') + 'Dino Dunk Academy Issues';
     viewer.innerHTML = state.showRaw
       ? '<pre class="raw">' + escapeHtml(content) + '</pre>'
-      : '<article class="markdown">' + renderMarkdown(content, baseDir) + '</article>';
+      : dependencies + '<article class="markdown">' + renderMarkdown(content, baseDir) + '</article>';
   }
 
   function scrollToAnchor(anchor) {
@@ -999,6 +1031,8 @@
   $('back-btn').addEventListener('click', () => { if (state.selectedFile) selectIssue(state.selectedFile); });
   $('theme-toggle').addEventListener('click', toggleTheme);
   $('viewer').addEventListener('click', (e) => {
+    const dependency = e.target.closest('[data-file]');
+    if (dependency) { selectIssue(dependency.dataset.file); return; }
     const link = e.target.closest('a[data-doc-link], a[data-anchor]');
     if (!link) return;
     e.preventDefault();

@@ -132,3 +132,48 @@ test('AC8: the page carries this project\'s name and remembers the chosen theme'
   await page.reload();
   await expect(viewer.canvas).toHaveCSS('background-color', 'rgb(17, 16, 20)');
 });
+
+const dependent = () => [
+  ...backlog(),
+  issueRecord({ number: '004', title: 'Alley-oop', dependsOn: '002, 003' }),
+  issueRecord({ number: '005', title: 'Crowd cheer', dependsOn: '002' }),
+  issueRecord({ number: '006', title: 'Season map', dependsOn: 'none' }),
+  issueRecord({ number: '007', title: 'Trophies', dependsOn: '099' }),
+  issueRecord({ number: '008', title: 'Dunk', status: 'completed', dependsOn: '003' }),
+];
+
+test('AC10: an issue lists what it depends on with each status, and opens it', async ({ api, viewer }) => {
+  api.issues = dependent();
+  await viewer.goto('#/issue/004-alley-oop.md');
+  await expect(viewer.dependencyItems).toHaveText([/#002.*Play button.*Completed/, /#003.*First shot.*Open/]);
+  await viewer.openDependency('First shot');
+  await expect(viewer.heading('First shot')).toBeVisible();
+  await expect(viewer.row('First shot').root).toHaveAttribute('aria-current', 'true');
+  await expect(viewer.dependencies).toBeHidden();
+});
+
+test('AC10: only an unfinished issue with unfinished dependencies is blocked', async ({ api, viewer }) => {
+  api.issues = dependent();
+  await viewer.goto();
+  await expect(viewer.row('Alley-oop').blocked).toBeVisible();
+  await expect(viewer.row('Trophies').blocked).toBeVisible();
+  for (const name of ['First shot', 'Crowd cheer', 'Season map', 'Dunk']) {
+    await expect(viewer.row(name).blocked).toBeHidden();
+  }
+});
+
+test('AC10: a dependency that does not exist is reported', async ({ api, viewer }) => {
+  api.issues = dependent();
+  await viewer.goto('#/issue/007-trophies.md');
+  await expect(viewer.dependencyItems).toHaveText([/#099.*Not found/]);
+});
+
+test('AC10: an issue stops being blocked when its last dependency is completed', async ({ api, viewer }) => {
+  api.issues = dependent();
+  await viewer.goto('#/issue/004-alley-oop.md');
+  await expect(viewer.row('Alley-oop').blocked).toBeVisible();
+  api.issues = dependent().map((x) => (x.number === '003' ? { ...x, status: 'completed' } : x));
+  api.announceChange();
+  await expect(viewer.row('Alley-oop').blocked).toBeHidden();
+  await expect(viewer.dependencyItems).toHaveText([/Completed/, /#003.*Completed/]);
+});

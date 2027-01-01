@@ -37,7 +37,7 @@ Add a row for every new issue. The viewer shows the current status of each one.
    `**Status:**`, with fields separated by ` · `:
 
    ```markdown
-   **Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days
+   **Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 2 days · **Depends on:** 001, 002
    ```
 
    | Field | Values | In the viewer |
@@ -46,6 +46,7 @@ Add a row for every new issue. The viewer shows the current status of each one.
    | `Type` | `Slice` or `Epic` | Epics are labelled, can be hidden and do not count towards completion |
    | `Journey` | A code such as `J01`, or `n/a` | Label |
    | `Effort` | A number of days, at most 3 for a slice | Effort totals |
+   | `Depends on` | Issue numbers, or `none` | Listed at the top of the issue with each status. An open issue is labelled **Blocked** until all of them are completed |
 
 4. Write steps as `- [ ]` and tick them as `- [x]`. The viewer counts them.
 5. In an epic, list its issues as a checklist of links instead of the definition of

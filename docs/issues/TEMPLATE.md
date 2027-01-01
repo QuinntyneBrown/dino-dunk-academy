@@ -1,6 +1,6 @@
 # NNN — Title
 
-**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day
+**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** none
 
 ## Goal
 

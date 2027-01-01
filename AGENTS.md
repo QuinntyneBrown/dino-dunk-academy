@@ -224,8 +224,10 @@ GitHub Issues.** Every software change needs an issue.
   copy [TEMPLATE.md](docs/issues/TEMPLATE.md). Browse with `npm run issues`.
 - Name files `NNN-short-slug.md`, starting at `001`. Never reuse a number.
 - Give the issue one status line, with fields separated by ` · `:
-  `**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day`.
+  `**Status:** Open · **Type:** Slice · **Journey:** J01 · **Effort:** 1 day · **Depends on:** none`.
   Status is `Open`, `In progress` or `Completed`, and type is `Slice` or `Epic`.
+  Depends on is `none` or issue numbers, such as `001, 002`. Do not start an issue
+  that the viewer labels Blocked.
 - Keep a slice to 3 days or less. Split anything larger, or make it an epic.
 
 ## Definition of done

@@ -3,6 +3,7 @@ class IssueRow {
   constructor(root) {
     this.root = root;
     this.status = root.locator('.status');
+    this.blocked = root.getByText('Blocked', { exact: true });
   }
 
   open() {
@@ -20,6 +21,8 @@ export class IssuesViewerPage {
     this.brand = page.getByRole('banner');
     this.document = page.getByRole('main');
     this.documentPath = page.locator('#doc-path');
+    this.dependencies = this.document.getByRole('region', { name: 'Depends on' });
+    this.dependencyItems = this.dependencies.getByRole('listitem');
     this.backButton = page.getByRole('button', { name: 'Back to issue' });
     this.folderInput = page.getByLabel('Choose folder');
     this.canvas = page.locator('body');
@@ -51,6 +54,10 @@ export class IssuesViewerPage {
 
   openLink(name) {
     return this.document.getByRole('link', { name }).click();
+  }
+
+  openDependency(name) {
+    return this.dependencies.getByRole('button', { name }).click();
   }
 
   switchTheme(to) {
